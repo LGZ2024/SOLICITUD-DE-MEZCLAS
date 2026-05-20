@@ -1,0 +1,98 @@
+<div class="modal fade" id="asignarEquipo" tabindex="-1" role="dialog" aria-labelledby="asignarEquipoLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="asignarEquipoLabel" style="color: black;">Asignación de Equipo</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar modal">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="formAsignarActivo" aria-label="Formulario para asignar equipo a empleado">
+          <div class="form-group">
+            <label for="usuarioTab" id="usuarioTab-label">Empleado:</label>
+            <input type="text" class="form-control" id="usuarioTab" name="usuarioTab" list="usuario" 
+                   placeholder="Nombre de usuario" 
+                   aria-labelledby="usuarioTab-label"
+                   aria-describedby="usuarioTab-desc"
+                   required>
+            <datalist id="usuario" name="usuario">
+            </datalist>
+            <div id="usuarioTab-desc" class="sr-only">
+              Seleccione o ingrese el nombre del empleado que recibirá el equipo
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="noEquipo" id="noEquipo-label">Equipo:</label>
+            <input type="text" class="form-control" id="noEquipo" name="noEquipo" list="equipo"
+              placeholder="Numero de serie del equipo" 
+              aria-labelledby="noEquipo-label"
+              aria-describedby="noEquipo-desc"
+              required>
+            <datalist id="equipo" name="equipo">
+            </datalist>
+            <div id="noEquipo-desc" class="sr-only">
+              Seleccione o ingrese el número de serie del equipo a asignar
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ubicacion" id="ubicacion-label">Ubicación:</label>
+            <select class="form-control" name="ubicacion" id="ubicacion"
+                    aria-labelledby="ubicacion-label"
+                    aria-describedby="ubicacion-desc"
+                    required>
+              <option value="">Selecciona una Ubicación</option>
+              <% ubicaciones.forEach(function(ubicaciones) { %>
+                <option value="<%= ubicaciones %>">
+                  <%= ubicaciones %>
+                </option>
+              <% }); %>
+            </select>
+            <div id="ubicacion-desc" class="sr-only">
+              Seleccione la ubicación donde se encontrará el equipo asignado
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fecha" id="fecha-label">Fecha asignación:</label>
+            <input type="date" class="form-control" name="fecha" id="fecha"
+                   aria-labelledby="fecha-label"
+                   aria-describedby="fecha-desc"
+                   required>
+            <div id="fecha-desc" class="sr-only">
+              Seleccione la fecha en que se realiza la asignación del equipo
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="archivoRespon" id="archivoRespon-label">Responsiva firmada</label>
+            <input type="file" name="archivoRespon" id="archivoRespon" class="file-upload-default"
+                   aria-labelledby="archivoRespon-label"
+                   aria-describedby="archivoRespon-desc"
+                   accept=".pdf,.jpg,.jpeg,.png">
+            <div class="input-group col-xs-12">
+              <input type="text" class="form-control file-upload-info" id="nombreResp" disabled
+                placeholder="Responsiva" 
+                aria-label="Nombre del archivo de responsiva seleccionado">
+              <span class="input-group-append">
+                <button class="file-upload-browse btn btn-primary" style="height: 1.875rem;padding: 0.3rem 1.375rem;"
+                  type="button"
+                  aria-label="Seleccionar archivo de responsiva">Subir</button>
+              </span>
+            </div>
+            <div id="archivoRespon-desc" class="sr-only">
+              Adjunte el archivo de responsiva firmada por el empleado (PDF, JPG, JPEG o PNG)
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                aria-label="Cancelar y cerrar formulario">Cerrar</button>
+        <button type="submit" form="formAsignarActivo" class="btn btn-primary" id="btnRegistrarAsignar"
+                aria-label="Confirmar asignación del equipo">Asignar</button>
+      </div>
+    </div>
+  </div>
+</div>

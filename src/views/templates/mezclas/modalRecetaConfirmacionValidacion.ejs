@@ -1,0 +1,291 @@
+<div class="modal fade" id="modalInformacion" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+    aria-labelledby="modalInformacionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="modalInformacionLabel">
+                    <i class="bi bi-info-circle me-2"></i>Información de la Solicitud
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container-fluid">
+
+                    <!-- Información Principal -->
+                    <div class="row mb-3">
+                        <div class="col-md-4" id="campoIdSolicit">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="idSolicit">ID Solicitud</label>
+                                <input type="text" class="form-control form-control-sm" id="idSolicit" name="idSolicit"
+                                    readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-4" id="campoFechaSolicitud">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="fechaSolicitud">Fecha Solicitud</label>
+                                <input type="date" class="form-control form-control-sm" id="fechaSolicitud" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-4" id="campoSolicita">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="solicita">Solicitante</label>
+                                <input type="text" class="form-control form-control-sm" id="solicita" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información de Ubicación -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="empresa">Empresa</label>
+                                <input type="text" class="form-control form-control-sm" id="empresa" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="formulario__label" for="rancho">Rancho destino</label>
+                                <select id="rancho" name="rancho" class="formulario__input">
+                                    <option value="">Seleccione un rancho</option>
+                                    <% ranchos.forEach(function(rancho) { %>
+                                        <option value="<%= rancho %>">
+                                            <%= rancho %>
+                                        </option>
+                                        <% }); %>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="formulario__label" for="centroCoste">Centro de coste</label>
+                                <select id="centroCoste" name="centroCoste" class="formulario__input">
+                                    <option value="">Seleccione un centro de coste</option>
+                                    <!-- Se poblará dinámicamente con JavaScript -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalles de la Mezcla -->
+                    <div class="row mb-3">
+                        <div class="col-md-4" id="campoVariedad">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="variedad">Variedad</label>
+                                <input type="text" class="form-control form-control-sm" id="variedad" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-4" id="campoFechaAplicacion">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="fecha_de_aplicacion">Fecha de Aplicacion</label>
+                                <input type="date" class="form-control form-control-sm" id="fecha_de_aplicacion"
+                                    readonly>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4" id="divFolioReceta" style="display:block;">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="FolioReceta">Folio Receta</label>
+                                <input type="text" class="form-control form-control-sm" id="FolioReceta" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información de Temporada y Cantidad -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="temporada">Temporada</label>
+                                <% if (typeof temporada !=='undefined' && temporada.length> 0) { %>
+                                    <select id="temporada" class="formulario__input">
+                                        <option value="" selected disabled>Seleccione una temporada</option>
+                                        <% temporada.forEach(function(temp) { %>
+                                            <option value="<%= temp.temporada %>">
+                                                <%= temp.temporada %>
+                                            </option>
+                                            <% }); %>
+                                    </select>
+                                    <% } else { %>
+                                        <input type="text" class="form-control form-control-sm" id="temporada" readonly>
+                                        <% } %>
+                            </div>
+                        </div>
+                        <div class="col-md-4" id="divCantidad" style="display:block;">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="cantidad">Cantidad</label>
+                                <input type="text" class="form-control form-control-sm" id="cantidad" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-4" id="divPresentacion" style="display:block;">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="presentacion">Presentación</label>
+                                <% if (typeof presentacion !=='undefined' && presentacion.length> 0) { %>
+                                    <select id="presentacion" name="presentacion" class="formulario__input" readonly>
+                                        <option value="" selected disabled>Seleccione una presentación</option>
+                                        <% presentacion.forEach(function(pres) { %>
+                                            <option value="<%= pres.presentacion %>">
+                                                <%= pres.presentacion %>
+                                            </option>
+                                            <% }); %>
+                                    </select>
+                                    <% } else { %>
+                                        <input type="text" class="form-control form-control-sm" id="presentacion"
+                                            readonly>
+                                        <% } %>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Método y Descripción -->
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="metodoAplicacion">Método de Aplicación</label>
+                                <% if (typeof metodo !=='undefined' && metodo.length> 0) { %>
+                                    <select id="metodoAplicacion" name="metodoAplicacion" class="formulario__input"
+                                        readonly>
+                                        <option value="">Seleccione un método de aplicación</option>
+                                        <% metodo.forEach(function(met) { %>
+                                            <option value="<%= met.metodo %>">
+                                                <%= met.metodo %>
+                                            </option>
+                                            <% }); %>
+                                    </select>
+                                    <% } else { %>
+                                        <input type="text" class="form-control form-control-sm" id="metodoAplicacion"
+                                            readonly>
+                                        <% } %>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="tipoAplicacion">Tipo de Aplicación</label>
+                                <% if (typeof tipoAplicaciones !=='undefined' && tipoAplicaciones.length> 0) { %>
+                                    <select id="tipoAplicacion" name="tipoAplicacion" class="formulario__input"
+                                        readonly>
+                                        <option value="">Seleccione un tipo de aplicacion</option>
+                                        <% tipoAplicaciones.forEach(function(tipo) { %>
+                                            <option value="<%= tipo.id %>">
+                                                <%= tipo.nombre %>
+                                            </option>
+                                            <% }); %>
+                                    </select>
+                                    <% } else { %>
+                                        <input type="text" class="form-control form-control-sm" id="tipoAplicacion"
+                                            readonly>
+                                        <% } %>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="aplicacion">Aplicación</label>
+                                <% if (typeof aplicacion !=='undefined' && aplicacion.length> 0) { %>
+                                    <select id="aplicacion" name="aplicacion" class="formulario__input" readonly>
+                                        <option value="">Seleccione una aplicacion</option>
+                                        <% aplicacion.forEach(function(app) { %>
+                                            <option value="<%= app.aplicacion %>">
+                                                <%= app.aplicacion %>
+                                            </option>
+                                            <% }); %>
+                                    </select>
+                                    <% } else { %>
+                                        <input type="text" class="form-control form-control-sm" id="aplicacion"
+                                            readonly>
+                                        <% } %>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="form-label fw-bold" for="descripcion">Descripción</label>
+                                <textarea class="form-control form-control-sm" id="descripcion" rows="3"
+                                    readonly></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección de Productos -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h5 class="border-bottom pb-2 mb-3">
+                                <i class="bi bi-box-seam me-2"></i>Productos de la Mezcla
+                            </h5>
+                            <% if (rol==="solicita" || rol==="solicita2" || rol==="mezclador" || rol==="adminMezclador"
+                                ) { %>
+                                <button type="button" class="btn btn-primary btn-sm m-2" id="agregarProductoReceta">
+                                    <i class="mdi mdi-plus-box-outline me-2"></i>Agregar Producto
+                                </button>
+                                <% } %>
+                                    <div class="table-responsive">
+                                        <table
+                                            class="table table-striped tanle table-bordered table-hover align-middle mobile-table w-100 table-sm"
+                                            id="tbReceta" style="white-space: nowrap;">
+                                            <thead class="table-primary">
+                                                <tr>
+                                                    <th>id#</th>
+                                                    <th>id_sap</th>
+                                                    <th>Producto</th>
+                                                    <th>Unidad</th>
+                                                    <th>Cantidad</th>
+                                                    <th>Acciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Contenido de la tabla -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="mdi mdi-exit-to-app me-2"></i>Cerrar
+                </button>
+
+
+                <% if (rol==="adminMezclador" || rol==="master" || rol==="solicita" ) { %>
+                    <!-- boton para cancelar solicitud -->
+                    <button type="button" class="btn btn-primary" id="btnConfirmacionSolicitud">
+                        <span class="icon-bg"><i class="mdi mdi-check-circle-outline menu-icon"></i> Confirmar Solicitud
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btnConfirmacion">
+                        <span class="icon-bg"><i class="mdi mdi-check-circle-outline menu-icon"></i> Confirmar Solicitud
+                    </button>
+                    <button type="button" class="btn btn-danger" id="btnCancelar">
+                        <span class="icon-bg"><i class="mdi mdi-cancel menu-icon"></i> Cancelar Solicitud
+                    </button>
+                    <button type="button" class="btn btn-danger" id="btnCancelarAdmin">
+                        <span class="icon-bg"><i class="mdi mdi-cancel menu-icon"></i> Cancelar Solicitud
+                    </button>
+                    <button type="button" class="btn btn-warning" id="btnEditar">
+                        <span class="icon-bg"><i class="mdi mdi-pencil menu-icon"></i> Editar Solicitud
+                    </button>
+                    <!-- Botón Reactivar (se mostrará dinámicamente si la solicitud está cancelada) -->
+                    <button type="button" class="btn btn-success" id="btnReactivar"
+                        style="display: none; margin-left: .5rem;">
+                        <span class="icon-bg"><i class="mdi mdi-redo menu-icon"></i> Reactivar Solicitud
+                    </button>
+                    <button type="button" class="btn btn-success" id="btnGuardarEdicion" style="display: none;">
+                        <span class="icon-bg"><i class="mdi mdi-content-save menu-icon"></i> Guardar Cambios
+                    </button>
+                    <% } %>
+                        <% if (rol==="mezclador" || rol==="administrativo" || rol==="adminMezclador" || rol==="master" )
+                            { %>
+                            <button type="button" class="btn btn-primary" id="btnEnviarEstado">
+                                <span class="icon-bg"><i class="mdi mdi-check-circle-outline menu-icon"></i> Enviar
+                                    Estado
+                            </button>
+                            <button type="button" class="btn btn-warning" id="btnDescargar">
+                                <span class="icon-bg"><i class="mdi mdi-download menu-icon"></i> Descargar Receta
+                            </button>
+
+                            <button type="button" class="btn btn-warning" id="btnCerrar">
+                                <span class="icon-bg"><i class="mdi mdi-close menu-icon"></i> Cerrar Solicitud
+                            </button>
+                            <% } %>
+            </div>
+        </div>
+    </div>
+</div>

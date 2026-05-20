@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Required meta tags -->
+    <%- include("../../templates/head-pwa") %>
+    <!-- Estilos mínimos de accesibilidad WCAG 2.2 AA para módulo Admin -->
+    <link rel="stylesheet" href="/css/activos-accessibility-minimal.css">
+        <%- include("../../templates/master/cabecera") %>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <input type="hidden" name="id" id="id">
+        <!-- navcabecera -->
+        <%- include("../../templates/master/navCabecera") %>
+            <div class="container-fluid page-body-wrapper">
+                <!-- nav lateral -->
+                    <%- include("../../templates/master/navLateral") %>
+            
+                    <!-- spinner -->
+                    <div class="main-panel">
+                        <div class="content-wrapper" id="main-content">
+                            <div class="d-xl-flex justify-content-between align-items-start">
+                                <h2 class="text-dark font-weight-bold mb-2">Administración De Usuarios</h2>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 grid-margin stretch-card">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title">Registro Usuarios</h4>
+                                            <% if (user.rol==="master" ) { %>
+                                                <button type="button" class="btn btn-inverse-primary mb-3"
+                                                    id="btnCrear"
+                                                    aria-label="Agregar nuevo usuario"
+                                                    aria-describedby="btn-crear-usuario-desc">Agregar
+                                                    Usuario</button>
+                                                <div id="btn-crear-usuario-desc" class="sr-only">
+                                                    Abre el formulario para registrar un nuevo usuario en el sistema
+                                                </div>
+                                                <% } %>
+                                                    <div class="table-responsive w-100">
+                                                        <table class="table table-striped table-bordered w-100"
+                                                            id="tbUsuarios"
+                                                            role="table"
+                                                            aria-label="Tabla de usuarios del sistema"
+                                                            aria-describedby="tabla-usuarios-desc">
+                                                            <caption id="tabla-usuarios-desc" class="sr-only">
+                                                                Lista de todos los usuarios registrados en el sistema con su información detallada incluyendo identificador, nombre, correo, rol y permisos asociados.
+                                                            </caption>
+                                                            <thead>
+                                                                <tr role="row">
+                                                                    <th scope="col" role="columnheader" aria-sort="none">ID</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Usuario</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Correo</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Nombre</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Rol</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Empresa</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Ranchos</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Variedad</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Acciones</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody role="rowgroup">
+
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- partial:partials/_footer.html -->
+                        <%- include("../../templates/master/footer") %>
+                            <!-- partial -->
+                    </div>
+                    <!-- main-panel ends -->
+            </div>
+            <!-- page-body-wrapper ends -->
+    </div>
+    <!-- Modal -->
+    <%- include("../../templates/admin/modalUsuarios") %>
+        <%- include("../../templates/admin/modalResetPass") %>
+            <!-- container-scroller -->
+            <%- include("../../templates/master/scripts") %>
+                <script type="module" src="/app/activos/main.js" nonce="<%= nonce %>"></script>
+</body>
+
+</html>

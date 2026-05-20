@@ -1,0 +1,84 @@
+/* Estilos mínimos de accesibilidad WCAG 2.2 AA para Módulo de Activos */
+
+/* Skip Links para navegación por teclado WCAG 2.4.1 */
+.skip-links {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  z-index: 10000;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #007bff;
+  color: #ffffff;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: top 0.2s ease;
+  border: 2px solid #ffffff;
+}
+
+.skip-link:focus {
+  top: 6px;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* IDs para navegación */
+#main-content:focus,
+#navigation:focus,
+#tbActivos:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Scroll margin para elementos con focus */
+:target {
+  scroll-margin-top: 80px;
+}
+
+:focus {
+  scroll-margin-top: 80px;
+  scroll-margin-bottom: 60px;
+}
+
+/* Clase para texto oculto accesible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visible para navegación por teclado */
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

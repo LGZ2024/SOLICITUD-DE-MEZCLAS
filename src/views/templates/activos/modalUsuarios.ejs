@@ -1,0 +1,94 @@
+      <div class="modal fade" id="miModal" tabindex="-1" role="dialog" aria-labelledby="miModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="miModalLabel" style="color: black;">Agregar Empleado</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar modal">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <form id="formUsuarios" aria-label="Formulario para agregar nuevo empleado">
+                <div class="form-group">
+                  <label for="empleado_id" id="empleado_id-label" class="form-label">Numero de Empleado:</label>
+                  <input type="text" class="form-control" name="empleado_id" id="empleado_id" 
+                         placeholder="Numero Empleado" 
+                         aria-labelledby="empleado_id-label"
+                         aria-describedby="empleado_id-desc"
+                         required>
+                  <div id="empleado_id-desc" class="sr-only">
+                    Ingrese el número de empleado único asignado por la empresa
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="nombre" id="nombre-label" class="form-label">Nombre:</label>
+                  <input type="text" class="form-control" name="nombre" id="nombre" 
+                         placeholder="Nombre de empleado" 
+                         aria-labelledby="nombre-label"
+                         aria-describedby="nombre-desc"
+                         required>
+                  <div id="nombre-desc" class="sr-only">
+                    Ingrese el nombre completo del empleado
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="apellido_paterno" id="apellido_paterno-label" class="form-label">Apellido Paterno:</label>
+                  <input type="text" class="form-control" name="apellido_paterno" id="apellido_paterno" 
+                         placeholder="Apellido paterno" 
+                         aria-labelledby="apellido_paterno-label"
+                         aria-describedby="apellido_paterno-desc"
+                         required>
+                  <div id="apellido_paterno-desc" class="sr-only">
+                    Ingrese el apellido paterno del empleado
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="apellido_materno" id="apellido_materno-label" class="form-label">Apellido Materno:</label>
+                  <input type="text" class="form-control" name="apellido_materno" id="apellido_materno" 
+                         placeholder="Apellido materno" 
+                         aria-labelledby="apellido_materno-label"
+                         aria-describedby="apellido_materno-desc"
+                         required>
+                  <div id="apellido_materno-desc" class="sr-only">
+                    Ingrese el apellido materno del empleado
+                  </div>
+                </div> 
+                <div class="form-group">
+                  <label for="departamento" id="departamento-label" class="form-label">Departamento:</label>
+                  <select name="departamento" id="departamento" class="form-control"
+                          aria-labelledby="departamento-label"
+                          aria-describedby="departamento-desc"
+                          required>
+                    <option value="">Selecciona Departamento</option>
+                    <% departamentos.forEach(function(departamentos) { %>
+                      <option value="<%= departamentos %>">
+                        <%= departamentos %>
+                      </option>
+                    <% }); %>
+                  </select>
+                  <div id="departamento-desc" class="sr-only">
+                    Seleccione el departamento al que pertenece el empleado
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="puesto" id="puesto-label" class="form-label">Puesto</label>
+                  <input type="text" id="puesto" name="puesto" class="form-control" 
+                         placeholder="Puesto de empleado"
+                         aria-labelledby="puesto-label"
+                         aria-describedby="puesto-desc"
+                         required>
+                  <div id="puesto-desc" class="sr-only">
+                    Ingrese el puesto o cargo del empleado en la empresa
+                  </div>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                      aria-label="Cancelar y cerrar formulario">Cerrar</button>
+              <button type="submit" form="formUsuarios" class="btn btn-primary" id="btnRegistrar"
+                      aria-label="Guardar nuevo empleado en el sistema">Agregar</button>
+            </div>
+          </div>
+        </div>
+      </div>

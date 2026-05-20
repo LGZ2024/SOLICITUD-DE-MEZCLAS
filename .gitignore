@@ -1,0 +1,9 @@
+/node_modules
+/.env
+/.vscode
+/public/uploads
+/logs
+/.continue
+/.husky
+/logs
+/.agents

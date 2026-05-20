@@ -1,0 +1,211 @@
+<!-- partial:partials/_sidebar.html -->
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+  <ul class="nav">
+    <li class="nav-item nav-category">Panel de Administracion</li>
+    <% if (rol==="adminMezclador" || rol==="master" || rol==="administrativo" ) { %>
+      <!-- reporte -->
+      <li class="nav-item">
+        <a class="nav-link" href="/protected/admin">
+          <span class="icon-bg"><i class="mdi mdi-file-document menu-icon"></i></span>
+          <span class="menu-title">Reporte Mezclas</span>
+        </a>
+      </li>
+      <% } %>
+
+        <% if (rol==="adminMezclador" || rol==="master" || rol==="administrativo" ) { %>
+          <!-- Mesclas -->
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#authSolicitudes" aria-expanded="false"
+              aria-controls="authSolicitudes">
+              <span class="icon-bg"><i class="mdi mdi-file-plus menu-icon"></i></span>
+              <span class="menu-title">Mezclas</span>
+              <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="authSolicitudes">
+              <ul class="nav flex-column sub-menu">
+                <% if (rol==="master" || rol==="adminMezclador" ) { %>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/protected/solicitud/confirmacion">
+                      <span>
+                        Confirmar Solicitudes
+                      </span>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/protected/solicitud/validacion">
+                      <span>
+                        Validar o Programar
+                      </span>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/protected/solicitud/registrar">
+                      <span>Realizar Solicitud</span>
+                    </a>
+                  </li>
+                  <% } %>
+                    <% if (rol==="master" || rol==="adminMezclador" || rol==="administrativo" ) { %>
+                      <li class="nav-item">
+                        <a class="nav-link" href="/protected/solicitud/pendientes">
+                          <span>
+                            Solicitudes Pendientes
+                          </span>
+                        </a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="/protected/solicitud/proceso">
+                          <span>
+                            Solicitudes En Proceso
+                          </span>
+                        </a>
+                      </li>
+                      <li class="nav-item"> <a class="nav-link" href="/protected/solicitud/completadas">
+                          <span>
+                            Solicitudes Completadas
+                        </a>
+                      </li>
+                       <% if (rol==="master" || rol==="adminMezclador" ) { %>
+                      <li class="nav-item">
+                        <a class="nav-link" href="/protected/solicitud/canceladas">
+                          <span>
+                            Solicitudes Canceladas
+                          </span>
+                        </a>
+                      </li>                      
+                      <% } %>
+
+                      <% } %>
+              </ul>
+            </div>
+          </li>
+          <% } %>
+
+            <% if (rol==="master" || rol==='activos_fijos' ) { %>
+              <!-- Activos Fijos-->
+              <li class="nav-item">
+                <a class="nav-link" data-toggle="collapse" href="#authActivos" aria-expanded="false"
+                  aria-controls="authActivos">
+                  <span class="icon-bg"><i class="mmdi mdi-laptop menu-icon"></i></span>
+                  <span class="menu-title">Activos Fijos</span>
+                  <i class="menu-arrow"></i>
+                </a>
+                <div class="collapse" id="authActivos">
+                  <ul class="nav flex-column sub-menu">
+                    <li class="nav-item">
+                      <a class="nav-link" href="/protected/activo_fijos">
+                        <span>
+                          Equipos
+                        </span>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="/protected/asignaciones">
+                        <span>
+                          Asignaciones Activas
+                        </span>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="/protected/activo_fijo/bajas">
+                        <span>
+                          Equipos Baja
+                        </span>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="/protected/asignacion/registro">
+                        <span>
+                          Historial de Asignacion
+                        </span>
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="/protected/activo/historial">
+                        <span>Registro de Activos</span>
+                      </a>
+                    </li>
+                    <li class="nav-item"> <a class="nav-link" href="/protected/empleados">Empleados</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <% } %>
+
+                <% if (rol==="master" ) { %>
+                  <!-- Catálogos Corporativos -->
+                  <li class="nav-item">
+                    <a class="nav-link" data-toggle="collapse" href="#authCatalogo" aria-expanded="false"
+                      aria-controls="authCatalogo">
+                      <span class="icon-bg"><i class="mdi mdi-factory menu-icon"></i></span>
+                      <span class="menu-title">Catálogos Corporativos</span>
+                      <i class="menu-arrow"></i>
+                    </a>
+                    <div class="collapse" id="authCatalogo">
+                      <ul class="nav flex-column sub-menu">
+                        <li class="nav-item"> <a class="nav-link" href="/protected/productos">Productos</a>
+                        </li>
+                        <li class="nav-item"> <a class="nav-link" href="/protected/centro_coste">Centros de
+                            Coste</a>
+                        </li>
+                        <li class="nav-item"> <a class="nav-link" href="/protected/empresas">Empresas</a>
+                        </li>
+                        <li class="nav-item"> <a class="nav-link" href="/protected/departamentos">Departamentos</a>
+                        </li>
+                        <li class="nav-item"> <a class="nav-link" href="/protected/ranchos">Ranchos</a></li>
+                        <li class="nav-item"> <a class="nav-link" href="/protected/usuarios">Usuarios</a></li>
+                      </ul>
+                    </div>
+                  </li>
+                  <% } %>
+                    <% if (rol==="master" || rol==="adminMezclador" || rol==="administrativo" || rol==="activos_fijos" )
+                      { %>
+                      <!-- graficas -->
+                      <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#authGrafica" aria-expanded="false"
+                          aria-controls="authGrafica">
+                          <span class="icon-bg"><i class="mdi mdi-chart-arc menu-icon"></i></span>
+                          <span class="menu-title">Graficas</span>
+                          <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="authGrafica">
+                          <% if (rol==="master" || rol==="activos_fijos" ) { %>
+                            <ul class="nav flex-column sub-menu">
+                              <li class="nav-item"> <a class="nav-link" href="/protected/grafica/activos">Activos
+                                  Fijos</a> </li>
+                            </ul>
+                            <% } %>
+                              <% if (rol==="master" || rol==="adminMezclador" || rol==="administrativo" ) { %>
+                                <ul class="nav flex-column sub-menu">
+                                  <li class="nav-item"> <a class="nav-link"
+                                      href="/protected/grafica/solicitudes">Solicitudes de Mezclas</a> </li>
+                                </ul>
+                                <% } %>
+                        </div>
+                      </li>
+                      <% } %>
+
+                        <li class="nav-item sidebar-user-actions">
+                          <div class="sidebar-user-menu">
+                            <a href="#" class="nav-link"><i class="mdi mdi-settings menu-icon"></i>
+                              <span class="menu-title">Configuraciones</span>
+                            </a>
+                          </div>
+                        </li>
+                        <li class="nav-item sidebar-user-actions">
+                          <div class="sidebar-user-menu">
+                            <a href="/protected/cerrarSesion" class="nav-link"
+                              onclick="window.sessionManager?.onLogout()"><i class="mdi mdi-logout menu-icon"></i>
+                              <span class="menu-title">Cerrar Sesion</span></a>
+                          </div>
+                        </li>
+  </ul>
+</nav>
+<!-- partial -->
+<div class="spinner-overlay" id="spinner" style="display: none;">
+  <div class="spinner-container">
+    <div class="spinner"></div>
+    <p class="spinner-text">Procesando...</p>
+  </div>
+</div>
+<input type="hidden" name="rol" id="rol" value="<%= user.rol %>">
+<input type="hidden" name="id" id="id">

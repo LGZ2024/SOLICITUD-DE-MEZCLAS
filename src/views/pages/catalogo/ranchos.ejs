@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Required meta tags -->
+    <%- include("../../templates/head-pwa") %>
+    <!-- Estilos mínimos de accesibilidad WCAG 2.2 AA para módulo Catálogo -->
+    <link rel="stylesheet" href="/css/activos-accessibility-minimal.css">
+        <%- include("../../templates/master/cabecera") %>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <!-- navcabecera -->
+        <%- include("../../templates/master/navCabecera") %>
+            <div class="container-fluid page-body-wrapper">
+                <!-- nav lateral -->
+                <%- include("../../templates/master/navLateral") %>
+                    <div class="main-panel">
+                        <div class="content-wrapper" id="main-content">
+                            <div class="d-xl-flex justify-content-between align-items-start">
+                                <!-- <h2 class="text-dark font-weight-bold mb-2"> Dashboard</h2> -->
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 grid-margin stretch-card">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title">Ranchos</h4>
+                                            <% if (rol==="master" ) { %>
+                                                <button type="button" class="btn btn-inverse-primary mb-3"
+                                                    id="btnCrear"
+                                                    aria-label="Agregar nuevo rancho"
+                                                    aria-describedby="btn-crear-rancho-desc">Agregar
+                                                    Rancho</button>
+                                                <div id="btn-crear-rancho-desc" class="sr-only">
+                                                    Abre el formulario para registrar un nuevo rancho en el sistema
+                                                </div>
+                                                <% } %>
+                                                    <div class="table-responsive w-100">
+                                                        <table class="table table-striped table-bordered w-100"
+                                                            id="tbRanchos"
+                                                            role="table"
+                                                            aria-label="Tabla de ranchos"
+                                                            aria-describedby="tabla-ranchos-desc">
+                                                            <caption id="tabla-ranchos-desc" class="sr-only">
+                                                                Lista de todos los ranchos registrados en el sistema con su información detallada incluyendo identificador, nombre y estado.
+                                                            </caption>
+                                                            <thead>
+                                                                <tr role="row">
+                                                                    <th scope="col" role="columnheader" aria-sort="none">ID</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Rancho</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Estado</th>
+                                                                    <th scope="col" role="columnheader" aria-sort="none">Acciones</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody role="rowgroup">
+
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- content-wrapper ends -->
+                        <!-- partial:partials/_footer.html -->
+                        <%- include("../../templates/master/footer") %>
+                            <!-- partial -->
+                    </div>
+                    <!-- main-panel ends -->
+            </div>
+            <!-- page-body-wrapper ends -->
+    </div>
+    <!-- Modal -->
+    <%- include("../../templates/catalogo/modalRancho") %>
+
+        <!-- container-scroller -->
+        <%- include("../../templates/master/scripts") %>
+            <script type="module" src="/app/activos/main.js" nonce="<%= nonce %>"></script>
+</body>
+
+</html>

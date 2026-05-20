@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include("../../templates/head-pwa") %>
+    <!-- Estilos mínimos de accesibilidad WCAG 2.2 AA para módulo Mezclas -->
+    <link rel="stylesheet" href="/css/activos-accessibility-minimal.css">
+        <%- include("../../templates/mezclas/cabecera") %>
+</head>
+
+
+<body>
+    <!-- Skip Links para accesibilidad WCAG -->
+
+    
+    <!-- impórtamos en navegador -->
+    <%- include("../../templates/mezclas/headerNav") %>
+
+        <section class="opciones" id="ContenedorMenu" role="navigation" aria-label="Menú principal de mezclas">
+            <div class="formulario contenedor">
+                <% if (['solicita' , 'solicita2' ].includes(rol)) { %>
+                    <div class="formulario__campo">
+                        <button class="formulario__submit" type="button" id="solicitar" 
+                                aria-label="Crear nueva solicitud de mezcla"
+                                aria-describedby="solicitar-desc">Solicitar</button>
+                        <div id="solicitar-desc" class="sr-only">
+                            Abre el formulario para registrar una nueva solicitud de mezcla
+                        </div>
+                    </div>
+                    <div class="formulario__campo">
+                        <button class="formulario__submit" type="button" id="solicitudes"
+                                aria-label="Ver solicitudes de mezcla pendientes"
+                                aria-describedby="solicitudes-desc">Solicitudes</button>
+                        <div id="solicitudes-desc" class="sr-only">
+                            Muestra las solicitudes de mezcla que están pendientes de aprobación
+                        </div>
+                    </div>
+                    <div class="formulario__campo">
+                        <button class="formulario__submit" type="button" id="canceladas"
+                                aria-label="Ver mezclas canceladas"
+                                aria-describedby="canceladas-desc">Mezclas Canceldas</button>
+                        <div id="canceladas-desc" class="sr-only">
+                            Muestra el historial de mezclas que fueron canceladas
+                        </div>
+                    </div>
+                    <% } %>
+                        <% if (['solicita', 'solicitaVisual' , 'solicita2' , 'mezclador' ].includes(rol)) { %>
+                            <div class="formulario__campo">
+                                <button class="formulario__submit" type="button" id="solicitud"
+                                        aria-label="Ver mezclas solicitadas"
+                                        aria-describedby="solicitud-desc">Mezclas
+                                    Solicitadas</button>
+                                <div id="solicitud-desc" class="sr-only">
+                                    Muestra las mezclas que han sido solicitadas y están aprobadas
+                                </div>
+                            </div>
+                            <div class="formulario__campo">
+                                <button class="formulario__submit" type="button" id="preparadas"
+                                        aria-label="Ver mezclas en proceso de preparación"
+                                        aria-describedby="preparadas-desc">Mezclas En
+                                    Proceso</button>
+                                <div id="preparadas-desc" class="sr-only">
+                                    Muestra las mezclas que están siendo preparadas actualmente
+                                </div>
+                            </div>
+                            <div class="formulario__campo">
+                                <button class="formulario__submit" type="button" id="entregadas"
+                                        aria-label="Ver mezclas completadas y entregadas"
+                                        aria-describedby="entregadas-desc">Mezclas
+                                    Completadas</button>
+                                <div id="entregadas-desc" class="sr-only">
+                                    Muestra las mezclas que han sido completadas y entregadas
+                                </div>
+                            </div>
+                            <% } %>
+                              
+            </div>
+        </section>      
+        <%- include("../../templates/mezclas/scripts") %>
+</body>
+
+</html>

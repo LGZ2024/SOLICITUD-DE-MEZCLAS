@@ -1,0 +1,148 @@
+<div id="pushPermissionBanner" class="d-none" role="alert">
+    <div class="push-banner-row">
+        <div>
+            <span class="push-banner-title">Notificaciones</span>
+            <span class="push-banner-text" id="pushPermissionText">Actívalas para recibir avisos.</span>
+        </div>
+        <button type="button" id="enablePushBtn">Activar notificaciones</button>
+        <button type="button" class="btn-close"
+            onclick="document.getElementById('pushPermissionBanner').classList.add('d-none')">&times;</button>
+    </div>
+</div>
+
+<script type="module" nonce="<%= nonce %>">
+    // Esperar a que todos los scripts se carguen
+    document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+            try {
+                var banner = document.getElementById('pushPermissionBanner')
+                var btn = document.getElementById('enablePushBtn')
+                var text = document.getElementById('pushPermissionText')
+                if (!banner || !btn) return
+                if (!('Notification' in window)) return
+
+                // Función básica de banner si app.js no carga
+                function showBasicBanner() {
+                    try {
+                        var permission = Notification.permission
+                        if (permission === 'default') {
+                            banner.classList.remove('d-none')
+                            if (text) text.textContent = 'Activa las notificaciones para recibir avisos importantes.'
+                            btn.textContent = 'Activar notificaciones'
+                            btn.onclick = function () {
+                                alert('Por favor recarga la página para activar notificaciones')
+                            }
+                        } else if (permission === 'denied') {
+                            banner.classList.remove('d-none')
+                            banner.classList.add('is-warning')
+                            if (text) text.textContent = 'El permiso está bloqueado. Debes habilitarlo en los permisos del sitio.'
+                            btn.textContent = 'Cómo habilitar'
+                            btn.onclick = function () {
+                                alert('Para habilitar notificaciones: abre Chrome, entra al sitio, toca el candado > Permisos del sitio > Notificaciones y selecciona Permitir.')
+                            }
+                        }
+                    } catch (error) {
+                        console.error('[DEBUG] Error en showBasicBanner:', error)
+                    }
+                }
+
+                function checkSubscriptionFromAppJS() {
+                    try {
+                        if (!('PushManager' in window)) {
+                            console.warn('[PWA-BANNER] PushManager no soportado en este navegador')
+                            setTimeout(() => {
+                                banner.classList.add('d-none')
+                            }, 2000)
+                            return
+                        }
+
+                        if ('serviceWorker' in navigator) {
+                            navigator.serviceWorker.ready.then(registration => {
+                                return registration.pushManager.getSubscription()
+                            }).then(subscription => {
+                                if (subscription) {
+                                    banner.classList.add('d-none')
+                                } else {
+                                    banner.classList.remove('d-none')
+                                    banner.classList.remove('is-warning')
+                                    if (text) text.textContent = 'Activa las notificaciones para recibir avisos importantes.'
+                                    btn.textContent = 'Activar notificaciones'
+                                }
+                            }).catch(error => {
+                                banner.classList.remove('d-none')
+                            })
+                        } else {
+                            showBasicBanner()
+                        }
+                    } catch (error) {
+                        showBasicBanner()
+                    }
+                }
+
+                // Esperar a que app.js esté listo
+                function waitForAppJSAndCheck() {
+                    let attempts = 0
+                    const maxAttempts = 10
+                    const checkInterval = setInterval(() => {
+                        attempts++
+                        const appJSReady = typeof window.enablePushNotifications === 'function'
+                        if (appJSReady) {
+                            clearInterval(checkInterval)
+                            checkSubscriptionFromAppJS()
+                            return
+                        }
+                        if (attempts >= maxAttempts) {
+                            clearInterval(checkInterval)
+                            showBasicBanner()
+                        }
+                    }, 500)
+                }
+
+                waitForAppJSAndCheck()
+
+                btn.addEventListener('click', async function () {
+                    console.log('[PWA-BANNER] Click en Activar Notificaciones')
+                    try {
+                        if (Notification.permission === 'denied') {
+                            alert('Para habilitar notificaciones: abre Chrome, entra al sitio, toca el candado > Permisos del sitio > Notificaciones y selecciona Permitir. Luego recarga la página.')
+                            return
+                        }
+                        
+                        const appJSReady = typeof window.enablePushNotifications === 'function'
+                        console.log('[PWA-BANNER] enablePushNotifications disponible:', appJSReady)
+
+                        if (appJSReady) {
+                            await window.enablePushNotifications()
+                            console.log('[PWA-BANNER] enablePushNotifications finalizado')
+                        } else {
+                            alert('El sistema de notificaciones se está cargando, por favor espera un momento y vuelve a intentar.')
+                            return
+                        }
+
+                        if (!('PushManager' in window)) {
+                            console.warn('[PWA-BANNER] PushManager no disponible')
+                            setTimeout(() => {
+                                banner.classList.add('d-none')
+                            }, 2000)
+                            return
+                        }
+
+                        // No llamamos a checkSubscription inmediatamente, sino que damos margen para la sincronización
+                        setTimeout(checkSubscriptionFromAppJS, 2000)
+                    } catch (err) {
+                        console.error('[PWA-BANNER] Error en click handler:', err)
+                    } finally {
+                        // Solo refrescar si no se ocultó ya por éxito
+                        setTimeout(() => {
+                            if (!banner.classList.contains('d-none')) {
+                                checkSubscriptionFromAppJS()
+                            }
+                        }, 5000)
+                    }
+                })
+            } catch (e) {
+                console.error('Error en banner de notificaciones:', e)
+            }
+        }, 1000)
+    })
+</script>
