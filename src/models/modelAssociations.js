@@ -10,6 +10,12 @@ import PushSubscriptionSchema from '../schema/push_subscriptions.js'
 import { Aplicaciones } from '../schema/aplicaciones.js'
 import { TipoAplicacion } from '../schema/tipo_aplicacion.js'
 
+// almacenes
+import { Almacen } from '../schema/almacenes.js'
+import { AlmacenUsuario } from '../schema/almacenes_usuarios.js'
+import { SolicitanteAlmacen } from '../schema/solicitantes_almacenes.js'
+import { Empresas } from '../schema/empresas.js'
+
 // logger
 import logger from '../utils/logger.js'
 
@@ -27,6 +33,10 @@ export function setupAssociations () {
   })
   Solicitud.belongsTo(TipoAplicacion, {
     foreignKey: 'idTipoAplicacion'
+  })
+  Solicitud.belongsTo(Almacen, {
+    foreignKey: 'idAlmacen',
+    as: 'almacenDestino'
   })
 
   // Asociaciones para productos Solicitud
@@ -51,6 +61,42 @@ export function setupAssociations () {
   })
   PushSubscriptionSchema.belongsTo(Usuario, {
     foreignKey: 'userId'
+  })
+
+  // Asociaciones directas para tablas intermedias
+  SolicitanteAlmacen.belongsTo(Usuario, { foreignKey: 'id_usuario' })
+  SolicitanteAlmacen.belongsTo(Almacen, { foreignKey: 'id_almacen' })
+  AlmacenUsuario.belongsTo(Usuario, { foreignKey: 'id_usuario' })
+  AlmacenUsuario.belongsTo(Almacen, { foreignKey: 'id_almacen' })
+  // Asociaciones para Almacenes
+  Almacen.belongsTo(Empresas, { foreignKey: 'id_empresa' })
+
+  // Usuarios que trabajan en un almacen (reciben notificaciones)
+  Almacen.belongsToMany(Usuario, {
+    through: AlmacenUsuario,
+    foreignKey: 'id_almacen',
+    otherKey: 'id_usuario',
+    as: 'usuariosAlmacen'
+  })
+  Usuario.belongsToMany(Almacen, {
+    through: AlmacenUsuario,
+    foreignKey: 'id_usuario',
+    otherKey: 'id_almacen',
+    as: 'almacenesTrabajo'
+  })
+
+  // Almacenes asignados a solicitantes (pueden enviar solicitudes)
+  Almacen.belongsToMany(Usuario, {
+    through: SolicitanteAlmacen,
+    foreignKey: 'id_almacen',
+    otherKey: 'id_usuario',
+    as: 'solicitantes'
+  })
+  Usuario.belongsToMany(Almacen, {
+    through: SolicitanteAlmacen,
+    foreignKey: 'id_usuario',
+    otherKey: 'id_almacen',
+    as: 'almacenesAsignados'
   })
 
   logger.info('✔ Asociaciones configuradas correctamente')

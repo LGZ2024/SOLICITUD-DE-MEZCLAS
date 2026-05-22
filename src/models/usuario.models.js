@@ -111,6 +111,23 @@ export class UsuarioModel {
     }
   }
 
+  static async getMezcladores () {
+    try {
+      const usuarios = await Usuario.findAll({
+        attributes: ['id', 'nombre', 'rol', 'empresa', 'ranchos'],
+        where: { rol: 'mezclador' }
+      })
+      if (usuarios.length === 0) {
+        throw new NotFoundError('No se encontraron usuarios mezcladores')
+      }
+      return usuarios
+    } catch (e) {
+      throw new DatabaseError('Error al obtener usuarios mezcladores', {
+        originalError: e.message
+      })
+    }
+  }
+
   // uso
   static async getUserEmail ({ rol, empresa }) {
     try {
@@ -374,7 +391,7 @@ export class UsuarioModel {
         // creamos jwt
         const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, rol: usuario.rol, empresa: usuario.empresa, ranchos: usuario.ranchos, cultivo: usuario.variedad }, envs.SECRET_JWT_KEY, { expiresIn: '24h' })
 
-        return { message: 'Usuario logueado correctamente', token, rol: usuario.rol, user: { nombre: usuario.nombre, rol: usuario.rol, empresa: usuario.empresa } }
+        return { message: 'Usuario logueado correctamente', token, rol: usuario.rol, user: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol, empresa: usuario.empresa } }
       } catch (error) {
         logger.logError(error, {
           ...logContext,

@@ -81,6 +81,25 @@
                         </div>
                     </div>
 
+                    <!-- Campo de Almacén -->
+                    <div class="mb-4">
+                        <label for="almacen_programar" class="form-label fw-semibold text-primary">
+                            <i class="bi bi-building me-2"></i>Almacén Destino
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-box-seam text-primary"></i>
+                            </span>
+                            <select id="almacen_programar" class="form-select form-select-lg" required>
+                                <option value="">Cargando almacenes...</option>
+                            </select>
+                        </div>
+                        <small class="text-muted">Selecciona el almacén al que se enviará esta solicitud</small>
+                        <div class="invalid-feedback">
+                            Por favor, selecciona un almacén
+                        </div>
+                    </div>
+
                     <!-- Campo de Intervalo -->
                     <div class="mb-4">
                         <label for="intervalo_programar" class="form-label fw-semibold text-primary">

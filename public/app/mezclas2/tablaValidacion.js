@@ -146,10 +146,12 @@ const configurarFomulario = () => {
   })
 }
 
-// Función para establecer valores en el formulario
 const establecerValoresSolicitud = async ({ data }) => {
+  const user = localStorage.getItem('user')
+  const usuario = JSON.parse(user)
   document.getElementById('idSolicit').value = data.id
   document.getElementById('id').value = data.id
+  document.getElementById('idUsuarioSolicita').value = usuario.id
   document.getElementById('solicita').value = data.usuario
   document.getElementById('ranchoDestino').value = data.ranchoDestino
   document.getElementById('empresa').value = data.empresa
@@ -267,5 +269,49 @@ const establecerValoresSolicitud = async ({ data }) => {
   window.setupModalButtons(modalButtons)
 }
 
+// Cargar almacenes del usuario solicitante en el select indicado
+const cargarAlmacenesUsuario = async (idUsuario, selectId = 'almacen_validacion') => {
+  try {
+    const select = document.getElementById(selectId)
+    if (!select) return
+
+    select.innerHTML = '<option value="">Cargando almacenes...</option>'
+    select.disabled = true
+
+    const response = await fetch(`/api/mezclas/almacenes/${idUsuario}`)
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`)
+    }
+
+    const data = await response.json()
+    const almacenes = data.almacenes || []
+
+    select.innerHTML = '<option value="">Selecciona un almacén</option>'
+
+    if (almacenes.length === 0) {
+      select.innerHTML = '<option value="">No hay almacenes asignados</option>'
+      select.disabled = true
+      return
+    }
+
+    almacenes.forEach(almacen => {
+      const opt = document.createElement('option')
+      opt.value = almacen.id
+      opt.textContent = almacen.nombre
+      select.appendChild(opt)
+    })
+
+    select.disabled = false
+    select.required = true
+  } catch (error) {
+    console.error('Error cargando almacenes:', error)
+    const select = document.getElementById(selectId)
+    if (select) {
+      select.innerHTML = '<option value="">Error cargando almacenes</option>'
+      select.disabled = true
+    }
+  }
+}
+
 // Exportar funciones
-export { iniciarValidacion }
+export { iniciarValidacion, cargarAlmacenesUsuario }

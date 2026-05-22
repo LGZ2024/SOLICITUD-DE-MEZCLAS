@@ -20,6 +20,17 @@ import { iniciarCentroCoste, verCentroCoste } from './tablaCentroCoste.js'
 import { iniciarEmpresas, verEmpresas } from './tablaEmpresa.js'
 import { iniciarDepartamentos, verDepartamentos } from './tablaDepartamentos.js'
 import { iniciarRanchos, verRanchos } from './tablaRancho.js'
+import {
+  iniciarAlmacenes,
+  verAlmacenes,
+  iniciarSolicitantesAlmacenes,
+  verSolicitantesAlmacenes,
+  iniciarTrabajadoresAlmacenes,
+  verTrabajadoresAlmacenes,
+  cargarSelects,
+  asignarSolicitante,
+  asignarTrabajador
+} from './tablaAlmacenes.js'
 
 // Función para capitalizar la primera letra de cada palabra
 const capitalizarPalabras = (str) => {
@@ -61,6 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
     tablaEmpresas: document.getElementById('tbEmpresas'),
     tablaDepartamentos: document.getElementById('tbDepartamentos'),
     tablaRanchos: document.getElementById('tbRanchos'),
+    tablaAlmacenes: document.getElementById('tbAlmacenes'),
+    tablaSolicitantesAlmacenes: document.getElementById('tbSolicitantesAlmacenes'),
+    tablaTrabajadoresAlmacenes: document.getElementById('tbTrabajadoresAlmacenes'),
     // FORMULARIOS
     formActivos: document.getElementById('formActivos'),
     formUsuarios: document.getElementById('formUsuarios'),
@@ -81,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     formEmpresa: document.getElementById('formEmpresa'),
     formDepartamento: document.getElementById('formDepartamento'),
     formRancho: document.getElementById('formRancho'),
+    formAlmacen: document.getElementById('formAlmacen'),
     // SELECT OPTION
     optionCentroCoste: document.getElementById('centro_coste'),
     optionEstado: document.getElementById('estadoE'),
@@ -775,6 +790,57 @@ document.addEventListener('DOMContentLoaded', () => {
               clearDynamicCache() // Limpiar caché dinámico antes de recargar
               iniciarRanchos()
               await verRanchos()
+            })
+          }
+        }
+      } catch (error) {
+        hideSpinner()
+        await actualizarUI(() => {
+          mostrarMensaje({ msg: error.message, type: 'error' })
+        })
+      } finally {
+        hideSpinner()
+        await actualizarUI(() => {
+          if (submitBtn) submitBtn.disabled = false
+          else if (elementos.btnRegistrar) elementos.btnRegistrar.disabled = false
+        })
+      }
+    },
+    async handleSubmitAgregarAlmacen (e) {
+      e.preventDefault()
+      showSpinner()
+
+      const submitBtn = obtenerSubmitBtn(e)
+      await actualizarUI(() => {
+        if (submitBtn) submitBtn.disabled = true
+        else if (elementos.btnRegistrar) elementos.btnRegistrar.disabled = true
+      })
+
+      const formData = new FormData(e.target)
+      const datos = Object.fromEntries(formData.entries())
+
+      const camposRequeridos = ['nombre', 'id_empresa']
+      const camposValidos = await validarFormulario(camposRequeridos)
+
+      let url, method
+      if (document.getElementById('almacenId')?.value) {
+        url = `/api/almacenes/${document.getElementById('almacenId').value}`
+        method = 'PUT'
+      } else {
+        url = '/api/almacenes'
+        method = 'POST'
+      }
+
+      try {
+        if (!camposValidos === false) {
+          const respuesta = await fetchApi(url, method, datos)
+          await respuestaFetch({ respuesta, formularios: elementos.formAlmacen, modal: 'modalAlmacen', button: submitBtn || elementos.btnRegistrar })
+          if (elementos.tablaAlmacenes) {
+            actualizarUI(async () => {
+              clearDynamicCache()
+              iniciarAlmacenes()
+              await verAlmacenes()
+              cargarSelects()
             })
           }
         }
@@ -1796,6 +1862,9 @@ document.addEventListener('DOMContentLoaded', () => {
   inicializarFormulario(elementos.formDepartamento, handlers.handleSubmitAgregarDepartamento)
   inicializarFormulario(elementos.formEmpresa, handlers.handleSubmitAgregarEmpresa)
   inicializarFormulario(elementos.formRancho, handlers.handleSubmitAgregarRancho)
+  if (elementos.formAlmacen) {
+    inicializarFormulario(elementos.formAlmacen, handlers.handleSubmitAgregarAlmacen)
+  }
   // Inicializaciones especiales
   if (elementos.formFactura) {
     handlers.handleInicairDivsCentroCoste()
@@ -1817,7 +1886,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'staticBackdrop', // Modal centro de coste
       'modalEmpresa', // Modal empresa
       'modalDepartamento', // Modal departamento
-      'modalRancho' // Modal rancho
+      'modalRancho', // Modal rancho
+      'modalAlmacen' // Modal almacen
     ]
 
     // Inicializar cada modal si existe
@@ -1954,6 +2024,19 @@ document.addEventListener('DOMContentLoaded', () => {
     actualizarUI(async () => {
       iniciarRanchos()
       await verRanchos()
+    })
+  }
+  if (elementos.tablaAlmacenes) {
+    actualizarUI(async () => {
+      await cargarSelects()
+      iniciarAlmacenes()
+      await verAlmacenes()
+      asignarSolicitante()
+      asignarTrabajador()
+      iniciarSolicitantesAlmacenes()
+      await verSolicitantesAlmacenes()
+      iniciarTrabajadoresAlmacenes()
+      await verTrabajadoresAlmacenes()
     })
   }
 })

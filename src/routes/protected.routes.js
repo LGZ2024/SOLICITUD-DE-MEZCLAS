@@ -39,6 +39,7 @@ export const createProtetedRouter = () => {
   router.get('/empresas/', adminController.empresas)
   router.get('/departamentos/', adminController.departamentos)
   router.get('/ranchos/', adminController.ranchos)
+  router.get('/almacenes', adminController.almacenes)
 
   // graficas
   router.get('/grafica/:tipo', commonController.graficas)

@@ -59,6 +59,18 @@ export class UsuarioController {
     return res.json(usuario)
   })
 
+  // obtener todos los usuarios solicitantes
+  getSolicitantes = asyncHandler(async (req, res) => {
+    const usuario = await this.usuarioModel.getSolicitantes()
+    return res.json(usuario)
+  })
+
+  // obtener todos los usuarios mezcladores
+  getMezcladores = asyncHandler(async (req, res) => {
+    const usuarios = await this.usuarioModel.getMezcladores()
+    return res.json(usuarios)
+  })
+
   // obtener todos los usuarios por empresa
   getUsuarios = asyncHandler(async (req, res) => {
     const { user } = req.session

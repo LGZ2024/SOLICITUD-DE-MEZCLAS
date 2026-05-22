@@ -207,6 +207,11 @@ const solicitudConfig = {
     type: DataTypes.DATE,
     field: 'fechaProgramadaValidacion',
     allowNull: true
+  },
+  idAlmacen: {
+    type: DataTypes.INTEGER,
+    field: 'idAlmacen',
+    allowNull: true
   }
 }
 

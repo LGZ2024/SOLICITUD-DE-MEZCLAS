@@ -64,8 +64,13 @@ export class AdminPageController {
 
   ranchos = async (req, res) => {
     const { user } = req.session
-    // verificamos si existe un usuario
     if (!user) return res.status(403).render('errorPage', { codeError: '403', errorMsg: 'Acceso no utorizado' })
     res.render('pages/catalogo/ranchos', { rol: user.rol, nombre: user.nombre, user })
+  }
+
+  almacenes = async (req, res) => {
+    const { user } = req.session
+    if (!user) return res.status(403).render('errorPage', { codeError: '403', errorMsg: 'Acceso no autorizado' })
+    res.render('pages/admin/almacenes', { user, rol: user.rol, titulo: 'Almacenes' })
   }
 }

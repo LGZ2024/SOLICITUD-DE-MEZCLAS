@@ -41,6 +41,7 @@ import { createDashboardRouter } from '../routes/dashboard.routes.js'
 // ruta para creacion de archivops pdf
 import { createPdfRouter } from '../routes/pdf.routes.js'
 import { createPushRouter } from '../routes/push.routes.js'
+import { createAlmacenesRouter } from '../routes/almacenes.routes.js'
 
 // Models
 import { UsuarioModel } from '../models/usuario.models.js'
@@ -224,6 +225,7 @@ export const startServer = async (options) => {
   }
   // rutas API
   app.use('/api/', createPushRouter())
+  app.use('/api/almacenes', authenticate, createAlmacenesRouter())
   app.use('/api/usuario/', createUsuarioRouter({ usuarioModel: UsuarioModel }))
   app.use('/api/', authenticate, createCentroCosteRouter({ centroModel: CentroCosteModel }))
   app.use('/api/', authenticate, createMezclasRouter({ mezclaModel: MezclaModel }))

@@ -1,49 +1,30 @@
 // Modelos de Base de Datos
-
 import { Solicitud } from '../schema/mezclas.js'
-
 import { SolicitudProductos } from '../schema/solicitud_receta.js'
-
 import { Usuario } from '../schema/usuarios.js'
-
 import { Centrocoste } from '../schema/centro.js'
-
 import { Aplicaciones } from '../schema/aplicaciones.js'
-
 import { TipoAplicacion } from '../schema/tipo_aplicacion.js'
 
 // Configuraciones
-
 import { enviarCorreo } from '../config/smtp.js'
-
 import { PushService } from '../services/push.service.js'
 
 // Modelos de Negocio
-
 import { CentroCosteModel } from '../models/centro.models.js'
-
 import { UsuarioModel } from '../models/usuario.models.js'
+import { AlmacenModel } from '../models/almacen.models.js'
 
 // Utilidades
-
 import { format } from 'date-fns'
-
 import { DbHelper } from '../utils/dbHelper.js'
-
 import logger from '../utils/logger.js'
-
 import {
-
   ValidationError,
-
   NotFoundError,
-
   DatabaseError,
-
   CustomError,
-
   MezclaOperationError
-
 } from '../utils/CustomError.js'
 
 import { Op } from 'sequelize'
@@ -53,24 +34,19 @@ export class MezclaModel {
 
   static #validarDatos (datos = {}, camposRequeridos = []) {
     const errores = []
-
     const recibidos = {}
 
     camposRequeridos.forEach(campo => {
       if (!datos[campo]) {
         errores.push(`El campo ${campo} es requerido`)
       }
-
       recibidos[campo] = !!datos[campo]
     })
 
     if (errores.length > 0) {
       throw new ValidationError('Datos requeridos no proporcionados', {
-
         errores,
-
         recibidos
-
       })
     }
   }
@@ -78,17 +54,12 @@ export class MezclaModel {
   static async #ejecutarTransaccion (operacion, callback, logContext, transaction) {
     try {
       const resultado = await callback(transaction)
-
       return resultado
     } catch (error) {
       logger.logDBTransaction(operacion, 'rolled_back', {
-
         error: error.message,
-
         correlationId: logContext.correlationId
-
       })
-
       throw error
     }
   }
@@ -99,15 +70,12 @@ export class MezclaModel {
     return await DbHelper.withTransaction(async (transaction) => {
       try {
         logger.logModelOperation('CREATE_MEZCLA_modelo', 'started', logContext)
-
         this.#validarDatos(data, ['empresaPertece', 'rancho', 'centroCoste', 'productos'])
-
         const resultado = await this.#ejecutarTransaccion('CREATE_MEZCLA', async () => {
           const { variedad, porcentajes } = await this.#procesarVariedades({
             data,
             transaction
           })
-
           const solicitud = await this.#crearSolicitudBase({
             data,
             variedad,
@@ -116,7 +84,6 @@ export class MezclaModel {
             rol,
             transaction
           })
-
           // Validar que la solicitud se creó correctamente y tiene ID
           if (!solicitud || !solicitud.id) {
             throw new Error('Error al crear la solicitud: no se generó ID')
@@ -124,55 +91,36 @@ export class MezclaModel {
 
           if (data.productos?.length) {
             await this.#procesarProductos({
-
               productos: data.productos,
-
               idSolicitud: solicitud.id,
-
               transaction
-
             })
           }
 
           return {
-
             message: 'Solicitud de mezcla registrada correctamente',
-
             idSolicitud: solicitud.id,
-
             fechaSolicitud: solicitud.fechaSolicitud,
-
             data: solicitud
-
           }
         }, logContext)
 
         logger.logOperation('CREATE_MEZCLA_modelo', 'completed', {
-
           ...logContext,
-
           duration: Date.now() - new Date(logContext.timestamp).getTime()
-
         })
 
         return resultado
       } catch (error) {
         logger.logError(error, {
-
           ...logContext,
-
           stack: error.stack
-
         })
 
         if (error instanceof CustomError) throw error
-
         throw new MezclaOperationError('CREATE', 'Error al registrar solicitud de mezcla', {
-
           originalError: error.message,
-
           context: logContext
-
         })
       }
     })
@@ -254,55 +202,31 @@ export class MezclaModel {
             const m = mezcla.toJSON()
 
             return {
-
               id: m.id,
-
               usuario: m.usuario?.nombre || 'Usuario no encontrado',
-
+              idUsuarioSolicita: m.idUsuarioSolicita,
               fechaSolicitud: m.fechaSolicitud,
-
               fechaAplicacion: m.fechaAplicacion,
-
               ranchoDestino: m.ranchoDestino,
-
               notaMezcla: m.notaMezcla,
-
               empresa: m.empresa,
-
               centroCoste: m.centrocoste?.centroCoste || 'Centro no encontrado',
-
               variedad: m.variedad,
-
               FolioReceta: m.folio,
-
               temporada: m.temporada,
-
               cantidad: m.cantidad,
-
               prensetacion: m.presentacion,
-
               metodoAplicacion: m.metodoAplicacion,
-
               tipoAplicacion: m.tipo_aplicacion,
-
               aplicacion: m.aplicacione,
-
               imagenEntrega: m.imagenEntrega,
-
               descripcion: m.descripcion,
-
               fechaEntrega: m.fechaEntrega,
-
               status: m.status,
-
               intervalo: m.intervalo,
-
               convencional: m.convencional,
-
               fechaProgramadaValidacion: m.fechaProgramadaValidacion,
-
               ...m.status === 'Cancelada' && { motivoCancelacion: m.motivoCancelacion }
-
             }
           })
           // eliminar duplicados
@@ -338,32 +262,20 @@ export class MezclaModel {
     return await DbHelper.withTransaction(async (transaction) => {
       try {
         logger.logModelOperation('CREATE_MEZCLA_modelo', 'started', logContext)
-
         this.#validarDatos(data, ['empresaPertece', 'rancho', 'centroCoste', 'productos'])
-
         const resultado = await this.#ejecutarTransaccion('CREATE_MEZCLA', async () => {
           const { variedad, porcentajes } = await this.#procesarVariedades({
-
             data,
-
             transaction
-
           })
 
           const solicitud = await this.#crearSolicitudBaseAdmin({
-
             data,
-
             variedad,
-
             porcentajes,
-
             idUsuario,
-
             imagen,
-
             transaction
-
           })
 
           // Validar que la solicitud se creó correctamente y tiene ID
@@ -373,125 +285,79 @@ export class MezclaModel {
 
           if (data.productos?.length) {
             await this.#procesarProductos({
-
               productos: data.productos,
-
               idSolicitud: solicitud.id,
-
               transaction
-
             })
           }
 
           return {
-
             message: 'Solicitud de mezcla registrada correctamente',
-
             idSolicitud: solicitud.id,
-
             fechaSolicitud: solicitud.fechaSolicitud,
-
             data: solicitud
-
           }
         }, logContext)
 
         logger.logOperation('CREATE_MEZCLA_modelo', 'completed', {
-
           ...logContext,
-
           duration: Date.now() - new Date(logContext.timestamp).getTime()
-
         })
 
         return resultado
       } catch (error) {
         console.log(error)
-
         logger.logError(error, {
-
           ...logContext,
-
           stack: error.stack
-
         })
 
         if (error instanceof CustomError) throw error
-
         throw new MezclaOperationError('CREATE', 'Error al registrar solicitud de mezcla', {
-
           originalError: error.message,
-
           context: logContext
-
         })
       }
     })
   }
 
   static async cerrarSolicitud ({ imagen, idSolicitud, idUsuario, logContext, logger }) {
-    console.log(imagen, idSolicitud)
-
     return await DbHelper.withTransaction(async (transaction) => {
       try {
         logger.logOperation('CERRAR_SOLICITUD_modelo', 'started', logContext)
-
         const resultado = await this.#ejecutarTransaccion('CERRAR_SOLICITUD', async (transaction) => {
           const solicitud = await this.#buscarSolicitud({
-
             id: idSolicitud,
-
             transaction
-
           })
 
           const imagenPath = `/uploads/fotos_mezclas/${imagen.filename}`
-
           const { solicitudActualizada } = await this.#actualizarSolicitud({
-
             solicitud,
-
             data: {
-
               imagenPath,
-
               fecha: new Date()
-
             },
-
             idUsuario,
-
             transaction,
-
             logContext
-
           })
 
           await this.#notificarCierreSolicitud({
-
             solicitud: solicitudActualizada,
-
             idUsuario
-
           })
 
           return {
-
             message: 'Solicitud cerrada correctamente',
-
             status: solicitudActualizada.status,
-
             idUsuarioSolicita: solicitudActualizada.idUsuarioSolicita,
-
             id: solicitudActualizada.id
-
           }
         }, logContext, transaction)
 
         logger.logOperation('CERRAR_SOLICITUD', 'completed', {
-
           ...logContext,
-
           duration: Date.now() - new Date(logContext.timestamp).getTime()
 
         })
@@ -499,21 +365,14 @@ export class MezclaModel {
         return resultado
       } catch (error) {
         logger.logError(error, {
-
           ...logContext,
-
           stack: error.stack
-
         })
 
         if (error instanceof CustomError) throw error
-
         throw new MezclaOperationError('CLOSE', 'Error al cerrar solicitud', {
-
           originalError: error.message,
-
           context: logContext
-
         })
       }
     })
@@ -523,11 +382,8 @@ export class MezclaModel {
     return await DbHelper.withTransaction(async (transaction) => {
       try {
         // Validar datos de entrada
-
         this.#validarDatos({ data, idUsuario }, ['data', 'idUsuario'])
-
         // Procesar todas las solicitudes en paralelo
-
         const resultados = await Promise.all(data.map(async (estado) => {
           try {
             return await this.#procesarSolicitud({
@@ -577,48 +433,45 @@ export class MezclaModel {
     return await DbHelper.withTransaction(async (transaction) => {
       try {
         this.#validarDatos({ idSolicitud, data }, ['idSolicitud', 'data'])
-
         logger.info('Iniciando validación de solicitudes', {
-
           ...logContext,
-
           solicitudesCount: data.length
-
         })
 
         const solicitud = await Solicitud.findByPk(idSolicitud)
-
         if (!solicitud) {
           throw new NotFoundError(`Solicitud ${idSolicitud} no encontrada`)
+        }
+
+        const updateData = {
+          fechaAplicacion: data.fechaAplicacion,
+          fechaSolicitud: new Date(),
+          convencional: data.convencional,
+          intervalo: data.intervalo ? data.intervalo : solicitud.intervalo
+        }
+
+        if (data.idAlmacen) {
+          updateData.idAlmacen = data.idAlmacen
         }
 
         // configuracion para jalisco atemajac y seccion 7 fresas
         if (data.ranchoDestino === 'Atemajac' || data.ranchoDestino === 'Seccion 7 Fresas') {
           if (user.rol === 'adminMezclador') {
             await solicitud.update({
-              status: 'Pendiente',
-              fechaAplicacion: data.fechaAplicacion,
-              fechaSolicitud: new Date(),
-              convencional: data.convencional,
-              intervalo: data.intervalo ? data.intervalo : solicitud.intervalo
+              ...updateData,
+              status: 'Pendiente'
             }, { transaction })
           } else {
             await solicitud.update({
-              status: 'Confirmacion',
-              fechaAplicacion: data.fechaAplicacion,
-              fechaSolicitud: new Date(),
-              convencional: data.convencional,
-              intervalo: data.intervalo ? data.intervalo : solicitud.intervalo
+              ...updateData,
+              status: 'Confirmacion'
             }, { transaction })
           }
         } else {
-        // configuracion para el resto de ranchos
+          // configuracion para el resto de ranchos
           await solicitud.update({
-            status: 'Pendiente',
-            fechaAplicacion: data.fechaAplicacion,
-            fechaSolicitud: new Date(),
-            convencional: data.convencional,
-            intervalo: data.intervalo ? data.intervalo : solicitud.intervalo
+            ...updateData,
+            status: 'Pendiente'
           }, { transaction })
         }
 
@@ -3497,6 +3350,10 @@ export class MezclaModel {
             solicitud.intervalo = data.intervalo
           }
 
+          if (data.idAlmacen) {
+            solicitud.idAlmacen = data.idAlmacen
+          }
+
           const solicitudActualizada = await solicitud.save({ transaction })
 
           return {
@@ -3919,7 +3776,7 @@ export class MezclaModel {
         throw new NotFoundError(`Solicitud ${estado.id_solicitud} no encontrada`)
       }
 
-      // Actualizar solicitud
+      // Actualizar solicitud con almacen seleccionado
       logger.debug('Actualizando solicitud', {
         ...estado
       })
@@ -3928,42 +3785,26 @@ export class MezclaModel {
 
       solicitud.idUsuarioValida = idUsuario
 
+      // Guardar almacen si fue proporcionado
+      if (estado.idAlmacen) {
+        solicitud.idAlmacen = estado.idAlmacen
+      }
+
       await solicitud.save({ transaction })
 
-      // Obtener mezclador según la empresa
-
+      // Obtener usuarios del almacen seleccionado para notificaciones
       let mezcladores = []
 
-      if (solicitud.empresa === 'Moras Finas' || solicitud.empresa === 'Bayas del Centro') {
-        mezcladores = await UsuarioModel.getUserEmail({
-
-          rol: 'mezclador',
-
-          empresa: solicitud.empresa
-
-        })
-      } else if (solicitud.empresa === 'Lugar Agricola') {
-        mezcladores = await UsuarioModel.getUserEmailRancho({
-
-          rol: 'mezclador',
-          empresa: 'Bioagricultura',
-          rancho: 'Atemajac'
-
-        })
-      } else {
-        mezcladores = await UsuarioModel.getUserEmailRancho({
-
-          rol: 'mezclador',
-
-          empresa: solicitud.empresa,
-
-          rancho: solicitud.ranchoDestino
-
+      if (solicitud.idAlmacen) {
+        // Nuevo flujo: usar usuarios del almacen
+        mezcladores = await AlmacenModel.getUsuariosByAlmacen(solicitud.idAlmacen)
+        logger.info('Notificaciones enviadas a usuarios del almacen', {
+          almacenId: solicitud.idAlmacen,
+          count: mezcladores.length
         })
       }
 
       // Obtener solicitante
-
       const solicitante = await UsuarioModel.getOneId({
 
         id: solicitud.idUsuarioSolicita
@@ -3971,33 +3812,21 @@ export class MezclaModel {
       })
 
       // Enviar notificaciones
-
       if (mezcladores?.length && solicitante) {
         console.log('enviando notificaciones')
 
         await this.#enviarNotificaciones({
-
           mezcladores,
-
           solicitante,
-
           solicitud,
-
           user,
-
           logger,
-
           logContext
-
         })
       }
-
       return {
-
         idSolicitud: estado.id_solicitud,
-
         empresa: solicitud.empresa,
-
         status: 'procesado'
 
       }

@@ -7,6 +7,7 @@ import { PushService } from './push.service.js'
 
 import logger from '../utils/logger.js'
 import { UsuarioModel } from '../models/usuario.models.js'
+import { AlmacenModel } from '../models/almacen.models.js'
 import { envs } from '../config/env.mjs'
 import { ReporteFertilizacionService } from './reporte_fertilizacion.service.js'
 import { Ranchos } from '../schema/ranchos.js'
@@ -166,11 +167,21 @@ export class SchedulerService {
 
           // Determinar destinatarios
           logger.info(`📧 Determinando destinatarios para solicitud ${solicitud.id}...`)
-          const destinatarios = await NotificationService.determinarDestinatarios({
-            rancho: solicitud.ranchoDestino,
-            empresa: solicitud.empresa,
-            user: userSolicita
-          })
+
+          let destinatarios = []
+
+          if (solicitud.idAlmacen) {
+            // Nuevo flujo: usar usuarios del almacen
+            destinatarios = await AlmacenModel.getUsuariosByAlmacen(solicitud.idAlmacen)
+            logger.info(`📦 Usando almacen ${solicitud.idAlmacen}: ${destinatarios.length} destinatario(s)`)
+          } else {
+            // Fallback: logica anterior por empresa/rancho
+            destinatarios = await NotificationService.determinarDestinatarios({
+              rancho: solicitud.ranchoDestino,
+              empresa: solicitud.empresa,
+              user: userSolicita
+            })
+          }
 
           logger.info(`📧 ${destinatarios.length} destinatario(s) encontrado(s)`)
 

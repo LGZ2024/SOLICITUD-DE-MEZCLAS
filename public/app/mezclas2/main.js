@@ -10,7 +10,7 @@ import { SolicitudFormulario } from './cerrarMezcla.js'
 
 // tablas
 import { iniciarProductosReceta, verProductosReceta } from './productos.js'
-import { iniciarValidacion } from './tablaValidacion.js'
+import { iniciarValidacion, cargarAlmacenesUsuario } from './tablaValidacion.js'
 import { iniciarPendiente, verPendiente } from './tablaSolicitudPendiente.js'
 import { iniciarProceso, verProceso } from './tablaSolicitudProceso.js'
 import { iniciarCompletadas, verCompletadas } from './tablaSolicitudCompletada.js'
@@ -658,7 +658,7 @@ document.addEventListener('DOMContentLoaded', () => {
       url = '/api/mezclas/registro'
       // OBTENEMOS DATOS DEL CENTRO DE COTE PARA SABER LA EMPRESA A LA QUE PERTENECE
       const empresaPertece = localStorage.getItem('empresa')
-      const empresa = empresaPertece?.replace(/"/g, "")
+      const empresa = empresaPertece?.replace(/"/g, '')
       receta = {
         tipo,
         rancho: document.getElementById('rancho').value.trim(),
@@ -1068,7 +1068,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ejecutarSeguros(async () => {
         const response = await fetchApi(url, metod)
         const data = await response.json()
-        
+
         console.log('data.empresa', data[0]?.empresa)
         if (data[0]?.empresa) {
           // validamos si empresa ya esta guardada en localStorage
@@ -1779,7 +1779,12 @@ document.addEventListener('DOMContentLoaded', () => {
           hideSpinner()
           return
         }
-
+        // Cargar almacenes del usuario solicitante
+        const user = localStorage.getItem('user')
+        const usuario = JSON.parse(user)
+        if (usuario.id) {
+          await cargarAlmacenesUsuario(usuario.id)
+        }
         $('#modalFechaAplicacion').modal('show')
         $('#modalInformacion').modal('hide')
       } catch (error) {
@@ -1812,12 +1817,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const intervalo = document.getElementById('intervalo_validacion').value
+        const idAlmacen = document.getElementById('almacen_validacion')?.value
+
+        if (!idAlmacen) {
+          mostrarError('Por favor, selecciona un almacén')
+          hideSpinner()
+          return
+        }
 
         const datos = {
           ranchoDestino: document.getElementById('ranchoDestino').value,
           fechaAplicacion: document.getElementById('fecha_de_aplicaciones').value,
           convencional: document.getElementById('convencional_validacion')?.checked ? 0 : 1,
-          intervalo
+          intervalo,
+          idAlmacen: parseInt(idAlmacen)
         }
 
         // Enviar datos al servidor
@@ -2230,7 +2243,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // eslint-disable-next-line no-undef
       $('#modalCancelacion').modal('show')
     },
-    handleBtnProgramar () {
+    async handleBtnProgramar () {
       const id = document.getElementById('id').value || document.getElementById('idSolicit').value
       const fechaAplicacion = document.getElementById('fecha_de_aplicacion').value
 
@@ -2244,6 +2257,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const fecha = new Date(fechaAplicacion.split('/').reverse().join('-'))
         const fechaFormateada = fecha.toISOString().split('T')[0]
         document.getElementById('fecha_aplicacion_programar').value = fechaFormateada
+      }
+
+      // Cargar almacenes del usuario solicitante
+      const user = localStorage.getItem('user')
+      const usuario = JSON.parse(user)
+      if (usuario.id) {
+        await cargarAlmacenesUsuario(usuario.id, 'almacen_programar')
       }
     },
     async handleGuardarProgramacion (event) {
@@ -2276,11 +2296,19 @@ document.addEventListener('DOMContentLoaded', () => {
       console.log(d)
       console.log(da)
 
+      const idAlmacen = document.getElementById('almacen_programar')?.value
+      if (!idAlmacen) {
+        mostrarError('Por favor, selecciona un almacén')
+        hideSpinner()
+        return
+      }
+
       const datos = {
         fechaProgramacion,
         fechaAplicacion,
         convencional: document.getElementById('convencional_programar')?.checked ? 0 : 1,
-        intervalo
+        intervalo,
+        idAlmacen: parseInt(idAlmacen)
       }
       // Enviar datos al servidor
       const respuesta = await fetchApi(url, 'PATCH', datos)

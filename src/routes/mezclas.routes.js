@@ -1,10 +1,12 @@
 import { Router } from 'express'
 import { MezclasController } from '../controller/mezclas.controller.js'
+import { AlmacenController } from '../controller/almacen.controller.js'
 import { uploadFotoMezclas } from '../middlewares/upload.js'
 
 export const createMezclasRouter = ({ mezclaModel }) => {
   const router = Router()
   const mezclasController = new MezclasController({ mezclaModel })
+  const almacenController = new AlmacenController()
 
   // Crear solicitud
   router.post('/mezclas/registro', mezclasController.create) // crear solicitud
@@ -37,5 +39,9 @@ export const createMezclasRouter = ({ mezclaModel }) => {
 
   // duplicar
   router.post('/mezclas/duplicar/:idSolicitud', mezclasController.duplicar)
+
+  // Almacenes - obtener almacenes asignados a un usuario solicitante
+  router.get('/mezclas/almacenes/:idUsuario', almacenController.getAlmacenesByUsuario)
+
   return router
 }

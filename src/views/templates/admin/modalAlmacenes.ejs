@@ -1,0 +1,35 @@
+<div class="modal fade" id="modalAlmacen" tabindex="-1" aria-labelledby="modalAlmacenLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalAlmacenLabel"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formAlmacen">
+                    <input type="hidden" id="almacenId" name="id">
+                    <div class="form-group">
+                        <label for="almacenNombre">Nombre</label>
+                        <input type="text" class="form-control" id="almacenNombre" name="nombre" placeholder="Nombre del almacén" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="almacenEmpresa">Empresa</label>
+                        <select name="id_empresa" class="form-control" id="almacenEmpresa" required>
+                            <option value="">Selecciona una empresa</option>
+                            <option value="Moras Finas">Moras Finas</option>
+                            <option value="Bayas del Centro">Bayas del Centro</option>
+                            <option value="Bioagricultura">Bioagricultura</option>
+                            <option value="Lugar Agricola">Lugar Agricola</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="submit" form="formAlmacen" class="btn btn-primary" id="btnGuardarAlmacen">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
