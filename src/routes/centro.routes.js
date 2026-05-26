@@ -12,6 +12,9 @@ export const createCentroCosteRouter = ({ centroModel }) => {
   // obtener variedades de centro de coste por id
   router.get('/centros_coste/:id/variedades', centroController.getVariedadPorCentroCoste)
 
+  // obtener Cultivo por rancho
+  router.get('/centros_coste/:rancho/cultivos', centroController.getCultivosPorRancho)
+
   // obtener todos los centros de costo
   router.get('/centros_coste', centroController.getAll)
   router.post('/centros_coste', centroController.create)

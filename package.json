@@ -34,7 +34,8 @@
     "security:fix": "npm audit fix",
     "security:check": "npm audit --json",
     "install:prod": "npm ci --only=production",
-    "install:dev": "npm ci"
+    "install:dev": "npm ci",
+    "migrate":"scripts/migrate-usuarios-permisos-mjs"
   },
   "jest": {
     "testEnvironment": "node",

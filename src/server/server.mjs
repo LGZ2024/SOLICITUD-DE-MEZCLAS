@@ -42,6 +42,8 @@ import { createDashboardRouter } from '../routes/dashboard.routes.js'
 import { createPdfRouter } from '../routes/pdf.routes.js'
 import { createPushRouter } from '../routes/push.routes.js'
 import { createAlmacenesRouter } from '../routes/almacenes.routes.js'
+import { createUsuarioRanchosRouter } from '../routes/usuario_ranchos.routes.js'
+import { createUsuarioPermisosRouter } from '../routes/usuario_permisos.routes.js'
 
 // Models
 import { UsuarioModel } from '../models/usuario.models.js'
@@ -226,6 +228,8 @@ export const startServer = async (options) => {
   // rutas API
   app.use('/api/', createPushRouter())
   app.use('/api/almacenes', authenticate, createAlmacenesRouter())
+  app.use('/api/usuarios-ranchos', authenticate, createUsuarioRanchosRouter())
+  app.use('/api/usuarios-permisos', authenticate, createUsuarioPermisosRouter())
   app.use('/api/usuario/', createUsuarioRouter({ usuarioModel: UsuarioModel }))
   app.use('/api/', authenticate, createCentroCosteRouter({ centroModel: CentroCosteModel }))
   app.use('/api/', authenticate, createMezclasRouter({ mezclaModel: MezclaModel }))

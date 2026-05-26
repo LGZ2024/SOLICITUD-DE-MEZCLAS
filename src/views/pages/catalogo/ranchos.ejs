@@ -4,8 +4,8 @@
 <head>
     <!-- Required meta tags -->
     <%- include("../../templates/head-pwa") %>
-    <!-- Estilos mínimos de accesibilidad WCAG 2.2 AA para módulo Catálogo -->
-    <link rel="stylesheet" href="/css/activos-accessibility-minimal.css">
+        <!-- Estilos mínimos de accesibilidad WCAG 2.2 AA para módulo Catálogo -->
+        <link rel="stylesheet" href="/css/activos-accessibility-minimal.css">
         <%- include("../../templates/master/cabecera") %>
 </head>
 
@@ -27,8 +27,7 @@
                                         <div class="card-body">
                                             <h4 class="card-title">Ranchos</h4>
                                             <% if (rol==="master" ) { %>
-                                                <button type="button" class="btn btn-inverse-primary mb-3"
-                                                    id="btnCrear"
+                                                <button type="button" class="btn btn-inverse-primary mb-3" id="btnCrear"
                                                     aria-label="Agregar nuevo rancho"
                                                     aria-describedby="btn-crear-rancho-desc">Agregar
                                                     Rancho</button>
@@ -38,19 +37,23 @@
                                                 <% } %>
                                                     <div class="table-responsive w-100">
                                                         <table class="table table-striped table-bordered w-100"
-                                                            id="tbRanchos"
-                                                            role="table"
-                                                            aria-label="Tabla de ranchos"
+                                                            id="tbRanchos" role="table" aria-label="Tabla de ranchos"
                                                             aria-describedby="tabla-ranchos-desc">
                                                             <caption id="tabla-ranchos-desc" class="sr-only">
-                                                                Lista de todos los ranchos registrados en el sistema con su información detallada incluyendo identificador, nombre y estado.
+                                                                Lista de todos los ranchos registrados en el sistema con
+                                                                su información detallada incluyendo identificador,
+                                                                nombre y estado.
                                                             </caption>
                                                             <thead>
                                                                 <tr role="row">
-                                                                    <th scope="col" role="columnheader" aria-sort="none">ID</th>
-                                                                    <th scope="col" role="columnheader" aria-sort="none">Rancho</th>
-                                                                    <th scope="col" role="columnheader" aria-sort="none">Estado</th>
-                                                                    <th scope="col" role="columnheader" aria-sort="none">Acciones</th>
+                                                                    <th scope="col" role="columnheader"
+                                                                        aria-sort="none">ID</th>
+                                                                    <th scope="col" role="columnheader"
+                                                                        aria-sort="none">Rancho</th>
+                                                                    <th scope="col" role="columnheader"
+                                                                        aria-sort="none">Estado</th>
+                                                                    <th scope="col" role="columnheader"
+                                                                        aria-sort="none">Acciones</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody role="rowgroup">
@@ -62,6 +65,53 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <!-- Asignación de usuarios a ranchos -->
+                            <div class="row">
+                                <div class="col-md-12 grid-margin stretch-card">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title">Asignación de Usuarios a Ranchos</h4>
+                                            <% if (rol==="master" ) { %>
+                                                <div class="row mb-3">
+                                                    <div class="col-md-4">
+                                                        <select id="selectUsuarioRancho" class="form-control"
+                                                            aria-label="Seleccionar usuario">
+                                                            <option value="">Cargando usuarios...</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <select id="selectRanchoUsuario" class="form-control"
+                                                            aria-label="Seleccionar rancho">
+                                                            <option value="">Cargando ranchos...</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <button type="button" class="btn btn-success"
+                                                            id="btnAsignarUsuarioRancho">Asignar</button>
+                                                    </div>
+                                                </div>
+                                                <% } %>
+                                                    <div class="table-responsive w-100">
+                                                        <table class="table table-striped table-bordered w-100"
+                                                            id="tbAsignacionesRanchos" role="table"
+                                                            aria-label="Tabla de asignación de usuarios a ranchos">
+                                                            <thead>
+                                                                <tr role="row">
+                                                                    <th scope="col">Usuario</th>
+                                                                    <th scope="col">Rancho</th>
+                                                                    <th scope="col">Acciones</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody role="rowgroup">
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                         <!-- content-wrapper ends -->
                         <!-- partial:partials/_footer.html -->

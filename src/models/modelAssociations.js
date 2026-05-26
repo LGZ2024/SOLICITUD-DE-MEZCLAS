@@ -16,6 +16,13 @@ import { AlmacenUsuario } from '../schema/almacenes_usuarios.js'
 import { SolicitanteAlmacen } from '../schema/solicitantes_almacenes.js'
 import { Empresas } from '../schema/empresas.js'
 
+// usuarios-ranchos
+import { UsuarioRancho } from '../schema/usuarios_ranchos.js'
+import { Ranchos } from '../schema/ranchos.js'
+
+// usuario-permisos (ranchos + cultivos)
+import { UsuarioPermiso } from '../schema/usuario_permiso.js'
+
 // logger
 import logger from '../utils/logger.js'
 
@@ -98,6 +105,28 @@ export function setupAssociations () {
     otherKey: 'id_almacen',
     as: 'almacenesAsignados'
   })
+
+  // Asociaciones directas para tabla intermedia usuarios_ranchos
+  UsuarioRancho.belongsTo(Usuario, { foreignKey: 'id_usuario' })
+  UsuarioRancho.belongsTo(Ranchos, { foreignKey: 'id_rancho' })
+
+  // Usuarios tienen muchos ranchos (asignados)
+  Usuario.belongsToMany(Ranchos, {
+    through: UsuarioRancho,
+    foreignKey: 'id_usuario',
+    otherKey: 'id_rancho',
+    as: 'ranchosAsignados'
+  })
+  Ranchos.belongsToMany(Usuario, {
+    through: UsuarioRancho,
+    foreignKey: 'id_rancho',
+    otherKey: 'id_usuario',
+    as: 'usuariosAsignados'
+  })
+
+  // Asociaciones directas para tabla intermedia usuarios_permisos
+  UsuarioPermiso.belongsTo(Usuario, { foreignKey: 'id_usuario' })
+  UsuarioPermiso.belongsTo(Ranchos, { foreignKey: 'id_rancho' })
 
   logger.info('✔ Asociaciones configuradas correctamente')
 }

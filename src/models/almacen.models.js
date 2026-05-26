@@ -189,8 +189,8 @@ export class AlmacenModel {
       return asignaciones.map(a => ({
         usuarioId: a.usuario?.id || 'N/A',
         usuarioNombre: a.usuario?.nombre || 'Sin usuario',
-        almacenId: a.almacen?.id || 'N/A',
-        almacenNombre: a.almacen?.nombre || 'Sin almacén'
+        almacenId: a.almacene?.id || 'N/A',
+        almacenNombre: a.almacene?.nombre || 'Sin almacén'
       }))
     } catch (error) {
       logger.error('Error al obtener solicitantes con almacenes', { error: error.message })
@@ -216,8 +216,8 @@ export class AlmacenModel {
       return asignaciones.map(a => ({
         usuarioId: a.usuario?.id || 'N/A',
         usuarioNombre: a.usuario?.nombre || 'Sin usuario',
-        almacenId: a.almacen?.id || 'N/A',
-        almacenNombre: a.almacen?.nombre || 'Sin almacén'
+        almacenId: a.almacene?.id || 'N/A',
+        almacenNombre: a.almacene?.nombre || 'Sin almacén'
       }))
     } catch (error) {
       logger.error('Error al obtener trabajadores con almacenes', { error: error.message })
@@ -264,6 +264,19 @@ export class AlmacenModel {
       if (error instanceof NotFoundError) throw error
       logger.error('Error al eliminar almacen', { error: error.message })
       throw new DatabaseError('Error al eliminar almacen', { originalError: error.message })
+    }
+  }
+
+  // obtener almacen por id_almacenista
+  static async getAlmacenByAlmacenista (idAlmacenista) {
+    try {
+      const almacen = await AlmacenUsuario.findOne({
+        where: { id_usuario: idAlmacenista }
+      })
+      return almacen
+    } catch (error) {
+      logger.error('Error al obtener almacen por id_almacenista', { error: error.message })
+      throw new DatabaseError('Error al obtener almacen por id_almacenista', { originalError: error.message })
     }
   }
 }

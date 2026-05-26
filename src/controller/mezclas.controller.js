@@ -1,11 +1,12 @@
 import { enviarCorreo } from '../config/smtp.js'
 import { UsuarioModel } from '../models/usuario.models.js'
+import { AlmacenModel } from '../models/almacen.models.js'
+
 // Utilidades
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { NotificationService } from '../services/notification.service.js'
 import { PushService } from '../services/push.service.js'
 import { ValidationError } from '../utils/CustomError.js'
-import { Op } from 'sequelize'
 export class MezclasController {
   constructor ({ mezclaModel }) {
     this.mezclaModel = mezclaModel
@@ -438,22 +439,14 @@ export class MezclasController {
     }
 
     const where = {}
+
     if (user.rol === 'solicita') {
       where.idUsuarioSolicita = user.id
       where.status = status
     } else if (user.rol === 'mezclador') {
-      if (user.ranchos === 'Atemajac') {
-        where.status = status
-        where.ranchoDestino = {
-          [Op.or]: ['Atemajac', 'Seccion 7 Fresas']
-        }
-      } else if (user.ranchos !== 'General') {
-        where.ranchoDestino = user.ranchos
-        where.status = status
-      } else {
-        where.status = status
-        where.empresa = user.empresa
-      }
+      const almacenes = await AlmacenModel.getAlmacenByAlmacenista(user.id)
+      where.status = status
+      where.idAlmacen = almacenes.id_almacen
     } else if (user.rol === 'adminMezclador') {
       where.status = status
       where.empresa = user.empresa

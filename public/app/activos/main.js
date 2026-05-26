@@ -19,7 +19,7 @@ import { iniciarProductos, verProductos } from './tablaProductos.js'
 import { iniciarCentroCoste, verCentroCoste } from './tablaCentroCoste.js'
 import { iniciarEmpresas, verEmpresas } from './tablaEmpresa.js'
 import { iniciarDepartamentos, verDepartamentos } from './tablaDepartamentos.js'
-import { iniciarRanchos, verRanchos } from './tablaRancho.js'
+import { iniciarRanchos, verRanchos, cargarSelectsRanchos, iniciarAsignacionesRanchos, verAsignacionesRanchos, asignarUsuarioRancho } from './tablaRancho.js'
 import {
   iniciarAlmacenes,
   verAlmacenes,
@@ -31,6 +31,11 @@ import {
   asignarSolicitante,
   asignarTrabajador
 } from './tablaAlmacenes.js'
+import {
+  iniciarPermisos,
+  verPermisos,
+  cargarSelectsPermisos
+} from './tablaPermisos.js'
 
 // Función para capitalizar la primera letra de cada palabra
 const capitalizarPalabras = (str) => {
@@ -75,6 +80,8 @@ document.addEventListener('DOMContentLoaded', () => {
     tablaAlmacenes: document.getElementById('tbAlmacenes'),
     tablaSolicitantesAlmacenes: document.getElementById('tbSolicitantesAlmacenes'),
     tablaTrabajadoresAlmacenes: document.getElementById('tbTrabajadoresAlmacenes'),
+    tablaAsignacionesRanchos: document.getElementById('tbAsignacionesRanchos'),
+    tablaPermisos: document.getElementById('tbPermisos'),
     // FORMULARIOS
     formActivos: document.getElementById('formActivos'),
     formUsuarios: document.getElementById('formUsuarios'),
@@ -178,10 +185,10 @@ document.addEventListener('DOMContentLoaded', () => {
           // Elemento debe ser visible y no estar oculto
           const style = window.getComputedStyle(element)
           return style.display !== 'none' &&
-                 style.visibility !== 'hidden' &&
-                 style.opacity !== '0' &&
-                 element.offsetWidth > 0 &&
-                 element.offsetHeight > 0
+            style.visibility !== 'hidden' &&
+            style.opacity !== '0' &&
+            element.offsetWidth > 0 &&
+            element.offsetHeight > 0
         })
     },
 
@@ -2022,8 +2029,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if (elementos.tablaRanchos) {
     actualizarUI(async () => {
+      await cargarSelectsRanchos()
       iniciarRanchos()
       await verRanchos()
+      iniciarAsignacionesRanchos()
+      await verAsignacionesRanchos()
+      asignarUsuarioRancho()
     })
   }
   if (elementos.tablaAlmacenes) {
@@ -2037,6 +2048,13 @@ document.addEventListener('DOMContentLoaded', () => {
       await verSolicitantesAlmacenes()
       iniciarTrabajadoresAlmacenes()
       await verTrabajadoresAlmacenes()
+    })
+  }
+  if (elementos.tablaPermisos) {
+    actualizarUI(async () => {
+      await cargarSelectsPermisos()
+      iniciarPermisos()
+      await verPermisos()
     })
   }
 })

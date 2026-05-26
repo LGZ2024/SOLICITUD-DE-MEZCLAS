@@ -2,6 +2,7 @@ import { Centrocoste } from '../schema/centro.js'
 import logger from '../utils/logger.js'
 import { ValidationError, DatabaseError, CustomError, NotFoundError } from '../utils/CustomError.js'
 import { DbHelper } from '../utils/dbHelper.js'
+import { Op } from 'sequelize'
 
 export class CentroCosteModel {
   // uso
@@ -33,21 +34,23 @@ export class CentroCosteModel {
   }
 
   // uso
-  static async getCentrosPorRancho ({ rancho, cultivo }) {
+  static async getCentrosPorRancho ({ rancho, cultivos }) {
+    console.log('ranchos', rancho)
+    console.log('cultivos', cultivos)
     let centros
     const logContext = {
       operation: 'GET_CENTROS_POR_RANCHO_Modelo',
       rancho,
-      cultivo
+      cultivos
     }
     try {
       logger.logModelOperation('GET_CENTROS_POR_RANCHO', logContext)
       // validamos datos
-      if (!rancho || !cultivo) {
-        throw new ValidationError(`Datos requeridos no proporcionados: rancho: ${rancho}, cultivo: ${cultivo}`)
+      if (!rancho || !cultivos) {
+        throw new ValidationError(`Datos requeridos no proporcionados: rancho: ${rancho}, cultivo: ${cultivos}`)
       }
 
-      if (cultivo === 'General') {
+      if (cultivos[0] === 'General') {
         centros = await Centrocoste.findAll({
           where: {
             rancho
@@ -58,7 +61,9 @@ export class CentroCosteModel {
         centros = await Centrocoste.findAll({
           where: {
             rancho,
-            cultivo
+            cultivo: {
+              [Op.in]: cultivos
+            }
           },
           attributes: ['id', 'centroCoste'] // Especifica los atributos que quieres devolver
         })
@@ -98,6 +103,26 @@ export class CentroCosteModel {
     } catch (e) {
       if (e instanceof CustomError) throw e
       throw new DatabaseError('Error al obtener los variedades de centro de coste')
+    }
+  }
+
+  // obtener todos los cultivos por rancho
+  static async getCultivosPorRancho ({ rancho }) {
+    try {
+      if (!rancho || rancho.trim() === '') throw new ValidationError('El rancho es requerido')
+      const cultivos = await Centrocoste.findAll({
+        where: {
+          rancho
+        },
+        attributes: ['cultivo'],
+        group: ['cultivo']
+      })
+      if (!cultivos) throw new NotFoundError('No se encontraron cultivos para este rancho')
+
+      return cultivos
+    } catch (e) {
+      if (e instanceof CustomError) throw e
+      throw new DatabaseError('Error al obtener los cultivos de centro de coste')
     }
   }
 

@@ -1,4 +1,5 @@
 import { asyncHandler } from '../utils/asyncHandler.js'
+import { UsuarioPermisoModel } from '../models/usuario_permiso.models.js'
 export class CentroController {
   constructor ({ centroModel }) {
     this.centroModel = centroModel
@@ -52,18 +53,15 @@ export class CentroController {
       userName: user.nombre,
       userId: user.id,
       userRole: user.rol,
-      rancho,
-      cultivo: user.cultivo
+      rancho
+    }
+    const cultivos = await UsuarioPermisoModel.getCultivosByUsuarioRancho(user.id, rancho)
+    if (cultivos.length === 0) {
+      centroCoste = []
     }
 
-    logger.info('Inicio de operación para obtener centros de coste por rancho', logContext)
+    centroCoste = await this.centroModel.getCentrosPorRancho({ rancho: cultivos.rancho, cultivos: cultivos.cultivos })
 
-    // esta validacion es especial para fransico ya que el solo podra solicitar de fresa en estos ranchos
-    if (user.rol === 'administrativo' && (rancho === 'Romero' || rancho === 'Potrero')) {
-      centroCoste = await this.centroModel.getCentrosPorRancho({ rancho, cultivo: 'Fresa' })
-    } else {
-      centroCoste = await this.centroModel.getCentrosPorRancho({ rancho, cultivo: user.cultivo })
-    }
     logger.info('Operación finalizada para obtener centros de coste por rancho', logContext, centroCoste)
     res.json(centroCoste)
   })
@@ -74,6 +72,14 @@ export class CentroController {
     res.json(variedad)
   })
 
+  // obtener todos los cultivos por rancho
+  getCultivosPorRancho = asyncHandler(async (req, res) => {
+    const { rancho } = req.params
+    const cultivos = await this.centroModel.getCultivosPorRancho({ rancho })
+    res.json(cultivos)
+  })
+
+  // obtener todos los centros de costo
   getAll = asyncHandler(async (req, res) => {
     const variedad = await this.centroModel.getAll()
     res.json(variedad)

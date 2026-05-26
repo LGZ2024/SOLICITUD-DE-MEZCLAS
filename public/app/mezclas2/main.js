@@ -659,9 +659,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // OBTENEMOS DATOS DEL CENTRO DE COTE PARA SABER LA EMPRESA A LA QUE PERTENECE
       const empresaPertece = localStorage.getItem('empresa')
       const empresa = empresaPertece?.replace(/"/g, '')
+
+      // obtener el texto de selec rancho
+      const ranchoSelect = document.getElementById('rancho')
+      const ranchoText = ranchoSelect.options[ranchoSelect.selectedIndex].text
       receta = {
         tipo,
-        rancho: document.getElementById('rancho').value.trim(),
+        rancho: ranchoText,
         centroCoste: document.getElementById('centroCoste').value.trim(),
         variedad: document.getElementById('variedad').value.trim(),
         folio: document.getElementById('folio').value.trim(),
@@ -1069,12 +1073,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const response = await fetchApi(url, metod)
         const data = await response.json()
 
-        console.log('data.empresa', data[0]?.empresa)
         if (data[0]?.empresa) {
           // validamos si empresa ya esta guardada en localStorage
           const empresaGuardada = localStorage.getItem('empresa')
           if (empresaGuardada) {
-            localStorage.clear('empresa')
+            localStorage.removeItem('empresa')
           }
           localStorage.setItem('empresa', JSON.stringify(data[0].empresa))
         }

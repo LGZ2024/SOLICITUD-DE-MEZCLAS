@@ -1,5 +1,7 @@
 import { UsuarioModel } from '../../models/usuario.models.js'
 import { CatalogoModel } from '../../models/catalogo_corporativo.models.js'
+import { UsuarioRanchoModel } from '../../models/usuario_rancho.models.js'
+import { UsuarioPermisoModel } from '../../models/usuario_permiso.models.js'
 
 export class MezclasPageController {
   solicitud = async (req, res) => {
@@ -8,29 +10,16 @@ export class MezclasPageController {
     if (!user) return res.status(403).render('errorPage', { codeError: '403', errorMsg: 'Acceso no utorizado' })
     // usuario
 
-    // Separar los ranchos en un array
-    const ranchos = user.ranchos.split(',')
-    const almacenes = [] // Cambiado de almacen a almacenes para mayor claridad
-
-    // validadmos los ranchos, para saber el almacen al que pertenece
-    const almacenAtemajac = ['Atemajac', 'Seccion 7 Fresas']
-    const almacenAhualulco = ['Ahualulco']
-    const almacenCasasAltos = ['Casas de Altos', 'Romero', 'Potrero']
-    const almacenOjoDeAgua = ['Ojo de Agua', 'La Loma', 'Zapote']
-    ranchos.forEach(rancho => {
-      if (almacenAtemajac.includes(rancho)) {
-        almacenes.push('Almacen Atemajac (Bioagricultura)')
-      } else if (almacenAhualulco.includes(rancho)) {
-        almacenes.push('Almacen Ahualulco (Bioagricultura)')
-      } else if (almacenCasasAltos.includes(rancho)) {
-        almacenes.push('Almacen Casas Altos (Moras Finas)')
-      } else if (almacenOjoDeAgua.includes(rancho)) {
-        almacenes.push('Almacen Ojo de Agua (Bayas del Centro)')
+    // Obtener ranchos desde usuarios_permisos con fallback
+    let ranchos = await UsuarioPermisoModel.getRanchosByUsuario(user.id)
+    if (!ranchos || ranchos.length === 0) {
+      ranchos = await UsuarioRanchoModel.getRanchosByUsuario(user.id)
+      if (!ranchos || ranchos.length === 0) {
+        ranchos = user.ranchos ? user.ranchos.split(',') : []
       }
-    })
-    // eliminamos los duplicados
-    const uniqueAlmacenes = [...new Set(almacenes)]
+    }
 
+    ranchos = ranchos.filter((r, index, self) => index === self.findIndex((t) => t.rancho === r.rancho))
     // obtencion de presentaciones
     const dataPresentacion = await CatalogoModel.obtenerPresentaciones()
     const presentacion = Array.isArray(dataPresentacion) ? dataPresentacion.map(p => p.dataValues || p) : []
@@ -43,7 +32,7 @@ export class MezclasPageController {
     // metodo de tipo de aplicacion
     const dataMetodoAplicacion = await CatalogoModel.obtenerMetodoAplicaciones()
     const metodo = Array.isArray(dataMetodoAplicacion) ? dataMetodoAplicacion.map(m => m.dataValues || m) : []
-    res.render('pages/mezclas/solicitud', { ranchos, almacen: uniqueAlmacenes || [], presentacion, temporada, tipoAplicaciones, metodo, nombre: user.nombre, rol: user.rol })
+    res.render('pages/mezclas/solicitud', { ranchos, presentacion, temporada, tipoAplicaciones, metodo, nombre: user.nombre, rol: user.rol })
   }
 
   solicitudes = async (req, res) => {
@@ -86,7 +75,17 @@ export class MezclasPageController {
     const dataAplicacion = await CatalogoModel.obtenerAplicaciones()
     const aplicacion = Array.isArray(dataAplicacion) ? dataAplicacion.map(a => a.dataValues || a) : []
     // ranchos del usuario
-    const ranchos = user.ranchos.split(',')
+    let ranchos = await UsuarioPermisoModel.getRanchosByUsuario(user.id)
+    if (!ranchos || ranchos.length === 0) {
+      ranchos = await UsuarioRanchoModel.getRanchosByUsuario(user.id)
+      if (!ranchos || ranchos.length === 0) {
+        ranchos = user.ranchos ? user.ranchos.split(',') : []
+      } else {
+        ranchos = ranchos.map(r => r.rancho)
+      }
+    } else {
+      ranchos = ranchos.map(r => r.rancho)
+    }
     if (!user) return res.status(403).render('errorPage', { codeError: '403', errorMsg: 'Acceso no utorizado' })
     res.render('pages/mezclas/validacion', { rol: user.rol, nombre: user.nombre, presentacion, temporada, tipoAplicaciones, metodo, aplicacion, ranchos })
   }
@@ -220,8 +219,18 @@ export class MezclasPageController {
     const { user } = req.session
     // verificamos si existe un usuario
     if (!user) return res.status(403).render('errorPage', { codeError: '403', errorMsg: 'Acceso no utorizado' })
-    // Separar los ranchos en un array
-    const ranchos = user.ranchos.split(',')
+    // Obtener ranchos desde usuarios_permisos con fallback
+    let ranchos = await UsuarioPermisoModel.getRanchosByUsuario(user.id)
+    if (!ranchos || ranchos.length === 0) {
+      ranchos = await UsuarioRanchoModel.getRanchosByUsuario(user.id)
+      if (!ranchos || ranchos.length === 0) {
+        ranchos = user.ranchos ? user.ranchos.split(',') : []
+      } else {
+        ranchos = ranchos.map(r => r.rancho)
+      }
+    } else {
+      ranchos = ranchos.map(r => r.rancho)
+    }
     // obtencion de presentaciones
     const dataPresentacion = await CatalogoModel.obtenerPresentaciones()
     const presentacion = Array.isArray(dataPresentacion) ? dataPresentacion.map(p => p.dataValues || p) : []

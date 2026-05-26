@@ -73,4 +73,10 @@ export class AdminPageController {
     if (!user) return res.status(403).render('errorPage', { codeError: '403', errorMsg: 'Acceso no autorizado' })
     res.render('pages/admin/almacenes', { user, rol: user.rol, titulo: 'Almacenes' })
   }
+
+  permisos = async (req, res) => {
+    const { user } = req.session
+    if (!user) return res.status(403).render('errorPage', { codeError: '403', errorMsg: 'Acceso no autorizado' })
+    res.render('pages/catalogo/permisos', { rol: user.rol, nombre: user.nombre, user })
+  }
 }

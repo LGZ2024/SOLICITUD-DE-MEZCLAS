@@ -35,12 +35,12 @@
                                         <hr>
 
                                         <div class="formulario__campo" id="campoRancho" style="display: block;">
-                                            <label class="formulario__label" for="rancho">Rancho destino</label>
+                                            <label class="formulario__label" for="rancho">Ranchos destino</label>
                                             <select id="rancho" name="rancho" class="formulario__input">
                                                 <option value="">Seleccione un rancho</option>
                                                 <% ranchos.forEach(function(rancho) { %>
-                                                    <option value="<%= rancho %>">
-                                                        <%= rancho %>
+                                                    <option value="<%= rancho.id %>">
+                                                        <%= rancho.rancho %>
                                                     </option>
                                                     <% }); %>
                                             </select>
@@ -66,23 +66,6 @@
                                             <label class="formulario__label" for="folio">Folio de receta</label>
                                             <input type="text" id="folio" name="folio" class="formulario__input"
                                                 placeholder="Ingrese el folio de receta">
-                                        </div>
-
-
-                                        <div class="formulario__campo" id='campoAlmacen' style="display: block;">
-                                            <label class="formulario__label" for="almacen">Almacen</label>
-                                            <select id="almacen" name="almacen" class="formulario__input">
-                                                <option value="">Seleccione un almacén</option>
-                                                <% if (typeof almacen !=='undefined' && almacen.length> 0) { %>
-                                                    <% almacen.forEach(function(almacen) { %>
-                                                        <option value="<%= almacen %>">
-                                                            <%= almacen %>
-                                                        </option>
-                                                        <% }); %>
-                                                            <% } else { %>
-                                                                <option value="">No hay almacenes disponibles</option>
-                                                                <% } %>
-                                            </select>
                                         </div>
 
                                         <div class="formulario__campo">
