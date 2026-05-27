@@ -48,6 +48,7 @@
 
 <!-- Estilos y scripts globales -->
 <link rel="stylesheet" href="/css/pwa.css">
+<script src="/js/debug.js" nonce="<%= nonce %>"></script>
 <% if (!process.env.DISABLE_PWA) { %>
 <script type="module" src="/js/app.js" nonce="<%= nonce %>"></script>
 <% } %>

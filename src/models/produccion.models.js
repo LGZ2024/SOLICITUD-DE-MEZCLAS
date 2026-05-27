@@ -46,7 +46,7 @@ export class ProduccionModel {
       }
     } catch (error) {
       // Manejo de errores
-      console.error('Error al procesar producto:', error)
+      logger.error('Error al procesar producto:', error)
       return {
         status: 'error',
         message: error.message || 'Error desconocido'
@@ -267,7 +267,7 @@ export class ProduccionModel {
         throw new NotFoundError('No se encontraron datos para esta empresa')
       }
 
-      console.log('Datos para el reporte:', datos)
+      logger.debug('Datos para el reporte:', datos)
       const excel = await reporteSolicitudv3(datos)
 
       return excel
@@ -337,7 +337,7 @@ export class ProduccionModel {
       }
     } catch (error) {
       // Manejo de errores
-      console.error(`Error al procesar producto ${data.producto}:`, error)
+      logger.error(`Error al procesar producto ${data.producto}:`, error)
       return {
         status: 'error',
         message: error.message || 'Error desconocido'
@@ -355,7 +355,7 @@ export class ProduccionModel {
       return uniqueData
     } catch (error) {
       // Manejo de errores
-      console.error('Error al procesar producto', error)
+      logger.error('Error al procesar producto', error)
       return {
         status: 'error',
         message: error.message || 'Error desconocido'
@@ -374,7 +374,7 @@ export class ProduccionModel {
         return uniqueData
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error)
+        logger.error('Error al procesar activos fijos', error)
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -394,7 +394,7 @@ export class ProduccionModel {
         return uniqueData[0] || uniqueData || []
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error)
+        logger.error('Error al procesar activos fijos', error)
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -437,7 +437,7 @@ export class ProduccionModel {
         return uniqueData
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error)
+        logger.error('Error al procesar activos fijos', error)
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -457,7 +457,7 @@ export class ProduccionModel {
         return uniqueData
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error)
+        logger.error('Error al procesar activos fijos', error)
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -477,7 +477,7 @@ export class ProduccionModel {
         return uniqueData
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error)
+        logger.error('Error al procesar activos fijos', error)
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -503,29 +503,29 @@ export class ProduccionModel {
           logger.info('Admin Mezclador', { logContext })
           if (logContext.userRol === 'adminMezclador') {
             mezclasAdmin = await sequelize.query(
-              `SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_mezclas_normalizada\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`,
-              { type: sequelize.QueryTypes.SELECT } // Esto devolverá un array simple
+              'SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_mezclas_normalizada` WHERE `idUsuarioSolicita` = ?',
+              { replacements: [logContext.userId], type: sequelize.QueryTypes.SELECT }
             )
             fertilizantesAdmin = await sequelize.query(
-              `SELECT \`id\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_fertilizantes_normalizadas\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`,
-              { type: sequelize.QueryTypes.SELECT } // Esto devolverá un array simple
+              'SELECT `id`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_fertilizantes_normalizadas` WHERE `idUsuarioSolicita` = ?',
+              { replacements: [logContext.userId], type: sequelize.QueryTypes.SELECT }
             )
             nscAdmin = await sequelize.query(
-              `SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`,\`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_nsc_nomrmalizada\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`,
-              { type: sequelize.QueryTypes.SELECT } // Esto devolverá un array simple
+              'SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`,`presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_nsc_nomrmalizada` WHERE `idUsuarioSolicita` = ?',
+              { replacements: [logContext.userId], type: sequelize.QueryTypes.SELECT }
             )
           }
           mezclas = await sequelize.query(
-            `SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_mezclas_normalizada\` WHERE \`empresa\`="${logContext.userEmpresa}"`,
-            { type: sequelize.QueryTypes.SELECT } // Esto devolverá un array simple
+            'SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_mezclas_normalizada` WHERE `empresa` = ?',
+            { replacements: [logContext.userEmpresa], type: sequelize.QueryTypes.SELECT }
           )
           fertilizantes = await sequelize.query(
-            `SELECT \`id\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_fertilizantes_normalizadas\` WHERE \`empresa\`="${logContext.userEmpresa}"`,
-            { type: sequelize.QueryTypes.SELECT } // Esto devolverá un array simple
+            'SELECT `id`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_fertilizantes_normalizadas` WHERE `empresa` = ?',
+            { replacements: [logContext.userEmpresa], type: sequelize.QueryTypes.SELECT }
           )
           nsc = await sequelize.query(
-            `SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`,\`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_nsc_nomrmalizada\` WHERE \`empresa\`="${logContext.userEmpresa}"`,
-            { type: sequelize.QueryTypes.SELECT } // Esto devolverá un array simple
+            'SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`,`presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_nsc_nomrmalizada` WHERE `empresa` = ?',
+            { replacements: [logContext.userEmpresa], type: sequelize.QueryTypes.SELECT }
           )
 
           if (mezclasAdmin.length > 0 && fertilizantesAdmin.length > 0 && nscAdmin.length > 0) {
@@ -618,7 +618,7 @@ export class ProduccionModel {
           const recetaRaw = recetasPorId[mezclaData.id]
 
           if (!recetaRaw || recetaRaw.length === 0) {
-            console.warn(`No se encontró receta para la mezcla ID: ${mezclaData.id}`)
+            logger.warn(`No se encontró receta para la mezcla ID: ${mezclaData.id}`)
             continue
           }
           // Transformar datos de receta
@@ -637,7 +637,7 @@ export class ProduccionModel {
           // Validar que tengamos datos válidos
           if (!variedades.length || !porcentajes.length ||
             variedades.length !== porcentajes.length) {
-            console.warn(`Datos incompletos para mezcla ID: ${mezclaData.id}`)
+            logger.warn(`Datos incompletos para mezcla ID: ${mezclaData.id}`)
             continue
           }
 
@@ -667,7 +667,7 @@ export class ProduccionModel {
 
         return resultadoMezclas
       } catch (error) {
-        console.error('Error en desgloseSolicitudes:', error)
+        logger.error('Error en desgloseSolicitudes:', error)
         throw error instanceof CustomError
           ? error
           : new DatabaseError('Error al desglosar solicitudes')

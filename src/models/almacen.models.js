@@ -185,7 +185,7 @@ export class AlmacenModel {
         ],
         order: [[Usuario, 'nombre', 'ASC']]
       })
-      console.log(asignaciones)
+      logger.debug(asignaciones)
       return asignaciones.map(a => ({
         usuarioId: a.usuario?.id || 'N/A',
         usuarioNombre: a.usuario?.nombre || 'Sin usuario',

@@ -16,7 +16,7 @@ export class UnidadModel {
         if (!data) {
           throw new ValidationError('La informacion de unidad es requerida')
         }
-        console.log(data)
+        logger.debug(data)
         // Crear usuario dentro de una transacción
         const unidades = await unidad.create({ no_economico: data.no_economico, marca: data.marca, tipo: data.tipo, modelo: data.modelo, ano: data.ano, numero_motor: data.numero_motor, no_serie: data.no_serie, placas: data.placas, tipoCombustible: data.tipoCombustible, medida_llanta: data.medida_llanta, cia_seguro: data.cia_seguro, no_poliza: data.no_poliza }, { transaction })
 

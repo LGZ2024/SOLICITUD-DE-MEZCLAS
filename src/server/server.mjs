@@ -209,9 +209,9 @@ export const startServer = async (options) => {
   app.use(corsMiddleware())
   app.disable('x-powered-by')
 
-  app.use(bodyParser.json({ limit: '50mb' }))
+  app.use(bodyParser.json({ limit: '10mb' }))
   app.use(bodyParser.urlencoded({
-    limit: '50mb',
+    limit: '10mb',
     extended: true
   }))
 

@@ -210,7 +210,7 @@ export const crearExcel = async (parametros) => {
           column.width = maxLength + 2 // Añadir un poco de espacio extra
         })
       } catch (error) {
-        console.error(`Error al procesar solicitud ${idSolicitud}:`, error)
+        logger.error(`Error al procesar solicitud ${idSolicitud}:`, error)
         const hojaError = workbook.addWorksheet(`Error ${idSolicitud}`)
         hojaError.addRow(['Error al obtener productos para esta solicitud.'])
       }
@@ -334,7 +334,6 @@ export const reporteSolicitud = async (parametros) => {
     alignment: { vertical: 'middle', horizontal: 'left' }
   }
   // varialbles globales
-  let variedades
   let filtrados = []
   try {
     // Extraer los datos correctamente
@@ -357,16 +356,21 @@ export const reporteSolicitud = async (parametros) => {
     try {
       // Crear una hoja para esta solicitud
       const hojaGeneral = workbook.addWorksheet('Datos Generales')
-      // obtenemos datos de la variedad
+
       for (const dato of datos) {
-        if (dato.variedad.split(',').length > 1) {
+        const id = dato.id_solicitud ? dato.id_solicitud : dato.id
+        const variedadMultiple = dato.variedad.split(',').length > 1
+        const [variedadesData, datosF, productos] = await Promise.all([
+          variedadMultiple ? obtenerVariedades(dato.id) : Promise.resolve(null),
+          !variedadMultiple ? obtenerDatosSolicitud(id) : Promise.resolve(null),
+          obtenerProductosPorSolicitud(id)
+        ])
+        if (variedadMultiple) {
           // Obtener variedades
-          variedades = await obtenerVariedades(dato.id)
-          // console.log('Variedades obtenidas:', variedades)
 
           // Agregar nombres de variedades a la cabecera
-          if (variedades && variedades.length > 0) {
-            for (const variedad of variedades) {
+          if (variedadesData && variedadesData.length > 0) {
+            for (const variedad of variedadesData) {
               const variedadSplit = variedad.variedad.split(',')
               const porcentajeSplit = variedad.porcentajes.split(',')
               // Filtrar ambos arrays en paralelo
@@ -394,10 +398,10 @@ export const reporteSolicitud = async (parametros) => {
           cabecera.push(dato.variedad)
         }
 
-        if (dato.variedad.split(',').length > 1) {
+        if (variedadMultiple) {
           hojaGeneral.addRow(['Datos Generales Fertilizantes']).eachCell((cell) => { cell.style = headerStyle }) // Encabezado de la hoja
 
-          hojaGeneral.addRow(['ID Solicitud', dato.id_solicitud ? dato.id_solicitud : dato.id]).eachCell((cell) => { cell.style = cellStyle })
+          hojaGeneral.addRow(['ID Solicitud', id]).eachCell((cell) => { cell.style = cellStyle })
           hojaGeneral.addRow(['Solicita', dato.usuario]).eachCell((cell) => { cell.style = cellStyle })
           hojaGeneral.addRow(['Fecha Solicitud', dato.fechaSolicitud]).eachCell((cell) => { cell.style = cellStyle })
           hojaGeneral.addRow(['Fecha Entrega', dato.fechaEntrega]).eachCell((cell) => { cell.style = cellStyle })
@@ -409,10 +413,6 @@ export const reporteSolicitud = async (parametros) => {
           hojaGeneral.addRow(['Descripcion', dato.descripcion]).eachCell((cell) => { cell.style = cellStyle })
         } else {
           hojaGeneral.addRow(['Datos Generales Mezclas']).eachCell((cell) => { cell.style = headerStyle }) // Encabezado de la hoja
-
-          // obtenemos datos faltantes de la solicitud
-          const datosF = await obtenerDatosSolicitud(dato.id_solicitud ? dato.id_solicitud : dato.id)
-          // console.log('Datos de la solicitud:', datosF)
 
           hojaGeneral.addRow(['ID Solicitud', dato.id_solicitud ? dato.idSolicitud : dato.id]).eachCell((cell) => { cell.style = cellStyle })
           hojaGeneral.addRow(['Folio de Receta', dato.folio ? dato.folio : dato.FolioReceta]).eachCell((cell) => { cell.style = cellStyle })
@@ -439,10 +439,6 @@ export const reporteSolicitud = async (parametros) => {
         cabecera = ['id_sap', 'Productos', 'Unidad', 'Cantidad Solicitada']
         porcentaje = ['', '', '']
 
-        // Obtener productos de la base de datos
-        const productos = await obtenerProductosPorSolicitud(dato.id_solicitud ? dato.id_solicitud : dato.id)
-        // console.log('Productos obtenidos:', productos)
-
         // Crear el arreglo de datos
         const data = []
         if (productos && productos.length > 0) {
@@ -455,8 +451,8 @@ export const reporteSolicitud = async (parametros) => {
             ]
 
             // Calcular porcentajes de variedades
-            if (dato.variedad.split(',').length > 1) {
-              if (variedades && variedades.length > 0) {
+            if (variedadMultiple) {
+              if (variedadesData && variedadesData.length > 0) {
                 for (const variedad of filtrados) {
                   const variedadSplit = variedad.porcentajes.split(',')
                   for (const item of variedadSplit) {
@@ -523,7 +519,6 @@ export const reporteSolicitud = async (parametros) => {
   }
 }
 export const reporteSolicitudV2 = async (parametros) => {
-  // console.log(parametros)
   // Definir estilos
   const headerStyle = {
     font: { bold: true, color: { argb: 'FFFFFFFF' } },
@@ -538,7 +533,6 @@ export const reporteSolicitudV2 = async (parametros) => {
     alignment: { vertical: 'middle', horizontal: 'left' }
   }
   // varialbles globales
-  let variedades
   const dataMescla = []
   // const dataFertilizante = []
   try {
@@ -546,8 +540,6 @@ export const reporteSolicitudV2 = async (parametros) => {
     const datos = Array.isArray(parametros)
       ? parametros
       : parametros.datos || []
-
-    // console.log('Datos a procesar:', datos)
 
     // Crear un nuevo libro de Excel
     const workbook = new ExcelJS.Workbook()
@@ -581,16 +573,16 @@ export const reporteSolicitudV2 = async (parametros) => {
       const hojaGeneral = workbook.addWorksheet('Datos Generales')
       hojaGeneral.addRow(cabeceraMezclas).eachCell((cell) => { cell.style = headerStyle })
 
-      // obtenemos datos de la variedad
       for (const dato of datos) {
-        const datosF = await obtenerDatosSolicitud(dato.id_solicitud ? dato.id_solicitud : dato.id)
-
-        const productos = await obtenerProductosPorSolicitud(dato.id_solicitud ? dato.id_solicitud : dato.id)
-        // console.log('Productos obtenidos:', productos)
+        const id = dato.id_solicitud ? dato.id_solicitud : dato.id
+        const variedadMultiple = dato.variedad.split(',').length > 1
+        const [datosF, productos] = await Promise.all([
+          obtenerDatosSolicitud(id),
+          obtenerProductosPorSolicitud(id)
+        ])
+        const variedades = variedadMultiple ? await obtenerPorcentajes(id) : null
         // Crear el arreglo de datos
-        if (dato.variedad.split(',').length > 1) {
-          variedades = await obtenerPorcentajes(dato.id_solicitud ? dato.id_solicitud : dato.id)
-          // console.log('Variedades obtenidas:', variedades)
+        if (variedadMultiple) {
           if (variedades && variedades.length > 0) {
             for (const variedad of variedades) {
               const porcentajeSplit = variedad.dataValues.porcentajes.split(',')
@@ -623,12 +615,12 @@ export const reporteSolicitudV2 = async (parametros) => {
                     dataMescla.push(fila)
                   }
                 } else {
-                  console.error('No se encontraron productos o la estructura es incorrecta')
+                  logger.error('No se encontraron productos o la estructura es incorrecta')
                 }
               }
             }
           } else {
-            console.error('No se encontraron productos o la estructura es incorrecta')
+            logger.error('No se encontraron productos o la estructura es incorrecta')
           }
         } else {
           for (const producto of productos) {
@@ -670,7 +662,7 @@ export const reporteSolicitudV2 = async (parametros) => {
         column.width = maxLength + 2 // Añadir un poco de espacio extra
       })
     } catch (error) {
-      console.error('Error al procesar solicitud:', error)
+      logger.error('Error al procesar solicitud:', error)
       const hojaError = workbook.addWorksheet('Error')
       hojaError.addRow(['Error al obtener productos para esta solicitud.'])
     }
@@ -678,7 +670,7 @@ export const reporteSolicitudV2 = async (parametros) => {
     // Retornar el buffer del archivo Excel
     return await workbook.xlsx.writeBuffer()
   } catch (error) {
-    console.error('Error general al generar Excel:', error)
+    logger.error('Error general al generar Excel:', error)
     throw error
   }
 }
@@ -726,7 +718,7 @@ export const crearSolicitud = async (parametros) => { // Definir estilos
     const intervalo = parametros.intervalo || 0
 
     const varie = variedad.split(',')
-    // console.log(varie)
+
     try {
       // Crear una hoja para esta solicitud
       const hojaGeneral = workbook.addWorksheet('Datos Generales')
@@ -859,7 +851,7 @@ export const crearSolicitud = async (parametros) => { // Definir estilos
     // Retornar el buffer del archivo Excel
     return await workbook.xlsx.writeBuffer()
   } catch (error) {
-    console.error('Error general al generar Excel:', error)
+    logger.error('Error general al generar Excel:', error)
     throw error
   }
 }

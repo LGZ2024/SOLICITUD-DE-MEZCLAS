@@ -35,8 +35,8 @@ export class CentroCosteModel {
 
   // uso
   static async getCentrosPorRancho ({ rancho, cultivos }) {
-    console.log('ranchos', rancho)
-    console.log('cultivos', cultivos)
+    logger.debug('ranchos', rancho)
+    logger.debug('cultivos', cultivos)
     let centros
     const logContext = {
       operation: 'GET_CENTROS_POR_RANCHO_Modelo',
@@ -156,7 +156,7 @@ export class CentroCosteModel {
       const usuario = await Centrocoste.findByPk(id)
       return usuario || { error: 'usuario no encontrada' }
     } catch (e) {
-      console.error(e.message) // Salida: Error la usuario
+      logger.error(e.message) // Salida: Error la usuario
       return { error: 'Error al obtener al usuario' }
     }
   }
@@ -172,7 +172,7 @@ export class CentroCosteModel {
 
       return variedades.length > 0 ? variedades : { message: 'No se encontraron variedades de este centro de coste' }
     } catch (e) {
-      console.error(e.message) // Salida: Error al obtener los variedades de coste
+      logger.error(e.message) // Salida: Error al obtener los variedades de coste
       return { error: 'Error al obtener los variedades de centro de coste' }
     }
   }

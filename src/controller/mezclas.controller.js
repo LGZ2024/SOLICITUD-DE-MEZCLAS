@@ -876,7 +876,7 @@ export class MezclasController {
       rol: user.rol
     })
 
-    console.log(result)
+    logger.debug(result)
     logger.info('CATALOGO_MEZCLAS COMPLETADO', { ...logContext })
 
     return res.json(result)

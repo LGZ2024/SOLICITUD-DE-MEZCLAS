@@ -147,8 +147,8 @@ const configurarFomulario = () => {
 }
 
 const establecerValoresSolicitud = async ({ data }) => {
-  const user = localStorage.getItem('user')
-  const usuario = JSON.parse(user)
+  const userRaw = localStorage.getItem('user')
+  const usuario = userRaw ? JSON.parse(userRaw) : null
   document.getElementById('idSolicit').value = data.id
   document.getElementById('id').value = data.id
   document.getElementById('idUsuarioSolicita').value = usuario.id

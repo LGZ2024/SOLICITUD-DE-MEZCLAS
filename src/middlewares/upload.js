@@ -15,7 +15,7 @@ const fileFilterMezclas = (req, file, cb) => {
   if (file.mimetype.startsWith('image/')) cb(null, true)
   else cb(new Error('Solo se permiten imágenes para mezclas'), false)
 }
-export const uploadFotoMezclas = multer({ storage: storageMezclas, fileFilter: fileFilterMezclas })
+export const uploadFotoMezclas = multer({ storage: storageMezclas, fileFilter: fileFilterMezclas, limits: { fileSize: 10 * 1024 * 1024 } })
 
 // 2. Archivos de activos (foto, factura, documento de baja)
 const storageActivos = multer.diskStorage({
@@ -40,7 +40,7 @@ const fileFilterActivos = (req, file, cb) => {
   else cb(new Error('Tipo de archivo no permitido para activos'), false)
 }
 // Para múltiples campos
-export const uploadArchivosActivos = multer({ storage: storageActivos, fileFilter: fileFilterActivos })
+export const uploadArchivosActivos = multer({ storage: storageActivos, fileFilter: fileFilterActivos, limits: { fileSize: 10 * 1024 * 1024 } })
 
 // 3. Responsivas de activos (PDF)
 const storageResponsivas = multer.diskStorage({
@@ -55,4 +55,4 @@ const fileFilterResponsivas = (req, file, cb) => {
   if (file.mimetype === 'application/pdf') cb(null, true)
   else cb(new Error('Solo se permiten archivos PDF para responsivas'), false)
 }
-export const uploadResponsiva = multer({ storage: storageResponsivas, fileFilter: fileFilterResponsivas })
+export const uploadResponsiva = multer({ storage: storageResponsivas, fileFilter: fileFilterResponsivas, limits: { fileSize: 10 * 1024 * 1024 } })

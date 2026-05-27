@@ -11,7 +11,7 @@ import { PushService } from '../services/push.service.js'
 export class ProductosSolicitudModel {
   // crear asistencia
 
-  static async obtenerProductosSolicitud({ idSolicitud, logContext, logger }) {
+  static async obtenerProductosSolicitud ({ idSolicitud, logContext, logger }) {
     return await DbHelper.executeQuery(async () => {
       try {
         const productosSolicitud = await SolicitudProductos.findAll({
@@ -59,7 +59,7 @@ export class ProductosSolicitudModel {
     })
   }
 
-  static async obtenerTablaMezclasId({ id, logContext, logger }) {
+  static async obtenerTablaMezclasId ({ id, logContext, logger }) {
     return await DbHelper.executeQuery(async () => {
       try {
         // Consulta para obtener las mezclas filtradas por empresa y status
@@ -133,7 +133,7 @@ export class ProductosSolicitudModel {
     })
   }
 
-  static async obtenerProductoNoDisponibles({ idSolicitud }) {
+  static async obtenerProductoNoDisponibles ({ idSolicitud }) {
     try {
       const productoSolicitud = await SolicitudProductos.findAll({
         where: {
@@ -179,7 +179,7 @@ export class ProductosSolicitudModel {
     }
   }
 
-  static async create({ data, idUsuario, logContext, logger }) {
+  static async create ({ data, idUsuario, logContext, logger }) {
     return await DbHelper.withTransaction(async (transaction) => {
       try {
         // Validación inicial de datos
@@ -245,7 +245,7 @@ export class ProductosSolicitudModel {
     })
   }
 
-  static async EliminarPorducto({ id, logContext, logger }) {
+  static async EliminarPorducto ({ id, logContext, logger }) {
     return await DbHelper.withTransaction(async (transaction) => {
       try {
         logger.logOperation('ELIMINAR_PRODUCTO_MODELO', 'started', logContext)
@@ -282,7 +282,7 @@ export class ProductosSolicitudModel {
   /**
    * Actualiza el estado de los productos y crea notificaciones relacionadas
    */
-  static async actualizarEstado({ user, idSolicitud, data, idUsuarioMezcla, logContext, logger }) {
+  static async actualizarEstado ({ user, idSolicitud, data, idUsuarioMezcla, logContext, logger }) {
     return await DbHelper.withTransaction(async (transaction) => {
       try {
         logger.logOperation('ACTUALIZAR_ESTADO_PRODUCTOS MODELO', 'started', {
@@ -326,7 +326,7 @@ export class ProductosSolicitudModel {
   }
 
   // Método auxiliar para validación
-  static validarDatosProducto(data) {
+  static validarDatosProducto (data) {
     const errores = []
 
     if (!data.idSolicitud) errores.push('El ID de solicitud es requerido')
@@ -339,7 +339,7 @@ export class ProductosSolicitudModel {
     }
   }
 
-  static async procesarEstadosProductos({ data, noExistencia, transaction }) {
+  static async procesarEstadosProductos ({ data, noExistencia, transaction }) {
     let ultimaReceta = null
 
     try {
@@ -362,13 +362,13 @@ export class ProductosSolicitudModel {
       await Promise.all(estadosPromesas)
       return ultimaReceta
     } catch (error) {
-      console.log(error)
+      logger.error(error)
       if (error instanceof CustomError) throw error
       throw new DatabaseError('Error al procesar estados productos')
     }
   }
 
-  static async actualizarSolicitudYNotificacion({ id, idUsuarioMezcla, status, mensaje, motivoCancelacion, transaction }) {
+  static async actualizarSolicitudYNotificacion ({ id, idUsuarioMezcla, status, mensaje, motivoCancelacion, transaction }) {
     logger.info('Actualizando solicitud y notificación', { id, idUsuarioMezcla, mensaje, status })
     try {
       const solicitud = await Solicitud.findByPk(id, {
@@ -389,7 +389,7 @@ export class ProductosSolicitudModel {
     }
   }
 
-  static async obtenerProductosNoDisponibles(noExistencia) {
+  static async obtenerProductosNoDisponibles (noExistencia) {
     const idsRecetas = noExistencia.map(item => item.id_receta)
     try {
       const productos = await SolicitudProductos.findAll({
@@ -420,7 +420,7 @@ export class ProductosSolicitudModel {
     }
   }
 
-  static async obtenerDatosUsuarioSolicitante(idSolicitud) {
+  static async obtenerDatosUsuarioSolicitante (idSolicitud) {
     try {
       const usuarios = await Solicitud.findAll({
         where: { id: idSolicitud },
@@ -441,20 +441,20 @@ export class ProductosSolicitudModel {
         idUsuarioSolicita: item.idUsuarioSolicita
       }))
     } catch (error) {
-      console.log(error)
+      logger.error(error)
       if (error instanceof CustomError) throw error
       throw new DatabaseError('Error al obtener datos usuario solicitante')
     }
   }
 
   // Métodos privados auxiliares
-  static async #validarDatosActualizacion(data, idUsuarioMezcla) {
+  static async #validarDatosActualizacion (data, idUsuarioMezcla) {
     if (!data?.estados?.length || !idUsuarioMezcla) {
       throw new ValidationError('Datos requeridos no proporcionados')
     }
   }
 
-  static async #procesarActualizacionEstados({ user, idSolicitud, idUsuarioMezcla, data, transaction, logContext, logger }) {
+  static async #procesarActualizacionEstados ({ user, idSolicitud, idUsuarioMezcla, data, transaction, logContext, logger }) {
     const noExistencia = []
 
     logger.info('Procesando actualización de estados', { estados: data.estados })
@@ -479,7 +479,7 @@ export class ProductosSolicitudModel {
     return { message: 'Mezcla Guardada correctamente' }
   }
 
-  static async #procesarProductosNoExistentes({ user, idSolicitud, data, noExistencia, transaction, logContext }) {
+  static async #procesarProductosNoExistentes ({ user, idSolicitud, data, noExistencia, transaction, logContext }) {
     logger.info('Procesando productos no existentes', { data, noExistencia })
     const receta = await this.procesarEstadosProductos({ idSolicitud, data, noExistencia, transaction })
     logger.info('Receta obtenida', { receta })
@@ -521,7 +521,7 @@ export class ProductosSolicitudModel {
     }
   }
 
-  static async #procesarProductosExistentes({ user, idSolicitud, idUsuarioMezcla, status, data, noExistencia, transaction, logger, logContext }) {
+  static async #procesarProductosExistentes ({ user, idSolicitud, idUsuarioMezcla, status, data, noExistencia, transaction, logger, logContext }) {
     logger.info('Procesando productos existentes', { data, noExistencia })
     const receta = await this.procesarEstadosProductos({ data, noExistencia, transaction })
     logger.info('Receta obtenida', { receta })

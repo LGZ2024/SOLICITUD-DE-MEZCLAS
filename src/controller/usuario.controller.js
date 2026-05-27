@@ -111,7 +111,7 @@ export class UsuarioController {
         .cookie('access_token', result.token, {
           httpOnly: true, // la cookie solo se puede acceder en el servidor
           secure: !isLocalhost, // HTTPS en producción y túneles, no en localhost
-          sameSite: isLocalhost ? 'lax' : 'none', // 'lax' para localhost, 'none' para túneles
+          sameSite: 'lax',
           maxAge: 60 * 60 * 24 * 30 * 1000, // 30 días en milisegundos
           expires: new Date(Date.now() + 60 * 60 * 24 * 30 * 1000), // 30 días como fecha explícita
           path: '/', // disponible en todo el sitio

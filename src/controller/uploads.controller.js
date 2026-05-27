@@ -1,9 +1,12 @@
 import { v4 as uuidv4 } from 'uuid'
 import { writeFile } from 'fs/promises'
-import { join } from 'path'
-
+import { join, dirname, basename } from 'path'
+import { fileURLToPath } from 'url'
 import logger from '../utils/logger.js'
 import { ValidationError, NotFoundError, DatabaseError, CustomError } from '../utils/CustomError.js'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 
 export class UploadsController {
   agregarImagenes = async (req, res) => {
@@ -43,7 +46,8 @@ export class UploadsController {
 
       const { filename } = req.params
       logger.debug('filename', filename)
-      const imagePath = join(__dirname, '..', 'uploads', 'images', filename)
+      const safeFilename = basename(filename)
+      const imagePath = join(__dirname, '..', 'uploads', 'images', safeFilename)
       res.sendFile(imagePath, (err) => {
         if (err) {
           logger.error(`Error al enviar imagen:${err}`)

@@ -429,7 +429,7 @@ export class UsuarioModel {
   static async changePasswordAdmin ({ id, newPassword, logContext, logger }) {
     return await DbHelper.withTransaction(async (transaction) => {
       try {
-        console.log('cambiar contraseña Admin', id, newPassword)
+        logger.debug('cambiar contraseña Admin', id)
         // Verificar si se proporcionaron los parámetros requeridos
         if (!id || !newPassword) {
           throw new ValidationError('Datos requeridos no proporcionados')

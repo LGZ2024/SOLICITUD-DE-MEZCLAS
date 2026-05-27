@@ -216,7 +216,8 @@ const establecerValoresSolicitud = async ({ data }) => {
   document.getElementsByClassName('convecional')[0].style.display = 'none'
 
   // obtenemos usuario de local storage
-  const user = JSON.parse(localStorage.getItem('user'))
+  const userRaw = localStorage.getItem('user')
+  const user = userRaw ? JSON.parse(userRaw) : null
 
   // Configurar botones dinámicos del modal (en esta vista se ocultan todos por defecto)
   const modalButtons = []

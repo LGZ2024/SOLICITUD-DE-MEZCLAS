@@ -168,10 +168,10 @@ export class EquiposModel {
               fs.unlinkSync(absolutePath)
             }
           } catch (err) {
-            console.error('Error al eliminar la imagen guardada:', err.message)
+            logger.error('Error al eliminar la imagen guardada:', err.message)
           }
         }
-        console.error(e.message) // Salida: Error al agregar la imagen
+        logger.error(e.message) // Salida: Error al agregar la imagen
         if (e instanceof CustomError) throw e
         throw new DatabaseError('Error al crear la imagen')
       }
@@ -202,7 +202,7 @@ export class EquiposModel {
               fs.unlinkSync(absolutePath)
             }
           } catch (err) {
-            console.error('Error al eliminar la factura guardada:', err.message)
+            logger.error('Error al eliminar la factura guardada:', err.message)
           }
         }
         if (e instanceof CustomError) throw e
@@ -234,7 +234,7 @@ export class EquiposModel {
               fs.unlinkSync(absolutePath)
             }
           } catch (err) {
-            console.error('Error al eliminar la factura guardada:', err.message)
+            logger.error('Error al eliminar la factura guardada:', err.message)
           }
         }
         if (e instanceof CustomError) throw e

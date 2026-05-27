@@ -306,7 +306,6 @@ export class MezclaModel {
 
         return resultado
       } catch (error) {
-        console.log(error)
         logger.logError(error, {
           ...logContext,
           stack: error.stack
@@ -853,7 +852,7 @@ export class MezclaModel {
 
           }
 
-          console.log(cambios)
+          logger.debug(cambios)
 
           Object.assign(solicitud, cambios)
 
@@ -1403,7 +1402,7 @@ export class MezclaModel {
             respuestaSolicitud: m.respuestaSolicitud
           }
         })
-        console.log('resultadosFormateados:', resultadosFormateados[131])
+        logger.debug('resultadosFormateados:', resultadosFormateados[131])
         return Array.isArray(resultadosFormateados) ? resultadosFormateados : []
       }, logContext)
     })
@@ -1599,8 +1598,6 @@ export class MezclaModel {
 
       return Array.isArray(resultadosFormateados) ? resultadosFormateados : []
     } catch (error) {
-      console.log(error)
-
       // 8. Manejo de errores
 
       logger.error('Error al obtener mezclas por empresa', {
@@ -2271,8 +2268,6 @@ export class MezclaModel {
 
       return Array.isArray(resultadosFormateados) ? resultadosFormateados : []
     } catch (error) {
-      console.log(error)
-
       if (error instanceof CustomError) throw error
 
       throw new DatabaseError('Error al obtener mezclas de usuario', {
@@ -2336,7 +2331,7 @@ export class MezclaModel {
             queryConfig.where.idUsuarioValida = idUsuario
           } else if (rol === 'solicita' || rol === 'solicita2') {
             queryConfig.where.idUsuarioSolicita = idUsuario
-          } else if (rol !== 'master' || rol !== 'administrativo') {
+          } else if (rol !== 'master' && rol !== 'administrativo') {
             queryConfig.where.idUsuarioSolicita = idUsuario
           } else {
             throw new ValidationError('Rol no válido')
@@ -2549,10 +2544,6 @@ export class MezclaModel {
 
         return Array.isArray(resultadosFormateados) ? resultadosFormateados : []
       } catch (error) {
-        console.log(error)
-
-        console.log(error.message)
-
         logger.logError(error, {
 
           ...logContext,
@@ -3379,14 +3370,9 @@ export class MezclaModel {
 
         return resultado
       } catch (error) {
-        console.log(error)
-
         logger.logError(error, {
-
           ...logContext,
-
           stack: error.stack
-
         })
 
         if (error instanceof CustomError) throw error
@@ -3485,8 +3471,8 @@ export class MezclaModel {
 
     )
 
-    console.log('variedadesFiltradas', variedadesFiltradas)
-    console.log('porcentajesFiltrados', porcentajesFiltrados)
+    logger.debug('variedadesFiltradas', variedadesFiltradas)
+    logger.debug('porcentajesFiltrados', porcentajesFiltrados)
 
     return {
 
@@ -3514,10 +3500,10 @@ export class MezclaModel {
   }
 
   static #procesarProductos = async ({ productos, idSolicitud, transaction }) => {
-    console.log('=== DEBUG #procesarProductos ===')
-    console.log('idSolicitud recibido:', idSolicitud)
-    console.log('productos recibidos:', productos)
-    console.log('transaction activa:', !!transaction)
+    logger.debug('=== DEBUG #procesarProductos ===')
+    logger.debug('idSolicitud recibido:', idSolicitud)
+    logger.debug('productos recibidos:', productos)
+    logger.debug('transaction activa:', !!transaction)
 
     if (!idSolicitud) {
       throw new Error('idSolicitud es requerido y no puede ser nulo o undefined')
@@ -3813,7 +3799,7 @@ export class MezclaModel {
 
       // Enviar notificaciones
       if (mezcladores?.length && solicitante) {
-        console.log('enviando notificaciones')
+        logger.debug('enviando notificaciones')
 
         await this.#enviarNotificaciones({
           mezcladores,
@@ -4005,8 +3991,6 @@ export class MezclaModel {
 
       return resultado
     } catch (error) {
-      console.log(error)
-
       logger.logError(error, {
 
         ...logContext,
@@ -4030,7 +4014,7 @@ export class MezclaModel {
   // eliminar solicitud
 
   static async delete ({ id, logContext, logger }) {
-    console.log(id)
+    logger.debug(id)
 
     return await DbHelper.withTransaction(async (transaction) => {
       try {
@@ -4146,14 +4130,9 @@ export class MezclaModel {
 
         return { message: 'Solicitud duplicada exitosamente', idSolicitud: solicitudDuplicada.id }
       } catch (error) {
-        console.log(error)
-
         logger.logError(error, {
-
           ...logContext,
-
           stack: error.stack
-
         })
 
         if (error instanceof CustomError) throw error
@@ -4302,7 +4281,7 @@ export class MezclaModel {
         const temporadas = [...new Set(data.map((item) => item.temporada))]
         catalogo.temporadas = temporadas
 
-        console.log(catalogo)
+        logger.debug(catalogo)
         return catalogo
       } catch (error) {
         logger.logError(error, {

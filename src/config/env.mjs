@@ -1,5 +1,6 @@
 import env from 'dotenv'
 import path from 'path'
+import logger from '../utils/logger.js'
 
 const envPath = path.resolve(process.cwd(), `.env.${process.env.NODE_ENV || 'development'}`)
 const isDevelopment = process.env.NODE_ENV === 'development'
@@ -38,9 +39,9 @@ const loadEnvVars = () => {
   env.config({ path: envPath })
 
   if (!isPleskMode) {
-    console.log('variables de desarrollo tomadas de archivo .env')
+    logger.info('variables de desarrollo tomadas de archivo .env')
   } else {
-    console.log('variables de entorno tomadas del servidor y respaldadas por archivos .env:')
+    logger.info('variables de entorno tomadas del servidor y respaldadas por archivos .env:')
   }
   // Verificar variables críticas
 }
@@ -50,27 +51,27 @@ loadEnvVars()
 // Valores por defecto para producción si las variables no están configuradas
 const setDefaultsIfMissing = () => {
   if (!process.env.DB_HOST) {
-    console.warn('⚠️ DB_HOST no configurado, usando localhost')
+    logger.warn('⚠️ DB_HOST no configurado, usando localhost')
     process.env.DB_HOST = 'localhost'
   }
 
   if (!process.env.DB_USER) {
-    console.warn('⚠️ DB_USER no configurado, usando root')
+    logger.warn('⚠️ DB_USER no configurado, usando root')
     process.env.DB_USER = 'root'
   }
 
   if (!process.env.DB_PASSWORD) {
-    console.warn('⚠️ DB_PASSWORD no configurado, usando vacío')
+    logger.warn('⚠️ DB_PASSWORD no configurado, usando vacío')
     process.env.DB_PASSWORD = ''
   }
 
   if (!process.env.DB_NAME) {
-    console.warn('⚠️ DB_NAME no configurado, usando mezclaslg')
+    logger.warn('⚠️ DB_NAME no configurado, usando mezclaslg')
     process.env.DB_NAME = 'mezclaslg'
   }
 
   if (!process.env.PORT) {
-    console.warn('⚠️ PORT no configurado, usando 3000')
+    logger.warn('⚠️ PORT no configurado, usando 3000')
     process.env.PORT = '3000'
   }
 }

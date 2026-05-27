@@ -1783,9 +1783,9 @@ document.addEventListener('DOMContentLoaded', () => {
           return
         }
         // Cargar almacenes del usuario solicitante
-        const user = localStorage.getItem('user')
-        const usuario = JSON.parse(user)
-        if (usuario.id) {
+        const userRaw = localStorage.getItem('user')
+        const usuario = userRaw ? JSON.parse(userRaw) : null
+        if (usuario && usuario.id) {
           await cargarAlmacenesUsuario(usuario.id)
         }
         $('#modalFechaAplicacion').modal('show')
@@ -2263,9 +2263,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Cargar almacenes del usuario solicitante
-      const user = localStorage.getItem('user')
-      const usuario = JSON.parse(user)
-      if (usuario.id) {
+      const userRaw = localStorage.getItem('user')
+      const usuario = userRaw ? JSON.parse(userRaw) : null
+      if (usuario && usuario.id) {
         await cargarAlmacenesUsuario(usuario.id, 'almacen_programar')
       }
     },

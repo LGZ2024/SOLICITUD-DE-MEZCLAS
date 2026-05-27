@@ -1,4 +1,5 @@
 import { asyncHandler } from '../utils/asyncHandler.js'
+import logger from '../utils/logger.js'
 
 export class ProduccionController {
   constructor ({ produccionModel }) {
@@ -7,7 +8,7 @@ export class ProduccionController {
 
   solicitudReporte = asyncHandler(async (req, res) => {
     const { user } = req.session
-    const logger = req.logger
+
     const {
       usuario,
       empresa,
@@ -67,7 +68,7 @@ export class ProduccionController {
       res.setHeader('Content-Disposition', 'attachment; filename=solicitudes.xlsx')
       res.send(buffer)
     } catch (error) {
-      console.error('Error al crear la solicitud:', error)
+      logger.error('Error al crear la solicitud:', error)
       res.status(500).json({ mensaje: 'Ocurrió un error al crear la solicitud' })
     }
   }
@@ -82,7 +83,7 @@ export class ProduccionController {
 
   descargarReporte = asyncHandler(async (req, res) => {
     const { user } = req.session
-    const logger = req.logger
+
     const logContext = {
       operation: 'descargar reporte',
       userName: user.nombre,
@@ -100,7 +101,7 @@ export class ProduccionController {
 
   descargarReporteV2 = asyncHandler(async (req, res) => {
     const { user } = req.session
-    const logger = req.logger
+
     const logContext = {
       operation: 'descargar reporte v2',
       userName: user.nombre,
@@ -123,7 +124,7 @@ export class ProduccionController {
   descargarReportePendientes = asyncHandler(async (req, res) => {
     const { user } = req.session
     const { empresa } = req.params
-    const logger = req.logger
+
     const logContext = {
       operation: 'Obteniendo datos reporte pendiente',
       name: user.nombre,
@@ -160,7 +161,7 @@ export class ProduccionController {
       }
       res.json(buffer)
     } catch (error) {
-      console.error('Error al crear la solicitud:', error)
+      logger.error('Error al crear la solicitud:', error)
       res.status(500).json({ mensaje: 'Ocurrió un error al crear la solicitud' })
     }
   })
@@ -170,7 +171,7 @@ export class ProduccionController {
       const activosFijos = await this.produccionModel.ObtenerActivosFijos()
       res.json(activosFijos)
     } catch (error) {
-      console.error('Error al crear la solicitud:', error)
+      logger.error('Error al crear la solicitud:', error)
       res.status(500).json({ mensaje: 'Ocurrió un error al crear la solicitud' })
     }
   })
@@ -185,7 +186,7 @@ export class ProduccionController {
       const activosBaja = await this.produccionModel.ObtenerActivosBaja()
       res.json(activosBaja)
     } catch (error) {
-      console.error('Error al crear la solicitud:', error)
+      logger.error('Error al crear la solicitud:', error)
       res.status(500).json({ mensaje: 'Ocurrió un error al crear la solicitud' })
     }
   })
@@ -195,7 +196,7 @@ export class ProduccionController {
       const asignacionHistorial = await this.produccionModel.ObtenerAsignacionHistorial()
       res.json(asignacionHistorial)
     } catch (error) {
-      console.error('Error al crear la solicitud:', error)
+      logger.error('Error al crear la solicitud:', error)
       res.status(500).json({ mensaje: 'Ocurrió un error al crear la solicitud' })
     }
   })
