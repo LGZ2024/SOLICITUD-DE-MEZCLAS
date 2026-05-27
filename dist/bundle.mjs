@@ -356,9 +356,9 @@ __webpack_async_result__();
 
 
 const envPath = path__WEBPACK_IMPORTED_MODULE_1__["default"].resolve(process.cwd(), `.env.${"production" || 0}`);
+const isDevelopment = "production" === 'development';
 const validateNodeVersion = () => {
   const currentVersion = process.version;
-  const isDevelopment = "production" === 'development';
   if (isDevelopment && !currentVersion.startsWith('v24')) {
     throw new Error('Desarrollo requiere Node.js v24.14.0');
   }
@@ -369,7 +369,6 @@ const validateNodeVersion = () => {
 
 // Configuración según el entorno
 const getEnvironmentConfig = () => {
-  const isDevelopment = "production" === 'development';
   return {
     nodeVersion: '24.14.0',
     pool: {
@@ -1370,6 +1369,7 @@ const crearSolicitud = async parametros => {
     const presentacion = parametros.presentacion;
     const metodoAplicacion = parametros.metodo_aplicacion;
     const descripcion = parametros.descripcion;
+    const intervalo = parametros.intervalo || 0;
     const varie = variedad.split(',');
     // console.log(varie)
     try {
@@ -1420,7 +1420,6 @@ const crearSolicitud = async parametros => {
       hojaGeneral.addRow(['Datos Generales Mezclas']).eachCell(cell => {
         cell.style = headerStyle;
       }); // Encabezado de la hoja
-
       hojaGeneral.addRow(['ID Solicitud', idSolicitud]).eachCell(cell => {
         cell.style = cellStyle;
       });
@@ -1464,6 +1463,9 @@ const crearSolicitud = async parametros => {
         cell.style = cellStyle;
       });
       hojaGeneral.addRow(['Fecha de aplicacion', fechaAplicacion === '' ? 'No aplica' : fechaAplicacion]).eachCell(cell => {
+        cell.style = cellStyle;
+      });
+      hojaGeneral.addRow(['Intervalo de Seguridad', `${intervalo} Hr`]).eachCell(cell => {
         cell.style = cellStyle;
       });
       hojaGeneral.addRow(['Descripcion', descripcion === '' ? 'Sin descripcion' : descripcion]).eachCell(cell => {
@@ -2049,9 +2051,6 @@ const enviarCorreo = async params => {
     usuario = {},
     data = {}
   } = params;
-  // Definir constantes de desarrollo
-  const DEV_EMAIL = 'zaragoza051@lgfrutas.com.mx';
-  const PRODUCTION_MODE = 'Produccion';
 
   // Validar datos requeridos según el tipo
   validateEmailData(type, params);
@@ -2067,8 +2066,8 @@ const enviarCorreo = async params => {
       from: '"Grupo LG" <mezclas.rancho@portalrancho.com.mx>',
       subject: `Actualización de Solicitud - ${solicitudId}`,
       html: `<body style="font-family: Arial, sans-serif;line-height: 1.6;color: #333;max-width: 600px;margin: 0 auto;padding: 20px;">
-             <div style="background-color: #4CAF50;color: white;text-align: center;padding: 20px;">
-                 <h1>Grupo LG</h1>
+            <div style="background-color: #4CAF50;color: white;text-align: center;padding: 20px;">
+                <h1>Grupo LG</h1>
             </div>
             <div style="background-color: #f9f9f9;border-radius: 5px;padding: 20px;margin-top: 20px;">
                 <h2>Actualización de Solicitud</h2>
@@ -2080,10 +2079,10 @@ const enviarCorreo = async params => {
                 <h4>Detalles de la Solicitud:</h4>
                 ${getAdditionalDetails(status)}
       
-               <a href="https://solicitudmezclas.portalrancho.com.mx/protected/${status}" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Ver Detalles de la Solicitud</a>
+              <a href="https://mezclas.portalrancho.com.mx/protected/${status}" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Ver Detalles de la Solicitud</a>
       
-               <p>Si tiene alguna pregunta o necesita más información, por favor contacte a nuestro equipo de soporte.</p>
-               <p>Atentamente,<br>El equipo de Grupo LG</p>
+              <p>Si tiene alguna pregunta o necesita más información, por favor contacte a nuestro equipo de soporte.</p>
+              <p>Atentamente,<br>El equipo de Grupo LG</p>
           </div>
       </body>`
     },
@@ -2103,7 +2102,7 @@ const enviarCorreo = async params => {
                 <li>Nombre de usuario:<b>${email}</b></li>
                 <li>Contraseña temporal:<b>${password}</b></li>
             </ul>
-             <a href="https://solicitudmezclas.portalrancho.com.mx/" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Iniciar Sesión</a>
+            <a href="https://mezclas.portalrancho.com.mx/" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Iniciar Sesión</a>
             <p>Si tienes alguna pregunta o necesitas ayuda, no dudes en contactar a nuestro equipo de soporte.</p>
             <p>¡Gracias por unirte a nosotros!</p>
             <p>Atentamente,<br>El equipo de Grupo LG</p>
@@ -2136,7 +2135,7 @@ const enviarCorreo = async params => {
                 <li><strong>Folio Receta:</strong> ${data.folio}</li>
             </ul>
 
-            <a href="https://solicitudmezclas.portalrancho.com.mx/protected/solicitudes" style="display: inline-block; background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 20px;">Ver Detalles de la Solicitud</a>
+            <a href="https://mezclas.portalrancho.com.mx/protected/solicitudes" style="display: inline-block; background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 20px;">Ver Detalles de la Solicitud</a>
 
             <p>Si tiene alguna pregunta o necesita más información, por favor contacte a nuestro equipo de soporte.</p>
             <p>Atentamente,<br>El equipo de Grupo LG</p>
@@ -2170,7 +2169,7 @@ const enviarCorreo = async params => {
       
                    <p>Si desea, podemos ofrecerle alternativas similares o puede optar por omitir los productos. Por favor, háganos saber cómo desea proceder.</p>
                   <div style="text-align: center; margin-top: 20px;">
-                      <a href="https://solicitudmezclas.portalrancho.com.mx/protected/solicitudes" 
+                      <a href="https://mezclas.portalrancho.com.mx//protected/solicitudes" 
                         style="display: inline-block; background-color: #2196F3; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
                         Ver Solicitud
                       </a>
@@ -2210,7 +2209,7 @@ const enviarCorreo = async params => {
           </div>
   
           <div style="text-align: center; margin-top: 20px;">
-            <a href="https://solicitudmezclas.portalrancho.com.mx/protected/solicitudes" 
+            <a href="https://mezclas.portalrancho.com.mx/protected/solicitudes" 
                style="display: inline-block; background-color: #2196F3; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
                Ver Solicitud
             </a>
@@ -2258,7 +2257,7 @@ const enviarCorreo = async params => {
           <p style="margin-top: 20px;">Si considera que esto fue un error o necesita realizar una nueva solicitud, por favor:</p>
           
           <div style="text-align: center; margin-top: 20px;">
-            <a href="https://solicitudmezclas.portalrancho.com.mx/protected/solicitud" 
+            <a href="https://mezclas.portalrancho.com.mx/protected/solicitud" 
                style="display: inline-block; background-color: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin: 10px;">
                Crear Nueva Solicitud
             </a>
@@ -2358,7 +2357,7 @@ const enviarCorreo = async params => {
           </p>
           
           <div style="text-align: center; margin-top: 20px;">
-            <a href="https://solicitudmezclas.portalrancho.com.mx/protected/confirmacion" 
+            <a href="https://mezclas.portalrancho.com.mx/protected/confirmacion" 
                style="display: inline-block; background-color: #2196F3; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin: 10px;">
                Revisar y Confirmar Solicitud
             </a>
@@ -2419,7 +2418,7 @@ const enviarCorreo = async params => {
           </p>
           
           <div style="text-align: center; margin-top: 20px;">
-            <a href="https://solicitudmezclas.portalrancho.com.mx/protected/reevaluacion/${solicitudId}" 
+            <a href="https://mezclas.portalrancho.com.mx/protected/reevaluacion/${solicitudId}" 
                style="display: inline-block; background-color: #FFA500; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin: 10px;">
                Revisar Solicitud
             </a>
@@ -2482,7 +2481,7 @@ const enviarCorreo = async params => {
         </p>
         
         <div style="text-align: center; margin-top: 20px;">
-          <a href="https://solicitudmezclas.portalrancho.com.mx/protected/devoluciones" 
+          <a href="https://mezclas.portalrancho.com.mx/protected/devoluciones" 
              style="display: inline-block; background-color: #2196F3; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin: 10px;">
              Gestionar Devolución
           </a>
@@ -2517,8 +2516,8 @@ const enviarCorreo = async params => {
           </div>
 
           <div style="background-color: #FFFFFF; padding: 15px; border-left: 4px solid #2196F3; margin: 20px 0; overflow-x: auto;">
-             <!-- El contenido HTML de la tabla se inyecta aquí -->
-             ${data.htmlContent}
+            <!-- El contenido HTML de la tabla se inyecta aquí -->
+            ${data.htmlContent}
           </div>
 
           <p style="color: #666; font-size: 0.9em; margin-top: 20px;">
@@ -2538,12 +2537,12 @@ const enviarCorreo = async params => {
     logger/* default */.A.debug('Enviando correo con los siguientes datos:', {
       MODE: env/* envs */.D.MODE,
       type,
-      to: env/* envs */.D.MODE !== PRODUCTION_MODE ? DEV_EMAIL : usuario?.email || DEV_EMAIL
+      to: usuario?.email
     });
     // Configurar el mensaje
     const message = {
       ...template,
-      to: env/* envs */.D.MODE !== PRODUCTION_MODE ? DEV_EMAIL : usuario?.email || DEV_EMAIL
+      to: usuario?.email
     };
     const result = await sendMail(message);
     return {
@@ -2555,6 +2554,342 @@ const enviarCorreo = async params => {
     throw error;
   }
 };
+
+/***/ },
+
+/***/ 9276
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   k: () => (/* binding */ AlmacenController)
+/* harmony export */ });
+/* harmony import */ var _utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(6466);
+/* harmony import */ var _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4388);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+class AlmacenController {
+  getAlmacenesByUsuario = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      idUsuario
+    } = req.params;
+    const logger = req.logger;
+    const logContext = {
+      operation: 'GET_ALMACENES_BY_USUARIO',
+      idUsuario
+    };
+    logger.info('Obteniendo almacenes por usuario', logContext);
+    const almacenes = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.getAlmacenesByUsuario(parseInt(idUsuario));
+    return res.json({
+      message: 'Almacenes obtenidos correctamente',
+      almacenes
+    });
+  });
+  getAllAlmacenes = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const logger = req.logger;
+    logger.info('Obteniendo todos los almacenes');
+    const almacenes = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.getAllAlmacenes();
+    return res.json({
+      message: 'Almacenes obtenidos correctamente',
+      almacenes
+    });
+  });
+  getAlmacenesConUsuarios = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const logger = req.logger;
+    logger.info('Obteniendo almacenes con usuarios');
+    const almacenes = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.getAlmacenesConUsuarios();
+    return res.json({
+      message: 'Almacenes con usuarios obtenidos correctamente',
+      almacenes
+    });
+  });
+  asignarAlmacen = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      idUsuario,
+      idAlmacen
+    } = req.body;
+    const logger = req.logger;
+    const logContext = {
+      operation: 'ASIGNAR_ALMACEN',
+      idUsuario,
+      idAlmacen
+    };
+    logger.info('Asignando almacen a usuario', logContext);
+    const result = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.asignarAlmacen(parseInt(idUsuario), parseInt(idAlmacen));
+    return res.json({
+      message: result.created ? 'Almacen asignado correctamente' : 'El usuario ya tiene este almacen asignado',
+      ...result
+    });
+  });
+  quitarAlmacen = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      idUsuario,
+      idAlmacen
+    } = req.body;
+    const logger = req.logger;
+    const logContext = {
+      operation: 'QUITAR_ALMACEN',
+      idUsuario,
+      idAlmacen
+    };
+    logger.info('Quitando almacen de usuario', logContext);
+    const result = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.quitarAlmacen(parseInt(idUsuario), parseInt(idAlmacen));
+    return res.json({
+      message: result ? 'Almacen removido correctamente' : 'No se encontro la asignacion',
+      success: result
+    });
+  });
+  asignarUsuarioAlmacen = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      idUsuario,
+      idAlmacen
+    } = req.body;
+    const logger = req.logger;
+    const logContext = {
+      operation: 'ASIGNAR_USUARIO_ALMACEN',
+      idUsuario,
+      idAlmacen
+    };
+    logger.info('Asignando usuario a almacen (trabajador)', logContext);
+    const result = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.asignarUsuarioAlmacen(parseInt(idUsuario), parseInt(idAlmacen));
+    return res.json({
+      message: result.created ? 'Usuario asignado al almacen correctamente' : 'El usuario ya esta asignado a este almacen',
+      ...result
+    });
+  });
+  quitarUsuarioAlmacen = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      idUsuario,
+      idAlmacen
+    } = req.body;
+    const logger = req.logger;
+    const logContext = {
+      operation: 'QUITAR_USUARIO_ALMACEN',
+      idUsuario,
+      idAlmacen
+    };
+    logger.info('Quitando usuario de almacen', logContext);
+    const result = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.quitarUsuarioAlmacen(parseInt(idUsuario), parseInt(idAlmacen));
+    return res.json({
+      message: result ? 'Usuario removido del almacen correctamente' : 'No se encontro la asignacion',
+      success: result
+    });
+  });
+  createAlmacen = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      nombre,
+      id_empresa
+    } = req.body;
+    const logger = req.logger;
+    logger.info('Creando nuevo almacen', {
+      nombre,
+      id_empresa
+    });
+    const almacen = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.createAlmacen({
+      nombre,
+      id_empresa
+    });
+    return res.json({
+      message: 'Almacen creado correctamente',
+      almacen
+    });
+  });
+  updateAlmacen = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      id
+    } = req.params;
+    const data = req.body;
+    const logger = req.logger;
+    logger.info('Actualizando almacen', {
+      id,
+      data
+    });
+    const almacen = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.updateAlmacen(parseInt(id), data);
+    return res.json({
+      message: 'Almacen actualizado correctamente',
+      almacen
+    });
+  });
+  deleteAlmacen = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      id
+    } = req.params;
+    const logger = req.logger;
+    logger.info('Eliminando almacen', {
+      id
+    });
+    await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.deleteAlmacen(parseInt(id));
+    return res.json({
+      message: 'Almacen eliminado correctamente'
+    });
+  });
+  getSolicitantesConAlmacenes = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const logger = req.logger;
+    logger.info('Obteniendo solicitantes con almacenes');
+    const asignaciones = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.getSolicitantesConAlmacenes();
+    return res.json({
+      message: 'Asignaciones obtenidas correctamente',
+      asignaciones
+    });
+  });
+  getTrabajadoresConAlmacenes = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const logger = req.logger;
+    logger.info('Obteniendo trabajadores con almacenes');
+    const asignaciones = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.getTrabajadoresConAlmacenes();
+    return res.json({
+      message: 'Asignaciones obtenidas correctamente',
+      asignaciones
+    });
+  });
+}
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 8398
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (/* binding */ CentroController)
+/* harmony export */ });
+/* harmony import */ var _utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(6466);
+/* harmony import */ var _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(8389);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+class CentroController {
+  constructor({
+    centroModel
+  }) {
+    this.centroModel = centroModel;
+  }
+  create = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      user
+    } = req.session;
+    const logger = req.logger;
+    const logContext = {
+      operation: 'Creacion centro de coste',
+      userName: user.nombre,
+      userId: user.id,
+      userRole: user.rol,
+      data: {
+        ...req.body
+      }
+    };
+    logger.info('Iniciando controlador', logContext);
+    const centroCoste = await this.centroModel.create({
+      data: req.body,
+      logContext,
+      logger
+    });
+    logger.info('Finalizando controlador', logContext);
+    res.json(centroCoste);
+  });
+  delete = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      user
+    } = req.session;
+    const {
+      id
+    } = req.params;
+    const logger = req.logger;
+    const logContext = {
+      operation: 'Eliminacion de centro de coste',
+      userName: user.nombre,
+      userId: user.id,
+      userRole: user.rol
+    };
+    logger.info('Iniciando controlador', logContext);
+    const centroCoste = await this.centroModel.delete({
+      id,
+      logContext,
+      logger
+    });
+    logger.info('Finalizando controlador', logContext);
+    res.json(centroCoste);
+  });
+
+  // extraer
+  getCentrosPorRancho = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      rancho
+    } = req.params;
+    const {
+      user
+    } = req.session;
+    const logger = req.logger; // Logger con correlación
+
+    let centroCoste;
+    const logContext = {
+      operation: 'GET_CENTROS_POR_RANCHO',
+      userName: user.nombre,
+      userId: user.id,
+      userRole: user.rol,
+      rancho
+    };
+    const cultivos = await _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__/* .UsuarioPermisoModel */ .P.getCultivosByUsuarioRancho(user.id, rancho);
+    if (cultivos.length === 0) {
+      centroCoste = [];
+    }
+    centroCoste = await this.centroModel.getCentrosPorRancho({
+      rancho: cultivos.rancho,
+      cultivos: cultivos.cultivos
+    });
+    logger.info('Operación finalizada para obtener centros de coste por rancho', logContext, centroCoste);
+    res.json(centroCoste);
+  });
+  getVariedadPorCentroCoste = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      id
+    } = req.params;
+    const variedad = await this.centroModel.getVariedadPorCentroCoste({
+      id
+    });
+    res.json(variedad);
+  });
+
+  // obtener todos los cultivos por rancho
+  getCultivosPorRancho = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      rancho
+    } = req.params;
+    const cultivos = await this.centroModel.getCultivosPorRancho({
+      rancho
+    });
+    res.json(cultivos);
+  });
+
+  // obtener todos los centros de costo
+  getAll = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const variedad = await this.centroModel.getAll();
+    res.json(variedad);
+  });
+  getAllOption = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const variedad = await this.centroModel.getAllOption();
+    res.json(variedad);
+  });
+
+  // actualizar porcentajes de las variedades
+  porcentajeVariedad = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const result = await this.centroModel.porcentajeVariedad({
+      id: req.body.centroCoste,
+      data: req.body.porcentajes
+    });
+    return res.json({
+      message: result.message
+    });
+  });
+}
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -2633,17 +2968,18 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony export */ });
 /* harmony import */ var _config_smtp_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1412);
 /* harmony import */ var _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(2477);
-/* harmony import */ var _utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6466);
-/* harmony import */ var _services_notification_service_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(237);
-/* harmony import */ var _services_push_service_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(850);
-/* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(2551);
-/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(8265);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_models_usuario_models_js__WEBPACK_IMPORTED_MODULE_1__, _services_notification_service_js__WEBPACK_IMPORTED_MODULE_3__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_4__]);
-([_models_usuario_models_js__WEBPACK_IMPORTED_MODULE_1__, _services_notification_service_js__WEBPACK_IMPORTED_MODULE_3__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4388);
+/* harmony import */ var _utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(6466);
+/* harmony import */ var _services_notification_service_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(237);
+/* harmony import */ var _services_push_service_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(850);
+/* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(2551);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_models_usuario_models_js__WEBPACK_IMPORTED_MODULE_1__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_2__, _services_notification_service_js__WEBPACK_IMPORTED_MODULE_4__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_5__]);
+([_models_usuario_models_js__WEBPACK_IMPORTED_MODULE_1__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_2__, _services_notification_service_js__WEBPACK_IMPORTED_MODULE_4__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_5__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
+
 
 
 // Utilidades
-
 
 
 
@@ -2656,7 +2992,7 @@ class MezclasController {
   }
 
   // crear solicitudes
-  create = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  create = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -2709,7 +3045,7 @@ class MezclasController {
   });
 
   // eliminar solicitud
-  delete = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  delete = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -2749,8 +3085,53 @@ class MezclasController {
     }
   });
 
+  // update solicitud
+  update = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      user
+    } = req.session;
+    const id = req.params.idSolicitud;
+    const logger = req.logger; // Logger con correlación
+
+    const logContext = {
+      operation: 'ACTUALIZAR_SOLICITUD_MEZCLA',
+      name: user.nombre,
+      userId: user.id,
+      userRole: user.rol,
+      solicitudId: id,
+      data: {
+        ...req.body
+      }
+    };
+    try {
+      logger.info('Actualizando solicitud', logContext);
+      const result = await this.mezclaModel.update({
+        idSolicitud: id,
+        data: req.body,
+        logContext,
+        logger
+      });
+      logger.info('Solicitud actualizada exitosamente', logContext);
+      return res.json({
+        message: result.message,
+        idSolicitud: result.idSolicitud
+      });
+    } catch (error) {
+      logger.error('Error al actualizar solicitud', {
+        ...logContext,
+        error: {
+          name: error.name,
+          message: error.message,
+          stack: error.stack,
+          code: error.code
+        }
+      });
+      throw error;
+    }
+  });
+
   // registrar solicitudes completadas
-  registrarSolicitud = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  registrarSolicitud = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -2811,7 +3192,7 @@ class MezclasController {
   });
 
   //
-  estadoProceso = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  estadoProceso = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -2852,7 +3233,7 @@ class MezclasController {
       id: result.idUsuarioSolicita
     });
     if (!solicitante) {
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('No se encontró el solicitante');
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('No se encontró el solicitante');
     }
 
     // Enviar notificación
@@ -2877,7 +3258,7 @@ class MezclasController {
     });
 
     // ── Push al solicitante en paralelo ──
-    _services_push_service_js__WEBPACK_IMPORTED_MODULE_4__/* .PushService */ .U.enviarPush({
+    _services_push_service_js__WEBPACK_IMPORTED_MODULE_5__/* .PushService */ .U.enviarPush({
       userIds: result.idUsuarioSolicita,
       type: 'status',
       data: {
@@ -2901,7 +3282,7 @@ class MezclasController {
       }
     });
   });
-  cerrarSolicitid = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  cerrarSolicitid = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -2949,7 +3330,7 @@ class MezclasController {
     });
 
     // ── Push al solicitante en paralelo ──
-    _services_push_service_js__WEBPACK_IMPORTED_MODULE_4__/* .PushService */ .U.enviarPush({
+    _services_push_service_js__WEBPACK_IMPORTED_MODULE_5__/* .PushService */ .U.enviarPush({
       userIds: result.idUsuarioSolicita,
       type: 'status',
       data: {
@@ -2971,7 +3352,7 @@ class MezclasController {
 
   //
 
-  obtenerTablaMezclasEmpresa = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  obtenerTablaMezclasEmpresa = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -2993,7 +3374,7 @@ class MezclasController {
     // Validación inicial
     if (!status) {
       logger.warn('Status no proporcionado', logContext);
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('El estado es requerido');
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('El estado es requerido');
     }
 
     // Parámetros base
@@ -3010,7 +3391,7 @@ class MezclasController {
   });
 
   //
-  obtenerStatusId = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  obtenerStatusId = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3025,26 +3406,20 @@ class MezclasController {
     };
     let attributes;
     if (status === 'Validacion') {
-      attributes = ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega', 'fechaProgramadaValidacion'];
+      attributes = ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega', 'fechaProgramadaValidacion', 'convencional', 'intervalo'];
     } else if (status === 'Cancelada') {
-      attributes = ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'motivoCancelacion'];
+      attributes = ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'motivoCancelacion', 'convencional', 'intervalo'];
     } else {
-      attributes = ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega'];
+      attributes = ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega', 'convencional', 'intervalo'];
     }
     const where = {};
     if (user.rol === 'solicita') {
       where.idUsuarioSolicita = user.id;
       where.status = status;
     } else if (user.rol === 'mezclador') {
-      if (user.ranchos === 'Atemajac') {
-        where.status = status;
-        where.ranchoDestino = {
-          [sequelize__WEBPACK_IMPORTED_MODULE_6__.Op.or]: ['Atemajac', 'Seccion 7 Fresas']
-        };
-      } else {
-        where.status = status;
-        where.empresa = user.empresa;
-      }
+      const almacenes = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_2__/* .AlmacenModel */ .R.getAlmacenByAlmacenista(user.id);
+      where.status = status;
+      where.idAlmacen = almacenes.id_almacen;
     } else if (user.rol === 'adminMezclador') {
       where.status = status;
       where.empresa = user.empresa;
@@ -3059,9 +3434,6 @@ class MezclasController {
     } else if (user.rol === 'master') {
       where.status = status;
     }
-    logger.info('Iniciando obtención de mezclas por status', logContext);
-    logger.info('Where', where);
-    logger.info('Attributes', attributes);
     const result = await this.mezclaModel.obtenerStatusId({
       where,
       attributes,
@@ -3072,7 +3444,7 @@ class MezclasController {
     logger.info('Consulta completada exitosamente', logContext);
     return res.json(result);
   });
-  obtenerTablaMezclasId = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  obtenerTablaMezclasId = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3112,7 +3484,7 @@ class MezclasController {
   });
 
   //
-  obtenerTablasConfirmar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  obtenerTablasConfirmar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3189,7 +3561,7 @@ class MezclasController {
   });
 
   //
-  mezclaConfirmar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  mezclaConfirmar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3218,7 +3590,7 @@ class MezclasController {
       message: response.message
     });
   });
-  obtenerTablasCancelada = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  obtenerTablasCancelada = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3244,7 +3616,7 @@ class MezclasController {
     });
     return res.json(resultado);
   });
-  validacion = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  validacion = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3269,7 +3641,7 @@ class MezclasController {
     logger.info('VALIDATE_MEZCLA Finish');
     return res.json(result);
   });
-  validaciones = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  validaciones = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3296,7 +3668,7 @@ class MezclasController {
     });
 
     // Usar NotificationService
-    const notificationTargets = await _services_notification_service_js__WEBPACK_IMPORTED_MODULE_3__/* .NotificationService */ .J.determinarDestinatarios({
+    const notificationTargets = await _services_notification_service_js__WEBPACK_IMPORTED_MODULE_4__/* .NotificationService */ .J.determinarDestinatarios({
       rancho: result.solicitud.ranchoDestino,
       empresa: result.solicitud.empresa,
       user
@@ -3305,7 +3677,7 @@ class MezclasController {
       ...logContext,
       count: notificationTargets.length
     });
-    await _services_notification_service_js__WEBPACK_IMPORTED_MODULE_3__/* .NotificationService */ .J.enviarCorreoNotificacion({
+    await _services_notification_service_js__WEBPACK_IMPORTED_MODULE_4__/* .NotificationService */ .J.enviarCorreoNotificacion({
       ress: notificationTargets,
       // El servicio espera 'ress' o array directo? revisemos servicio: espera {ress} en determinar y {ress} en enviar.
       solicitud: idSolicitud,
@@ -3317,7 +3689,7 @@ class MezclasController {
     logger.info('VALIDATE_MEZCLA Finish');
     return res.json(result);
   });
-  cancelar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  cancelar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3348,7 +3720,7 @@ class MezclasController {
     });
     return res.json(result);
   });
-  programacion = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  programacion = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3379,27 +3751,24 @@ class MezclasController {
     });
     return res.json(result);
   });
-  duplicar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  duplicar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
     const {
       idSolicitud
     } = req.params;
-    const data = req.body;
     const logger = req.logger; // Logger with correlation
 
     const logContext = {
       operation: 'DUPLICATE_MEZCLA',
       username: user.nombre,
       userId: user.id,
-      solicitudId: idSolicitud,
-      requestBody: data
+      solicitudId: idSolicitud
     };
     logger.info('DUPLICATE_MEZCLA INICIADO', logContext);
     const result = await this.mezclaModel.duplicar({
       idSolicitud,
-      data,
       idUsuario: user.id,
       logContext,
       logger,
@@ -3410,7 +3779,7 @@ class MezclasController {
     });
     return res.json(result);
   });
-  revalidacion = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_2__/* .asyncHandler */ .L)(async (req, res) => {
+  revalidacion = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       user
     } = req.session;
@@ -3434,6 +3803,33 @@ class MezclasController {
       logger
     });
     logger.info('REVALIDATE_MEZCLA COMPLETADO', {
+      ...logContext
+    });
+    return res.json(result);
+  });
+  catalogoSolicitudes = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_3__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      user
+    } = req.session;
+    const logger = req.logger; // Logger with correlation
+
+    const logContext = {
+      operacion: 'CATALOGO_MEZCLAS',
+      usuario: user.nombre,
+      userId: user.id,
+      rol: user.rol,
+      empresa: user.empresa,
+      ranchos: user.ranchos,
+      username: user.nombre
+    };
+    logger.info('CATALOGO_MEZCLAS INICIADO', logContext);
+    const result = await this.mezclaModel.catalogoSolicitudes({
+      logContext,
+      logger,
+      rol: user.rol
+    });
+    console.log(result);
+    logger.info('CATALOGO_MEZCLAS COMPLETADO', {
       ...logContext
     });
     return res.json(result);
@@ -3503,7 +3899,7 @@ class MezclasController {
           ...logContext,
           rol: user.rol
         });
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Rol no autorizado');
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('Rol no autorizado');
     }
   };
   #obtenerMezclasParaAdministrativo = async (user, params, logContext, logger) => {
@@ -3616,7 +4012,7 @@ class MezclasController {
       if (!data.idAplicacion) errores.push('La aplicación es requerida');
     }
     if (errores.length > 0) {
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI(`Datos inválidos: ${errores.join(', ')}`, {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI(`Datos inválidos: ${errores.join(', ')}`, {
         details: errores
       });
     }
@@ -3657,7 +4053,7 @@ class MezclasController {
       if (!data.listaDeUsuarios) errores.push('El solicitante es requerido');
     }
     if (errores.length > 0) {
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI(`Datos inválidos: ${errores.join(', ')}`, {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI(`Datos inválidos: ${errores.join(', ')}`, {
         details: errores
       });
     }
@@ -3674,7 +4070,7 @@ class MezclasController {
       errores.push('Las observaciones son requeridas para este estado');
     }
     if (errores.length > 0) {
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Datos inválidos para actualización', {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('Datos inválidos para actualización', {
         details: errores
       });
     }
@@ -3690,7 +4086,7 @@ class MezclasController {
       UPDATE_MEZCLAS: ['adminMezclador', 'supervisor', 'administrativo', 'mezclador', 'master']
     };
     if (!rolesPermitidos[operacion]?.includes(user.rol)) {
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI(`No tienes permisos para ${operacion}`);
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI(`No tienes permisos para ${operacion}`);
     }
   };
 }
@@ -3982,12 +4378,39 @@ class AdminPageController {
     const {
       user
     } = req.session;
-    // verificamos si existe un usuario
     if (!user) return res.status(403).render('errorPage', {
       codeError: '403',
       errorMsg: 'Acceso no utorizado'
     });
     res.render('pages/catalogo/ranchos', {
+      rol: user.rol,
+      nombre: user.nombre,
+      user
+    });
+  };
+  almacenes = async (req, res) => {
+    const {
+      user
+    } = req.session;
+    if (!user) return res.status(403).render('errorPage', {
+      codeError: '403',
+      errorMsg: 'Acceso no autorizado'
+    });
+    res.render('pages/admin/almacenes', {
+      user,
+      rol: user.rol,
+      titulo: 'Almacenes'
+    });
+  };
+  permisos = async (req, res) => {
+    const {
+      user
+    } = req.session;
+    if (!user) return res.status(403).render('errorPage', {
+      codeError: '403',
+      errorMsg: 'Acceso no autorizado'
+    });
+    res.render('pages/catalogo/permisos', {
       rol: user.rol,
       nombre: user.nombre,
       user
@@ -4097,8 +4520,12 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony export */ });
 /* harmony import */ var _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2477);
 /* harmony import */ var _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3724);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_models_usuario_models_js__WEBPACK_IMPORTED_MODULE_0__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__]);
-([_models_usuario_models_js__WEBPACK_IMPORTED_MODULE_0__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6255);
+/* harmony import */ var _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(8389);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_models_usuario_models_js__WEBPACK_IMPORTED_MODULE_0__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__, _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_2__, _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_3__]);
+([_models_usuario_models_js__WEBPACK_IMPORTED_MODULE_0__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__, _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_2__, _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
+
 
 
 class MezclasPageController {
@@ -4113,29 +4540,15 @@ class MezclasPageController {
     });
     // usuario
 
-    // Separar los ranchos en un array
-    const ranchos = user.ranchos.split(',');
-    const almacenes = []; // Cambiado de almacen a almacenes para mayor claridad
-
-    // validadmos los ranchos, para saber el almacen al que pertenece
-    const almacenAtemajac = ['Atemajac', 'Seccion 7 Fresas'];
-    const almacenAhualulco = ['Ahualulco'];
-    const almacenCasasAltos = ['Casas de Altos', 'Romero', 'Potrero'];
-    const almacenOjoDeAgua = ['Ojo de Agua', 'La Loma', 'Zapote'];
-    ranchos.forEach(rancho => {
-      if (almacenAtemajac.includes(rancho)) {
-        almacenes.push('Almacen Atemajac (Bioagricultura)');
-      } else if (almacenAhualulco.includes(rancho)) {
-        almacenes.push('Almacen Ahualulco (Bioagricultura)');
-      } else if (almacenCasasAltos.includes(rancho)) {
-        almacenes.push('Almacen Casas Altos (Moras Finas)');
-      } else if (almacenOjoDeAgua.includes(rancho)) {
-        almacenes.push('Almacen Ojo de Agua (Bayas del Centro)');
+    // Obtener ranchos desde usuarios_permisos con fallback
+    let ranchos = await _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_3__/* .UsuarioPermisoModel */ .P.getRanchosByUsuario(user.id);
+    if (!ranchos || ranchos.length === 0) {
+      ranchos = await _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_2__/* .UsuarioRanchoModel */ .X.getRanchosByUsuario(user.id);
+      if (!ranchos || ranchos.length === 0) {
+        ranchos = user.ranchos ? user.ranchos.split(',') : [];
       }
-    });
-    // eliminamos los duplicados
-    const uniqueAlmacenes = [...new Set(almacenes)];
-
+    }
+    ranchos = ranchos.filter((r, index, self) => index === self.findIndex(t => t.rancho === r.rancho));
     // obtencion de presentaciones
     const dataPresentacion = await _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__/* .CatalogoModel */ .W.obtenerPresentaciones();
     const presentacion = Array.isArray(dataPresentacion) ? dataPresentacion.map(p => p.dataValues || p) : [];
@@ -4150,7 +4563,6 @@ class MezclasPageController {
     const metodo = Array.isArray(dataMetodoAplicacion) ? dataMetodoAplicacion.map(m => m.dataValues || m) : [];
     res.render('pages/mezclas/solicitud', {
       ranchos,
-      almacen: uniqueAlmacenes || [],
       presentacion,
       temporada,
       tipoAplicaciones,
@@ -4212,7 +4624,17 @@ class MezclasPageController {
     const dataAplicacion = await _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__/* .CatalogoModel */ .W.obtenerAplicaciones();
     const aplicacion = Array.isArray(dataAplicacion) ? dataAplicacion.map(a => a.dataValues || a) : [];
     // ranchos del usuario
-    const ranchos = user.ranchos.split(',');
+    let ranchos = await _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_3__/* .UsuarioPermisoModel */ .P.getRanchosByUsuario(user.id);
+    if (!ranchos || ranchos.length === 0) {
+      ranchos = await _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_2__/* .UsuarioRanchoModel */ .X.getRanchosByUsuario(user.id);
+      if (!ranchos || ranchos.length === 0) {
+        ranchos = user.ranchos ? user.ranchos.split(',') : [];
+      } else {
+        ranchos = ranchos.map(r => r.rancho);
+      }
+    } else {
+      ranchos = ranchos.map(r => r.rancho);
+    }
     if (!user) return res.status(403).render('errorPage', {
       codeError: '403',
       errorMsg: 'Acceso no utorizado'
@@ -4270,11 +4692,34 @@ class MezclasPageController {
         errorMsg: 'Acceso no utorizado'
       });
     }
+    // verificamos si existe un usuario
+    // obtencion de presentaciones
+    const dataPresentacion = await _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__/* .CatalogoModel */ .W.obtenerPresentaciones();
+    const presentacion = Array.isArray(dataPresentacion) ? dataPresentacion.map(p => p.dataValues || p) : [];
+    // temporada actual
+    const dataTemporada = await _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__/* .CatalogoModel */ .W.obtenerTemporadas();
+    const temporada = Array.isArray(dataTemporada) ? dataTemporada.map(t => t.dataValues || t) : [];
+    // metodo de tipo de aplicacion
+    const dataTipoAplicacion = await _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__/* .CatalogoModel */ .W.obtenerTipoAplicaciones();
+    const tipoAplicaciones = Array.isArray(dataTipoAplicacion) ? dataTipoAplicacion.map(t => t.dataValues || t) : [];
+    // metodo de tipo de aplicacion
+    const dataMetodoAplicacion = await _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__/* .CatalogoModel */ .W.obtenerMetodoAplicaciones();
+    const metodo = Array.isArray(dataMetodoAplicacion) ? dataMetodoAplicacion.map(m => m.dataValues || m) : [];
+    // metodo de aplicacion
+    // metodo de aplicacion
+    const dataAplicacion = await _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__/* .CatalogoModel */ .W.obtenerAplicaciones();
+    const aplicacion = Array.isArray(dataAplicacion) ? dataAplicacion.map(a => a.dataValues || a) : [];
+    // ranchos del usuario
     try {
       res.render('pages/mezclas/confirmaSolicitud', {
         rol: user.rol,
         user,
-        nombre: user.nombre
+        nombre: user.nombre,
+        presentacion,
+        temporada,
+        tipoAplicaciones,
+        metodo,
+        aplicacion
       });
     } catch (error) {
       return res.status(403).render('errorPage', {
@@ -4364,8 +4809,18 @@ class MezclasPageController {
       codeError: '403',
       errorMsg: 'Acceso no utorizado'
     });
-    // Separar los ranchos en un array
-    const ranchos = user.ranchos.split(',');
+    // Obtener ranchos desde usuarios_permisos con fallback
+    let ranchos = await _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_3__/* .UsuarioPermisoModel */ .P.getRanchosByUsuario(user.id);
+    if (!ranchos || ranchos.length === 0) {
+      ranchos = await _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_2__/* .UsuarioRanchoModel */ .X.getRanchosByUsuario(user.id);
+      if (!ranchos || ranchos.length === 0) {
+        ranchos = user.ranchos ? user.ranchos.split(',') : [];
+      } else {
+        ranchos = ranchos.map(r => r.rancho);
+      }
+    } else {
+      ranchos = ranchos.map(r => r.rancho);
+    }
     // obtencion de presentaciones
     const dataPresentacion = await _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_1__/* .CatalogoModel */ .W.obtenerPresentaciones();
     const presentacion = Array.isArray(dataPresentacion) ? dataPresentacion.map(p => p.dataValues || p) : [];
@@ -4707,6 +5162,18 @@ class UsuarioController {
     return res.json(usuario);
   });
 
+  // obtener todos los usuarios solicitantes
+  getSolicitantes = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_1__/* .asyncHandler */ .L)(async (req, res) => {
+    const usuario = await this.usuarioModel.getSolicitantes();
+    return res.json(usuario);
+  });
+
+  // obtener todos los usuarios mezcladores
+  getMezcladores = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_1__/* .asyncHandler */ .L)(async (req, res) => {
+    const usuarios = await this.usuarioModel.getMezcladores();
+    return res.json(usuarios);
+  });
+
   // obtener todos los usuarios por empresa
   getUsuarios = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_1__/* .asyncHandler */ .L)(async (req, res) => {
     const {
@@ -4781,7 +5248,8 @@ class UsuarioController {
         domain: undefined // no especificar dominio para que funcione en cualquier dominio
       }).send({
         message: result.message,
-        rol: result.rol
+        rol: result.rol,
+        user: result.user
       });
     } catch (error) {
       // Log detallado del error
@@ -4847,6 +5315,134 @@ class UsuarioController {
     return res.json(usuario);
   };
 }
+
+/***/ },
+
+/***/ 1033
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   C: () => (/* binding */ UsuarioPermisoController)
+/* harmony export */ });
+/* harmony import */ var _utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(6466);
+/* harmony import */ var _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(8389);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+class UsuarioPermisoController {
+  getAll = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const logger = req.logger;
+    logger.info('Obteniendo todos los permisos usuario-rancho-cultivo');
+    const permisos = await _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__/* .UsuarioPermisoModel */ .P.getAll();
+    return res.json({
+      message: 'Permisos obtenidos correctamente',
+      permisos
+    });
+  });
+  asignar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      idUsuario,
+      idRancho,
+      cultivo
+    } = req.body;
+    const logger = req.logger;
+    logger.info('Asignando permiso', {
+      idUsuario,
+      idRancho,
+      cultivo
+    });
+    const result = await _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__/* .UsuarioPermisoModel */ .P.asignar(parseInt(idUsuario), parseInt(idRancho), cultivo);
+    return res.json({
+      message: result.created ? 'Permiso asignado correctamente' : 'El usuario ya tiene este permiso asignado',
+      ...result
+    });
+  });
+  quitar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      idUsuario,
+      idRancho,
+      cultivo
+    } = req.body;
+    const logger = req.logger;
+    logger.info('Quitando permiso', {
+      idUsuario,
+      idRancho,
+      cultivo
+    });
+    const result = await _models_usuario_permiso_models_js__WEBPACK_IMPORTED_MODULE_1__/* .UsuarioPermisoModel */ .P.quitar(parseInt(idUsuario), parseInt(idRancho), cultivo);
+    return res.json({
+      message: result ? 'Permiso removido correctamente' : 'No se encontro la asignacion',
+      success: result
+    });
+  });
+}
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 3547
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   y: () => (/* binding */ UsuarioRanchoController)
+/* harmony export */ });
+/* harmony import */ var _utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(6466);
+/* harmony import */ var _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6255);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+class UsuarioRanchoController {
+  getAllAsignaciones = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const logger = req.logger;
+    logger.info('Obteniendo todas las asignaciones usuario-rancho');
+    const asignaciones = await _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_1__/* .UsuarioRanchoModel */ .X.getAllAsignaciones();
+    return res.json({
+      message: 'Asignaciones obtenidas correctamente',
+      asignaciones
+    });
+  });
+  asignar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      idUsuario,
+      idRancho
+    } = req.body;
+    const logger = req.logger;
+    logger.info('Asignando rancho a usuario', {
+      idUsuario,
+      idRancho
+    });
+    const result = await _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_1__/* .UsuarioRanchoModel */ .X.asignar(parseInt(idUsuario), parseInt(idRancho));
+    return res.json({
+      message: result.created ? 'Rancho asignado correctamente' : 'El usuario ya tiene este rancho asignado',
+      ...result
+    });
+  });
+  quitar = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
+    const {
+      idUsuario,
+      idRancho
+    } = req.body;
+    const logger = req.logger;
+    logger.info('Quitando rancho de usuario', {
+      idUsuario,
+      idRancho
+    });
+    const result = await _models_usuario_rancho_models_js__WEBPACK_IMPORTED_MODULE_1__/* .UsuarioRanchoModel */ .X.quitar(parseInt(idUsuario), parseInt(idRancho));
+    return res.json({
+      message: result ? 'Rancho removido correctamente' : 'No se encontro la asignacion',
+      success: result
+    });
+  });
+}
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -5359,6 +5955,381 @@ const validateJSON = async (err, req, res, next) => {
 
 /***/ },
 
+/***/ 4388
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   R: () => (/* binding */ AlmacenModel)
+/* harmony export */ });
+/* harmony import */ var _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3295);
+/* harmony import */ var _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(2443);
+/* harmony import */ var _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(1198);
+/* harmony import */ var _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(9491);
+/* harmony import */ var _schema_empresas_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(5458);
+/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(3014);
+/* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(2551);
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(8265);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__, _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_4__]);
+([_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__, _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
+
+
+
+
+
+
+
+class AlmacenModel {
+  static async getAllAlmacenes() {
+    try {
+      const almacenes = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findAll({
+        include: [{
+          model: _schema_empresas_js__WEBPACK_IMPORTED_MODULE_4__/* .Empresas */ .p,
+          attributes: ['id', 'razon_social']
+        }],
+        order: [['nombre', 'ASC']]
+      });
+      return almacenes;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al obtener todos los almacenes', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al obtener almacenes', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getAlmacenById(id) {
+    try {
+      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findByPk(id);
+      if (!almacen) {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_(`Almacen ${id} no encontrado`);
+      }
+      return almacen;
+    } catch (error) {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_) throw error;
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al obtener almacen', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al obtener almacen', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getAlmacenesByUsuario(idUsuario) {
+    try {
+      const almacenes = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findAll({
+        include: [{
+          model: _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P,
+          as: 'solicitantes',
+          where: {
+            id: idUsuario
+          },
+          attributes: []
+        }],
+        order: [['nombre', 'ASC']]
+      });
+      return almacenes;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al obtener almacenes por usuario', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al obtener almacenes del usuario', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getSolicitantes() {
+    try {
+      // usarios con rol de solicita,solicita2,adminMezclador
+      const solicitantes = await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P.findAll({
+        where: {
+          rol: {
+            [sequelize__WEBPACK_IMPORTED_MODULE_7__.Op.in]: ['solicita', 'solicita2', 'adminMezclador']
+          }
+        }
+      });
+      return solicitantes;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al obtener solicitantes', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al obtener solicitantes', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getUsuariosByAlmacen(idAlmacen) {
+    try {
+      const usuarios = await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P.findAll({
+        include: [{
+          model: _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C,
+          as: 'almacenesTrabajo',
+          where: {
+            id: idAlmacen
+          },
+          attributes: []
+        }]
+      });
+      return usuarios;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al obtener usuarios del almacen', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al obtener usuarios del almacen', {
+        originalError: error.message
+      });
+    }
+  }
+  static async asignarAlmacen(idUsuario, idAlmacen) {
+    try {
+      const [registro, created] = await _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__/* .SolicitanteAlmacen */ .Z.findOrCreate({
+        where: {
+          id_usuario: idUsuario,
+          id_almacen: idAlmacen
+        },
+        defaults: {
+          id_usuario: idUsuario,
+          id_almacen: idAlmacen
+        }
+      });
+      return {
+        registro,
+        created
+      };
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al asignar almacen a usuario', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al asignar almacen', {
+        originalError: error.message
+      });
+    }
+  }
+  static async quitarAlmacen(idUsuario, idAlmacen) {
+    try {
+      const deleted = await _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__/* .SolicitanteAlmacen */ .Z.destroy({
+        where: {
+          id_usuario: idUsuario,
+          id_almacen: idAlmacen
+        }
+      });
+      return deleted > 0;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al quitar almacen de usuario', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al quitar almacen', {
+        originalError: error.message
+      });
+    }
+  }
+  static async asignarUsuarioAlmacen(idUsuario, idAlmacen) {
+    try {
+      const [registro, created] = await _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenUsuario */ .M.findOrCreate({
+        where: {
+          id_usuario: idUsuario,
+          id_almacen: idAlmacen
+        },
+        defaults: {
+          id_usuario: idUsuario,
+          id_almacen: idAlmacen
+        }
+      });
+      return {
+        registro,
+        created
+      };
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al asignar usuario a almacen', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al asignar usuario a almacen', {
+        originalError: error.message
+      });
+    }
+  }
+  static async quitarUsuarioAlmacen(idUsuario, idAlmacen) {
+    try {
+      const deleted = await _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenUsuario */ .M.destroy({
+        where: {
+          id_usuario: idUsuario,
+          id_almacen: idAlmacen
+        }
+      });
+      return deleted > 0;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al quitar usuario de almacen', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al quitar usuario de almacen', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getAlmacenesConUsuarios() {
+    try {
+      const almacenes = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findAll({
+        include: [{
+          model: _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenUsuario */ .M,
+          as: 'usuariosAlmacen',
+          include: [{
+            model: _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P,
+            attributes: ['id', 'nombre', 'email', 'rol']
+          }]
+        }],
+        order: [['nombre', 'ASC']]
+      });
+      return almacenes;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al obtener almacenes con usuarios', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al obtener almacenes con usuarios', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getSolicitantesConAlmacenes() {
+    try {
+      const asignaciones = await _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__/* .SolicitanteAlmacen */ .Z.findAll({
+        include: [{
+          model: _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P,
+          attributes: ['id', 'nombre', 'email']
+        }, {
+          model: _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C,
+          attributes: ['id', 'nombre', 'id_empresa']
+        }],
+        order: [[_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P, 'nombre', 'ASC']]
+      });
+      console.log(asignaciones);
+      return asignaciones.map(a => ({
+        usuarioId: a.usuario?.id || 'N/A',
+        usuarioNombre: a.usuario?.nombre || 'Sin usuario',
+        almacenId: a.almacene?.id || 'N/A',
+        almacenNombre: a.almacene?.nombre || 'Sin almacén'
+      }));
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al obtener solicitantes con almacenes', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al obtener solicitantes con almacenes', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getTrabajadoresConAlmacenes() {
+    try {
+      const asignaciones = await _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenUsuario */ .M.findAll({
+        include: [{
+          model: _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P,
+          attributes: ['id', 'nombre', 'email']
+        }, {
+          model: _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C,
+          attributes: ['id', 'nombre', 'id_empresa']
+        }],
+        order: [[_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P, 'nombre', 'ASC']]
+      });
+      return asignaciones.map(a => ({
+        usuarioId: a.usuario?.id || 'N/A',
+        usuarioNombre: a.usuario?.nombre || 'Sin usuario',
+        almacenId: a.almacene?.id || 'N/A',
+        almacenNombre: a.almacene?.nombre || 'Sin almacén'
+      }));
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al obtener trabajadores con almacenes', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al obtener trabajadores con almacenes', {
+        originalError: error.message
+      });
+    }
+  }
+  static async createAlmacen(data) {
+    try {
+      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.create(data);
+      return almacen;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al crear almacen', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al crear almacen', {
+        originalError: error.message
+      });
+    }
+  }
+  static async updateAlmacen(id, data) {
+    try {
+      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findByPk(id);
+      if (!almacen) {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_(`Almacen ${id} no encontrado`);
+      }
+      await almacen.update(data);
+      return almacen;
+    } catch (error) {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_) throw error;
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al actualizar almacen', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al actualizar almacen', {
+        originalError: error.message
+      });
+    }
+  }
+  static async deleteAlmacen(id) {
+    try {
+      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findByPk(id);
+      if (!almacen) {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_(`Almacen ${id} no encontrado`);
+      }
+      await _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenUsuario */ .M.destroy({
+        where: {
+          id_almacen: id
+        }
+      });
+      await _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__/* .SolicitanteAlmacen */ .Z.destroy({
+        where: {
+          id_almacen: id
+        }
+      });
+      await almacen.destroy();
+      return true;
+    } catch (error) {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_) throw error;
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al eliminar almacen', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al eliminar almacen', {
+        originalError: error.message
+      });
+    }
+  }
+
+  // obtener almacen por id_almacenista
+  static async getAlmacenByAlmacenista(idAlmacenista) {
+    try {
+      const almacen = await _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenUsuario */ .M.findOne({
+        where: {
+          id_usuario: idAlmacenista
+        }
+      });
+      return almacen;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al obtener almacen por id_almacenista', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al obtener almacen por id_almacenista', {
+        originalError: error.message
+      });
+    }
+  }
+}
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
 /***/ 9633
 (__webpack_module__, __webpack_exports__, __webpack_require__) {
 
@@ -5373,15 +6344,13 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var fs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(4421);
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(2551);
 /* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(3014);
-/* harmony import */ var _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(9491);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_0__, _schema_empleados_js__WEBPACK_IMPORTED_MODULE_1__, _schema_equipos_js__WEBPACK_IMPORTED_MODULE_2__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_7__]);
-([_schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_0__, _schema_empleados_js__WEBPACK_IMPORTED_MODULE_1__, _schema_equipos_js__WEBPACK_IMPORTED_MODULE_2__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_7__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_0__, _schema_empleados_js__WEBPACK_IMPORTED_MODULE_1__, _schema_equipos_js__WEBPACK_IMPORTED_MODULE_2__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__]);
+([_schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_0__, _schema_empleados_js__WEBPACK_IMPORTED_MODULE_1__, _schema_equipos_js__WEBPACK_IMPORTED_MODULE_2__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
 
 
 
 // utils
-
 
 
 
@@ -5519,6 +6488,10 @@ class AsignacionesModel {
         await asignacion.save({
           transaction
         });
+        logger.info('Asignación actualizada', {
+          ...logContext,
+          asignacion
+        });
         const equipos = await _schema_equipos_js__WEBPACK_IMPORTED_MODULE_2__/* .Equipos */ .Z.findByPk(asignacion.id_equipo);
         if (!equipos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .NotFoundError */ .m_('Equipo no encontrado');
@@ -5526,21 +6499,27 @@ class AsignacionesModel {
 
         // Actualizar estado del equipo
         equipos.status = data.estadoTabEdit === 'cambio' ? 'disponible' : data.estadoTabEdit === 'recepcion' ? 'disponible' : equipos.status;
-        await equipos.save({
+        const equiposs = await equipos.save({
           transaction
+        });
+        logger.info('Equipo actualizado', {
+          ...logContext,
+          equipo: equiposs
         });
 
         // Actualizar estado del empleado en caso 'cambio' o 'recepcion'
-        if (data.estadoTabEdit === 'cambio' || data.estadoTabEdit === 'recepcion') {
-          _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_7__/* .Usuario */ .P.update({
-            estado: 'disponible'
-          }, {
-            where: {
-              id: asignacion.id_empleado
-            },
-            transaction
-          });
-        }
+        const empleado = await _schema_empleados_js__WEBPACK_IMPORTED_MODULE_1__/* .Empleados */ .j.update({
+          estado: 'disponible'
+        }, {
+          where: {
+            id: asignacion.id_empleado
+          },
+          transaction
+        });
+        logger.info('Empleado actualizado', {
+          ...logContext,
+          empleado
+        });
         return {
           message: `Asignación actualizada correctamente ${asignacion.id} con estado ${asignacion.estado}`,
           asignacion: {
@@ -6167,8 +7146,10 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3014);
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(2551);
 /* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(7084);
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(8265);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_centro_js__WEBPACK_IMPORTED_MODULE_0__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__]);
 ([_schema_centro_js__WEBPACK_IMPORTED_MODULE_0__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -6204,21 +7185,23 @@ class CentroCosteModel {
   // uso
   static async getCentrosPorRancho({
     rancho,
-    cultivo
+    cultivos
   }) {
+    console.log('ranchos', rancho);
+    console.log('cultivos', cultivos);
     let centros;
     const logContext = {
       operation: 'GET_CENTROS_POR_RANCHO_Modelo',
       rancho,
-      cultivo
+      cultivos
     };
     try {
       _utils_logger_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.logModelOperation('GET_CENTROS_POR_RANCHO', logContext);
       // validamos datos
-      if (!rancho || !cultivo) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ValidationError */ .yI(`Datos requeridos no proporcionados: rancho: ${rancho}, cultivo: ${cultivo}`);
+      if (!rancho || !cultivos) {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ValidationError */ .yI(`Datos requeridos no proporcionados: rancho: ${rancho}, cultivo: ${cultivos}`);
       }
-      if (cultivo === 'General') {
+      if (cultivos[0] === 'General') {
         centros = await _schema_centro_js__WEBPACK_IMPORTED_MODULE_0__/* .Centrocoste */ .w.findAll({
           where: {
             rancho
@@ -6229,7 +7212,9 @@ class CentroCosteModel {
         centros = await _schema_centro_js__WEBPACK_IMPORTED_MODULE_0__/* .Centrocoste */ .w.findAll({
           where: {
             rancho,
-            cultivo
+            cultivo: {
+              [sequelize__WEBPACK_IMPORTED_MODULE_4__.Op.in]: cultivos
+            }
           },
           attributes: ['id', 'centroCoste'] // Especifica los atributos que quieres devolver
         });
@@ -6260,13 +7245,34 @@ class CentroCosteModel {
         where: {
           id
         },
-        attributes: ['variedad', 'porcentajes'] // Especifica los atributos que quieres devolver
+        attributes: ['variedad', 'porcentajes', 'empresa'] // Especifica los atributos que quieres devolver
       });
       if (!variedades) throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .NotFoundError */ .m_('No se encontraron variedades de este centro de coste');
       return variedades;
     } catch (e) {
       if (e instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .CustomError */ .eo) throw e;
       throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .DatabaseError */ .a$('Error al obtener los variedades de centro de coste');
+    }
+  }
+
+  // obtener todos los cultivos por rancho
+  static async getCultivosPorRancho({
+    rancho
+  }) {
+    try {
+      if (!rancho || rancho.trim() === '') throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ValidationError */ .yI('El rancho es requerido');
+      const cultivos = await _schema_centro_js__WEBPACK_IMPORTED_MODULE_0__/* .Centrocoste */ .w.findAll({
+        where: {
+          rancho
+        },
+        attributes: ['cultivo'],
+        group: ['cultivo']
+      });
+      if (!cultivos) throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .NotFoundError */ .m_('No se encontraron cultivos para este rancho');
+      return cultivos;
+    } catch (e) {
+      if (e instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .CustomError */ .eo) throw e;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .DatabaseError */ .a$('Error al obtener los cultivos de centro de coste');
     }
   }
 
@@ -6485,6 +7491,16 @@ class EmpleadosModel {
         // Validar que los datos sean correctos
         if (!data || !data.nombre || !data.apellido_paterno) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ValidationError */ .yI('Datos incompletos para agregar usuario');
+        }
+        // validar que no exista un empleado con el mismo empleado_id
+        const empleadoExistente = await _schema_empleados_js__WEBPACK_IMPORTED_MODULE_0__/* .Empleados */ .j.findOne({
+          where: {
+            empleado_id: data.empleado_id
+          },
+          transaction
+        });
+        if (empleadoExistente) {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ValidationError */ .yI('Ya existe un empleado con ese número de empleado');
         }
 
         // Crear el nuevo empleado
@@ -6937,13 +7953,15 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _services_push_service_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(850);
 /* harmony import */ var _models_centro_models_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(7818);
 /* harmony import */ var _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(2477);
-/* harmony import */ var date_fns__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(3678);
-/* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(7084);
-/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(3014);
-/* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(2551);
-/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(8265);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_1__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_2__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_3__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_7__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_8__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__]);
-([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_1__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_2__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_3__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_7__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_8__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(4388);
+/* harmony import */ var date_fns__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(3678);
+/* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(7084);
+/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(3014);
+/* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(2551);
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(8265);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_1__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_2__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_3__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_7__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_8__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_10__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__, _db_db_js__WEBPACK_IMPORTED_MODULE_16__]);
+([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_1__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_2__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_3__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_7__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_8__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_10__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__, _db_db_js__WEBPACK_IMPORTED_MODULE_16__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 // Modelos de Base de Datos
 
 
@@ -6952,9 +7970,7 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_sch
 
 
 
-
 // Configuraciones
-
 
 
 
@@ -6983,7 +7999,7 @@ class MezclaModel {
       recibidos[campo] = !!datos[campo];
     });
     if (errores.length > 0) {
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
         errores,
         recibidos
       });
@@ -6994,7 +8010,7 @@ class MezclaModel {
       const resultado = await callback(transaction);
       return resultado;
     } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logDBTransaction(operacion, 'rolled_back', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logDBTransaction(operacion, 'rolled_back', {
         error: error.message,
         correlationId: logContext.correlationId
       });
@@ -7011,7 +8027,7 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         logger.logModelOperation('CREATE_MEZCLA_modelo', 'started', logContext);
         this.#validarDatos(data, ['empresaPertece', 'rancho', 'centroCoste', 'productos']);
@@ -7031,7 +8047,6 @@ class MezclaModel {
             rol,
             transaction
           });
-
           // Validar que la solicitud se creó correctamente y tiene ID
           if (!solicitud || !solicitud.id) {
             throw new Error('Error al crear la solicitud: no se generó ID');
@@ -7060,8 +8075,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .MezclaOperationError */ .Cr('CREATE', 'Error al registrar solicitud de mezcla', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('CREATE', 'Error al registrar solicitud de mezcla', {
           originalError: error.message,
           context: logContext
         });
@@ -7075,7 +8090,7 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.executeQuery(async sequelize => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.executeQuery(async sequelize => {
       try {
         const resultado = await this.#ejecutarTransaccion('GET_MEZCLAS_STATUS_ID', async () => {
           let mezclasAdmin = [];
@@ -7135,6 +8150,7 @@ class MezclaModel {
             return {
               id: m.id,
               usuario: m.usuario?.nombre || 'Usuario no encontrado',
+              idUsuarioSolicita: m.idUsuarioSolicita,
               fechaSolicitud: m.fechaSolicitud,
               fechaAplicacion: m.fechaAplicacion,
               ranchoDestino: m.ranchoDestino,
@@ -7153,6 +8169,8 @@ class MezclaModel {
               descripcion: m.descripcion,
               fechaEntrega: m.fechaEntrega,
               status: m.status,
+              intervalo: m.intervalo,
+              convencional: m.convencional,
               fechaProgramadaValidacion: m.fechaProgramadaValidacion,
               ...(m.status === 'Cancelada' && {
                 motivoCancelacion: m.motivoCancelacion
@@ -7176,8 +8194,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .MezclaOperationError */ .Cr('GET_MEZCLAS_STATUS_ID', 'Error al obtener mezclas por status', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('GET_MEZCLAS_STATUS_ID', 'Error al obtener mezclas por status', {
           originalError: error.message,
           context: logContext
         });
@@ -7192,7 +8210,7 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         logger.logModelOperation('CREATE_MEZCLA_modelo', 'started', logContext);
         this.#validarDatos(data, ['empresaPertece', 'rancho', 'centroCoste', 'productos']);
@@ -7242,8 +8260,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .MezclaOperationError */ .Cr('CREATE', 'Error al registrar solicitud de mezcla', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('CREATE', 'Error al registrar solicitud de mezcla', {
           originalError: error.message,
           context: logContext
         });
@@ -7257,8 +8275,7 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    console.log(imagen, idSolicitud);
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         logger.logOperation('CERRAR_SOLICITUD_modelo', 'started', logContext);
         const resultado = await this.#ejecutarTransaccion('CERRAR_SOLICITUD', async transaction => {
@@ -7300,8 +8317,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .MezclaOperationError */ .Cr('CLOSE', 'Error al cerrar solicitud', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('CLOSE', 'Error al cerrar solicitud', {
           originalError: error.message,
           context: logContext
         });
@@ -7315,17 +8332,14 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         // Validar datos de entrada
-
         this.#validarDatos({
           data,
           idUsuario
         }, ['data', 'idUsuario']);
-
         // Procesar todas las solicitudes en paralelo
-
         const resultados = await Promise.all(data.map(async estado => {
           try {
             return await this.#procesarSolicitud({
@@ -7359,8 +8373,8 @@ class MezclaModel {
           error: error.message,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al validar solicitudes', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al validar solicitudes', {
           originalError: error.message,
           context: logContext
         });
@@ -7374,7 +8388,7 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         this.#validarDatos({
           idSolicitud,
@@ -7386,24 +8400,31 @@ class MezclaModel {
         });
         const solicitud = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findByPk(idSolicitud);
         if (!solicitud) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_(`Solicitud ${idSolicitud} no encontrada`);
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_(`Solicitud ${idSolicitud} no encontrada`);
+        }
+        const updateData = {
+          fechaAplicacion: data.fechaAplicacion,
+          fechaSolicitud: new Date(),
+          convencional: data.convencional,
+          intervalo: data.intervalo ? data.intervalo : solicitud.intervalo
+        };
+        if (data.idAlmacen) {
+          updateData.idAlmacen = data.idAlmacen;
         }
 
         // configuracion para jalisco atemajac y seccion 7 fresas
         if (data.ranchoDestino === 'Atemajac' || data.ranchoDestino === 'Seccion 7 Fresas') {
           if (user.rol === 'adminMezclador') {
             await solicitud.update({
-              status: 'Pendiente',
-              fechaAplicacion: data.fechaAplicacion,
-              fechaSolicitud: new Date()
+              ...updateData,
+              status: 'Pendiente'
             }, {
               transaction
             });
           } else {
             await solicitud.update({
-              status: 'Confirmacion',
-              fechaAplicacion: data.fechaAplicacion,
-              fechaSolicitud: new Date()
+              ...updateData,
+              status: 'Confirmacion'
             }, {
               transaction
             });
@@ -7411,9 +8432,8 @@ class MezclaModel {
         } else {
           // configuracion para el resto de ranchos
           await solicitud.update({
-            status: 'Pendiente',
-            fechaAplicacion: data.fechaAplicacion,
-            fechaSolicitud: new Date()
+            ...updateData,
+            status: 'Pendiente'
           }, {
             transaction
           });
@@ -7434,8 +8454,8 @@ class MezclaModel {
           error: error.message,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al validar solicitudes', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al validar solicitudes', {
           originalError: error.message,
           context: logContext
         });
@@ -7453,10 +8473,10 @@ class MezclaModel {
     logger,
     rol
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         if (!idSolicitud || !data || !idUsuario) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
             required: ['idSolicitud', 'data', 'idUsuario'],
             received: {
               idSolicitud,
@@ -7468,7 +8488,7 @@ class MezclaModel {
         try {
           const solicitud = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findByPk(idSolicitud);
           if (!solicitud) {
-            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_(`Solicitud ${idSolicitud} no encontrada`);
+            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_(`Solicitud ${idSolicitud} no encontrada`);
           }
 
           // Actualizar solicitud
@@ -7539,7 +8559,7 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al cancelar solicitud', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al cancelar solicitud', {
           originalError: error.message,
           context: logContext
         });
@@ -7553,11 +8573,11 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         logger.logOperation('CONFIRMAR_MEZCLA_modelo', 'started', logContext);
         if (!idSolicitud || !data) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
             required: ['idSolicitud', 'data'],
             received: {
               idSolicitud,
@@ -7568,7 +8588,7 @@ class MezclaModel {
         try {
           const solicitud = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findByPk(idSolicitud);
           if (!solicitud) {
-            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_(`Solicitud ${idSolicitud} no encontrada`);
+            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_(`Solicitud ${idSolicitud} no encontrada`);
           }
 
           // Actualizar campos
@@ -7665,8 +8685,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al confirmar mezcla', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al confirmar mezcla', {
           originalError: error.message,
           context: logContext
         });
@@ -7680,12 +8700,12 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         // Validación de datos
 
         if (!id || !data) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
             required: ['id', 'data'],
             received: {
               id,
@@ -7698,7 +8718,7 @@ class MezclaModel {
 
           const solicitud = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findByPk(id);
           if (!solicitud) {
-            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_(`Solicitud con ID ${id} no encontrada`, {
+            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_(`Solicitud con ID ${id} no encontrada`, {
               solicitudId: id
             });
           }
@@ -7734,8 +8754,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al actualizar estado de solicitud', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al actualizar estado de solicitud', {
           originalError: error.message,
           context: logContext
         });
@@ -7749,14 +8769,14 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         logger.logOperation('MENSAJE_SOLICITUD', 'started', logContext);
 
         // Validación de datos
 
         if (!id || !mensajes || !idUsuario) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
             required: ['id', 'mensajes', 'idUsuario'],
             received: {
               id,
@@ -7775,7 +8795,7 @@ class MezclaModel {
 
           const solicitud = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findByPk(id);
           if (!solicitud) {
-            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_(`Solicitud con ID ${id} no encontrada`, {
+            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_(`Solicitud con ID ${id} no encontrada`, {
               solicitudId: id
             });
           }
@@ -7815,8 +8835,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al guardar mensaje de solicitud', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al guardar mensaje de solicitud', {
           originalError: error.message,
           context: logContext
         });
@@ -7887,8 +8907,8 @@ class MezclaModel {
         ...logContext,
         stack: error.stack
       });
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener todas las mezclas', {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener todas las mezclas', {
         context: logContext
       });
     }
@@ -7902,11 +8922,11 @@ class MezclaModel {
       timestamp: new Date().toISOString()
     };
     try {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation('GET_MEZCLAS_MICHOACAN', 'started', logContext);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation('GET_MEZCLAS_MICHOACAN', 'started', logContext);
       const mezclas = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findAll({
         where: {
           empresa: {
-            [sequelize__WEBPACK_IMPORTED_MODULE_14__.Op.or]: ['Moras Finas', 'Bayas del Centro']
+            [sequelize__WEBPACK_IMPORTED_MODULE_15__.Op.or]: ['Moras Finas', 'Bayas del Centro']
           }
         },
         include: [{
@@ -7925,13 +8945,13 @@ class MezclaModel {
         }],
         attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega']
       });
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logModelOperation('Solicitud', 'found', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logModelOperation('Solicitud', 'found', {
         count: mezclas.length,
         empresas: ['Moras Finas', 'Bayas del Centro']
       });
       const resultadosFormateados = mezclas.map(mezcla => {
         const m = mezcla.toJSON();
-        _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.debug('Procesando mezcla', {
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.debug('Procesando mezcla', {
           id: m.id,
           usuario: m.usuario?.nombre
         });
@@ -7958,7 +8978,7 @@ class MezclaModel {
           status: m.status
         };
       });
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation('GET_MEZCLAS_MICHOACAN', 'completed', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation('GET_MEZCLAS_MICHOACAN', 'completed', {
         ...logContext,
         count: resultadosFormateados.length,
         duration: Date.now() - new Date(logContext.timestamp).getTime()
@@ -7968,12 +8988,12 @@ class MezclaModel {
         data: Array.isArray(resultadosFormateados) ? resultadosFormateados : []
       };
     } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logError(error, {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logError(error, {
         ...logContext,
         stack: error.stack
       });
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezclas de Michoacán', {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezclas de Michoacán', {
         originalError: error.message,
         context: logContext
       });
@@ -7988,7 +9008,7 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.executeQuery(async () => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.executeQuery(async () => {
       return this.#ejecutarConsulta('GET_MEZCLAS_EMPRESA', async () => {
         this.#validarDatos({
           status,
@@ -8007,14 +9027,13 @@ class MezclaModel {
             attributes: ['centroCoste']
           }, {
             model: _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__/* .Aplicaciones */ .U,
-            attributes: ['aplicacion']
+            attributes: ['aplicacion', 'id']
           }, {
             model: _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__/* .TipoAplicacion */ .a,
-            attributes: ['nombre'],
+            attributes: ['nombre', 'id'],
             as: 'tipo_aplicacion'
           }],
-          attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega', 'respuestaSolicitud', 'idAplicacion', 'idTipoAplicacion' // Agregar este campo
-          ]
+          attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega', 'respuestaSolicitud', 'idAplicacion', 'idTipoAplicacion', 'convencional', 'intervalo']
         });
         logger.logModelOperation('Solicitud', 'found', {
           count: mezclas.length,
@@ -8038,9 +9057,11 @@ class MezclaModel {
             cantidad: m.cantidad,
             prensetacion: m.presentacion,
             metodoAplicacion: m.metodoAplicacion,
-            tipoAplicacion: m.tipo_aplicacion?.nombre || 'Tipo no encontrado',
+            tipoAplicacion: m.tipo_aplicacion || 'Tipo no encontrado',
             idTipoAplicacion: m.idTipoAplicacion,
-            aplicacion: m.aplicacione?.aplicacion || 'Aplicacion no encontrada',
+            convencional: m.convencional,
+            intervalo: m.intervalo,
+            aplicacion: m.aplicacione || 'Aplicacion no encontrada',
             idAplicacion: m.idAplicacion,
             imagenEntrega: m.imagenEntrega,
             descripcion: m.descripcion,
@@ -8064,7 +9085,7 @@ class MezclaModel {
     logger
   }) {
     if (!status || !empresa) {
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
         required: ['status', 'empresa'],
         received: {
           status,
@@ -8167,13 +9188,13 @@ class MezclaModel {
 
       // Re-throw de errores conocidos
 
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) {
         throw error;
       }
 
       // Error general de base de datos
 
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener las mezclas', {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener las mezclas', {
         originalError: error.message,
         context: {
           empresa,
@@ -8190,14 +9211,14 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.executeQuery(async () => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.executeQuery(async () => {
       try {
         logger.logOperation('GET_MEZCLAS_VALIDADAS_MICHOACAN', 'started', logContext);
 
         // Validación de datos
 
         if (!status) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
             required: ['status'],
             received: {
               status
@@ -8207,7 +9228,7 @@ class MezclaModel {
         const mezclas = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findAll({
           where: {
             empresa: {
-              [sequelize__WEBPACK_IMPORTED_MODULE_14__.Op.or]: ['Moras Finas', 'Bayas del Centro']
+              [sequelize__WEBPACK_IMPORTED_MODULE_15__.Op.or]: ['Moras Finas', 'Bayas del Centro']
             },
             status
           },
@@ -8263,8 +9284,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezclas validadas de Michoacán', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezclas validadas de Michoacán', {
           originalError: error.message,
           context: logContext
         });
@@ -8280,14 +9301,14 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.executeQuery(async () => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.executeQuery(async () => {
       try {
         logger.logOperation('GET_MEZCLAS_RANCHO_modelo', 'started', logContext);
 
         // Validación de datos
 
         if (!status || !ranchoDestino) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
             required: ['status', 'ranchoDestino'],
             received: {
               status,
@@ -8308,20 +9329,19 @@ class MezclaModel {
             attributes: ['centroCoste']
           }, {
             model: _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__/* .Aplicaciones */ .U,
-            attributes: ['aplicacion']
+            attributes: ['aplicacion', 'id']
           }, {
             model: _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__/* .TipoAplicacion */ .a,
-            attributes: ['nombre'],
+            attributes: ['nombre', 'id'],
             as: 'tipo_aplicacion'
           }],
-          attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega', 'respuestaSolicitud']
+          attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega', 'respuestaSolicitud', 'convencional', 'intervalo']
         });
         logger.logModelOperation('Solicitud', 'found', {
           count: mezclas.length,
           ranchoDestino,
           status
         });
-        console.log('mezclas', mezclas);
         const resultadosFormateados = mezclas.map(mezcla => {
           const m = mezcla.toJSON();
           return {
@@ -8339,13 +9359,15 @@ class MezclaModel {
             cantidad: m.cantidad,
             prensetacion: m.presentacion,
             metodoAplicacion: m.metodoAplicacion,
-            tipoAplicacion: m.tipo_aplicacion?.nombre || 'Tipo no encontrado',
+            tipoAplicacion: m.tipo_aplicacion || 'Tipo no encontrado',
             aplicacion: m.aplicacione || 'Aplicacion no encontrada',
             imagenEntrega: m.imagenEntrega,
             descripcion: m.descripcion,
             fechaEntrega: m.fechaEntrega,
             status: m.status,
-            respuestaSolicitud: m.respuestaSolicitud
+            respuestaSolicitud: m.respuestaSolicitud,
+            convencional: m.convencional,
+            intervalo: m.intervalo
           };
         });
         logger.logOperation('GET_MEZCLAS_RANCHO', 'completed', {
@@ -8359,8 +9381,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezclas por rancho', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezclas por rancho', {
           originalError: error.message,
           context: logContext
         });
@@ -8373,14 +9395,14 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.executeQuery(async () => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.executeQuery(async () => {
       try {
-        if (rol !== 'master') throw (0,_utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI)('Rol no autorizado');
+        if (rol !== 'master') throw (0,_utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI)('Rol no autorizado');
 
         // Validación de datos
 
         if (!status) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
             required: ['status'],
             received: {
               status
@@ -8397,8 +9419,15 @@ class MezclaModel {
           }, {
             model: _schema_centro_js__WEBPACK_IMPORTED_MODULE_3__/* .Centrocoste */ .w,
             attributes: ['centroCoste']
+          }, {
+            model: _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__/* .Aplicaciones */ .U,
+            attributes: ['aplicacion', 'id']
+          }, {
+            model: _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__/* .TipoAplicacion */ .a,
+            attributes: ['nombre', 'id'],
+            as: 'tipo_aplicacion'
           }],
-          attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'imagenEntrega', 'fechaEntrega', 'respuestaSolicitud']
+          attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'imagenEntrega', 'fechaEntrega', 'respuestaSolicitud', 'intervalo', 'convencional']
         });
         const resultadosFormateados = mezclas.map(mezcla => {
           const m = mezcla.toJSON();
@@ -8407,6 +9436,7 @@ class MezclaModel {
             Solicita: m.usuario?.nombre || 'Usuario no encontrado',
             fechaSolicitud: m.fechaSolicitud,
             ranchoDestino: m.ranchoDestino,
+            fechaAplicacion: m.fechaAplicacion,
             notaMezcla: m.notaMezcla,
             empresa: m.empresa,
             centroCoste: m.centrocoste?.centroCoste || 'Centro no encontrado',
@@ -8416,11 +9446,15 @@ class MezclaModel {
             cantidad: m.cantidad,
             prensetacion: m.presentacion,
             metodoAplicacion: m.metodoAplicacion,
+            tipoAplicacion: m.tipo_aplicacion || 'Tipo no encontrado',
+            aplicacion: m.aplicacione || 'Aplicacion no encontrada',
             imagenEntrega: m.imagenEntrega,
             descripcion: m.descripcion,
             fechaEntrega: m.fechaEntrega,
             status: m.status,
-            respuestaSolicitud: m.respuestaSolicitud
+            respuestaSolicitud: m.respuestaSolicitud,
+            convencional: m.convencional,
+            intervalo: m.intervalo
           };
         });
         return Array.isArray(resultadosFormateados) ? resultadosFormateados : [];
@@ -8429,8 +9463,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezclas por rancho', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezclas por rancho', {
           originalError: error.message,
           context: logContext
         });
@@ -8448,7 +9482,7 @@ class MezclaModel {
       // Validación de datos
 
       if (!status || !idUsuarioSolicita) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
           required: ['status', 'idUsuarioSolicita'],
           received: {
             status,
@@ -8475,7 +9509,7 @@ class MezclaModel {
           attributes: ['id', 'nombre'],
           as: 'tipo_aplicacion'
         }],
-        attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega', 'respuestaSolicitud', 'respuestaMezclador']
+        attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'fechaAplicacion', 'imagenEntrega', 'fechaEntrega', 'respuestaSolicitud', 'respuestaMezclador', 'convencional', 'intervalo']
       });
       const resultadosFormateados = mezclas.map(mezcla => {
         const m = mezcla.toJSON();
@@ -8494,24 +9528,24 @@ class MezclaModel {
           cantidad: m.cantidad,
           prensetacion: m.presentacion,
           metodoAplicacion: m.metodoAplicacion,
-          tipoAplicacion: m.tipo_aplicacion?.nombre || 'Tipo no encontrado',
-          idTipoAplicacion: m.tipo_aplicacion?.id || null,
+          tipoAplicacion: m.tipo_aplicacion || 'Tipo no encontrado',
           aplicacion: m.aplicacione || 'Aplicacion no encontrada',
-          idAplicacion: m.aplicacione?.id || null,
           imagenEntrega: m.imagenEntrega,
           descripcion: m.descripcion,
           fechaEntrega: m.fechaEntrega,
           status: m.status,
           respuestaSolicitud: m.respuestaSolicitud,
           respuestaMezclador: m.respuestaMezclador,
-          fechaProgramadaValidacion: m.fechaProgramadaValidacion
+          fechaProgramadaValidacion: m.fechaProgramadaValidacion,
+          convencional: m.convencional,
+          intervalo: m.intervalo
         };
       });
       return Array.isArray(resultadosFormateados) ? resultadosFormateados : [];
     } catch (error) {
       console.log(error);
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezclas de usuario', {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezclas de usuario', {
         originalError: error.message,
         context: logContext
       });
@@ -8524,11 +9558,11 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.executeQuery(async () => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.executeQuery(async () => {
       let mezclas;
       try {
         if (!idUsuario || !rol) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
             required: ['idUsuario', 'rol'],
             received: {
               idUsuario,
@@ -8564,7 +9598,7 @@ class MezclaModel {
           } else if (rol !== 'master' || rol !== 'administrativo') {
             queryConfig.where.idUsuarioSolicita = idUsuario;
           } else {
-            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Rol no válido');
+            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Rol no válido');
           }
         }
         mezclas = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findAll(queryConfig);
@@ -8603,8 +9637,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezclas canceladas', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezclas canceladas', {
           originalError: error.message,
           context: logContext
         });
@@ -8620,13 +9654,12 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    console.log(id, usuario);
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.executeQuery(async () => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.executeQuery(async () => {
       try {
         // Validación de datos
 
         if (!id || !usuario) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
             required: ['id', 'usuario'],
             received: {
               id: !!id,
@@ -8654,7 +9687,6 @@ class MezclaModel {
           solicitudId: id,
           count: mezclas.length
         });
-        console.log(mezclas);
         const resultadosFormateados = mezclas.map(mezcla => {
           const m = mezcla.toJSON();
           logger.debug('Procesando mezcla', {
@@ -8693,8 +9725,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezcla por ID', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezcla por ID', {
           originalError: error.message,
           context: logContext
         });
@@ -8715,12 +9747,12 @@ class MezclaModel {
       timestamp: new Date().toISOString()
     };
     try {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation('GET_MEZCLAS_JALISCO', 'started', logContext);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation('GET_MEZCLAS_JALISCO', 'started', logContext);
 
       // Validar datos
 
       if (!status) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
           required: ['status'],
           received: {
             status
@@ -8730,7 +9762,7 @@ class MezclaModel {
       const mezclas = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findAll({
         where: {
           ranchoDestino: {
-            [sequelize__WEBPACK_IMPORTED_MODULE_14__.Op.or]: ['', 'La Loma', 'Zapote', 'Ojo de Agua']
+            [sequelize__WEBPACK_IMPORTED_MODULE_15__.Op.or]: ['', 'La Loma', 'Zapote', 'Ojo de Agua']
           },
           status,
           confirmacion
@@ -8744,13 +9776,13 @@ class MezclaModel {
         }],
         attributes: ['id', 'ranchoDestino', 'variedad', 'notaMezcla', 'folio', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'status', 'empresa', 'fechaSolicitud', 'imagenEntrega', 'fechaEntrega', 'respuestaSolicitud']
       });
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logModelOperation('Solicitud', 'found', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logModelOperation('Solicitud', 'found', {
         count: mezclas.length,
         ranchos: ['La Loma', 'Zapote', 'Ojo de Agua']
       });
       const resultadosFormateados = mezclas.map(mezcla => {
         const m = mezcla.toJSON();
-        _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.debug('Procesando mezcla', {
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.debug('Procesando mezcla', {
           id: m.id,
           usuario: m.usuario?.nombre,
           centroCoste: m.centrocoste?.centroCoste
@@ -8776,19 +9808,19 @@ class MezclaModel {
           respuestaSolicitud: m.respuestaSolicitud
         };
       });
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation('GET_MEZCLAS_JALISCO', 'completed', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation('GET_MEZCLAS_JALISCO', 'completed', {
         ...logContext,
         count: resultadosFormateados.length,
         duration: Date.now() - new Date(logContext.timestamp).getTime()
       });
       return Array.isArray(resultadosFormateados) ? resultadosFormateados : [];
     } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logError(error, {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logError(error, {
         ...logContext,
         stack: error.stack
       });
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezclas de Jalisco', {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezclas de Jalisco', {
         originalError: error.message,
         context: logContext
       });
@@ -8807,7 +9839,7 @@ class MezclaModel {
     };
     try {
       if (!id) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('ID es requerido', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('ID es requerido', {
           required: ['id'],
           received: {
             id
@@ -8821,18 +9853,18 @@ class MezclaModel {
         attributes: ['porcentajes', 'variedad']
       });
       if (mezclas.length === 0) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_('No se encontraron mezclas', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_('No se encontraron mezclas', {
           solicitudId: id
         });
       }
       return Array.isArray(mezclas) ? mezclas : [];
     } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logError(error, {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logError(error, {
         ...logContext,
         stack: error.stack
       });
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener porcentajes', {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener porcentajes', {
         originalError: error.message,
         context: logContext
       });
@@ -8851,7 +9883,7 @@ class MezclaModel {
     };
     try {
       if (!id) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('ID es requerido', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('ID es requerido', {
           required: ['id'],
           received: {
             id
@@ -8866,12 +9898,12 @@ class MezclaModel {
       });
       return Array.isArray(mezclas) ? mezclas : [];
     } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logError(error, {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logError(error, {
         ...logContext,
         stack: error.stack
       });
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener datos de solicitud', {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener datos de solicitud', {
         originalError: error.message,
         context: logContext
       });
@@ -8891,9 +9923,9 @@ class MezclaModel {
       timestamp: new Date().toISOString()
     };
     try {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation('GET_ONE_SOLICITA', 'started', logContext);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation('GET_ONE_SOLICITA', 'started', logContext);
       if (!id || !idSolicita) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
           required: ['id', 'idSolicita'],
           received: {
             id,
@@ -8908,28 +9940,28 @@ class MezclaModel {
         },
         attributes: ['idUsuarioMezcla', 'respuestaMezclador']
       });
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logModelOperation('Solicitud', 'found', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logModelOperation('Solicitud', 'found', {
         solicitudId: id,
         encontrado: !!solicitud
       });
       if (!solicitud) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_('No se encontraron respuestas del mezclador', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_('No se encontraron respuestas del mezclador', {
           solicitudId: id,
           idSolicita
         });
       }
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation('GET_ONE_SOLICITA', 'completed', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation('GET_ONE_SOLICITA', 'completed', {
         ...logContext,
         duration: Date.now() - new Date(logContext.timestamp).getTime()
       });
       return solicitud;
     } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logError(error, {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logError(error, {
         ...logContext,
         stack: error.stack
       });
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener respuesta del mezclador', {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener respuesta del mezclador', {
         originalError: error.message,
         context: logContext
       });
@@ -8949,9 +9981,9 @@ class MezclaModel {
       timestamp: new Date().toISOString()
     };
     try {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation('GET_ONE_MEZCLADOR', 'started', logContext);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation('GET_ONE_MEZCLADOR', 'started', logContext);
       if (!id || !idSolicita) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
           required: ['id', 'idSolicita'],
           received: {
             id,
@@ -8973,12 +10005,12 @@ class MezclaModel {
         }],
         attributes: ['id', 'folio', 'ranchoDestino', 'variedad', 'temporada', 'cantidad', 'presentacion', 'metodoAplicacion', 'descripcion', 'empresa', 'fechaSolicitud', 'respuestaSolicitud', 'respuestaMezclador']
       });
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logModelOperation('Solicitud', 'found', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logModelOperation('Solicitud', 'found', {
         solicitudId: id,
         encontrado: !!solicitud
       });
       if (!solicitud) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_('No se encontró la mezcla especificada', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_('No se encontró la mezcla especificada', {
           solicitudId: id,
           mezcladorId: idSolicita
         });
@@ -9000,7 +10032,7 @@ class MezclaModel {
         respuestaSolicitud: solicitud.respuestaSolicitud,
         respuestaMezclador: solicitud.respuestaMezclador
       };
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation('GET_ONE_MEZCLADOR', 'completed', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation('GET_ONE_MEZCLADOR', 'completed', {
         ...logContext,
         duration: Date.now() - new Date(logContext.timestamp).getTime()
       });
@@ -9009,12 +10041,12 @@ class MezclaModel {
         data: resultadoFormateado
       };
     } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logError(error, {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logError(error, {
         ...logContext,
         stack: error.stack
       });
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezcla', {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezcla', {
         originalError: error.message,
         context: logContext
       });
@@ -9032,7 +10064,7 @@ class MezclaModel {
   }) {
     try {
       if (!status || !confirmacion) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Datos requeridos no proporcionados', {
           required: ['status', 'confirmacion'],
           received: {
             status,
@@ -9092,8 +10124,8 @@ class MezclaModel {
         ...logContext,
         stack: error.stack
       });
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .DatabaseError */ .a$('Error al obtener mezclas generales', {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezclas generales', {
         originalError: error.message,
         context: logContext
       });
@@ -9102,12 +10134,10 @@ class MezclaModel {
   static async programacion({
     idSolicitud,
     data,
-    idUsuario,
     logContext,
     logger
   }) {
-    console.log(data);
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         logger.logOperation('PROGRAM_MEZCLA_modelo', 'started', logContext);
         const resultado = await this.#ejecutarTransaccion('PROGRAM_MEZCLA', async () => {
@@ -9115,7 +10145,6 @@ class MezclaModel {
             id: idSolicitud,
             transaction
           });
-          console.log(solicitud);
           solicitud.fechaProgramacion = data.fechaProgramacion;
 
           // Si la UI envía fecha+hora en 'fechaProgramacion' (datetime-local), usarla para la validación programada
@@ -9123,11 +10152,19 @@ class MezclaModel {
           if (data.fechaProgramacion) {
             const _d = new Date(data.fechaProgramacion);
             if (!isNaN(_d.getTime())) solicitud.fechaProgramadaValidacion = _d;
-          } else if (data.fechaAplicacion) {
+          }
+          if (data.fechaAplicacion) {
             // Compatibilidad: si sólo se envía fechaAplicacion (fecha sin hora), guardarla como inicio del día
 
             const _d = new Date(`${data.fechaAplicacion}T00:00:00`);
             if (!isNaN(_d.getTime())) solicitud.fechaProgramadaValidacion = _d;
+          }
+          solicitud.convencional = data.convencional;
+          if (data.intervalo) {
+            solicitud.intervalo = data.intervalo;
+          }
+          if (data.idAlmacen) {
+            solicitud.idAlmacen = data.idAlmacen;
           }
           const solicitudActualizada = await solicitud.save({
             transaction
@@ -9150,8 +10187,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .MezclaOperationError */ .Cr('PROGRAM', 'Error al programar solicitud', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('PROGRAM', 'Error al programar solicitud', {
           originalError: error.message,
           context: logContext
         });
@@ -9163,7 +10200,7 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         logger.logOperation('REVALIDATE_MEZCLA_modelo', 'started', logContext);
         const resultado = await this.#ejecutarTransaccion('REVALIDATE_MEZCLA', async () => {
@@ -9191,8 +10228,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .MezclaOperationError */ .Cr('REVALIDATE', 'Error al revalidar solicitud', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('REVALIDATE', 'Error al revalidar solicitud', {
           originalError: error.message,
           context: logContext
         });
@@ -9257,7 +10294,7 @@ class MezclaModel {
     // Validar que haya productos
 
     if (productosValidos.length === 0) {
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('No se encontraron productos válidos para procesar');
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('No se encontraron productos válidos para procesar');
     }
     return Promise.all(productosValidos.map(async (producto, index) => {
       const productoData = {
@@ -9291,11 +10328,13 @@ class MezclaModel {
       presentacion: data.presentacion,
       ranchoDestino: data.rancho || data.ranchoDestino,
       temporada: data.temporada,
-      variedad: data.variedad || variedad,
+      variedad: variedad || data.variedad,
       descripcion: data.descripcion || null,
       porcentajes: data.porcentajes || porcentajes,
       idTipoAplicacion: data.idTipoAplicacion || null,
-      idAplicacion: data.idAplicacion || null
+      idAplicacion: data.idAplicacion || null,
+      convencional: data.convencional || true,
+      intervalo: data.intervalo || 0
     };
     return _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.create(solicitudData, {
       transaction
@@ -9350,7 +10389,7 @@ class MezclaModel {
     });
     if (!solicitud) {
       if (!solicitud) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_(`Solicitud con ID ${id} no encontrada`, {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_(`Solicitud con ID ${id} no encontrada`, {
           solicitudId: id
         });
       }
@@ -9382,7 +10421,7 @@ class MezclaModel {
         cambiosRealizados: cambios
       };
     } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.error('Error al actualizar solicitud', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.error('Error al actualizar solicitud', {
         ...logContext,
         error: {
           name: error.name,
@@ -9415,7 +10454,7 @@ class MezclaModel {
         });
       }
     } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.warn('Error al enviar notificación de cierre', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.warn('Error al enviar notificación de cierre', {
         error: error.message,
         solicitudId: solicitud.id,
         userId: idUsuario
@@ -9442,49 +10481,41 @@ class MezclaModel {
         transaction
       });
       if (!solicitud) {
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .NotFoundError */ .m_(`Solicitud ${estado.id_solicitud} no encontrada`);
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .NotFoundError */ .m_(`Solicitud ${estado.id_solicitud} no encontrada`);
       }
 
-      // Actualizar solicitud
+      // Actualizar solicitud con almacen seleccionado
       logger.debug('Actualizando solicitud', {
         ...estado
       });
       solicitud.status = 'Pendiente';
       solicitud.idUsuarioValida = idUsuario;
+
+      // Guardar almacen si fue proporcionado
+      if (estado.idAlmacen) {
+        solicitud.idAlmacen = estado.idAlmacen;
+      }
       await solicitud.save({
         transaction
       });
 
-      // Obtener mezclador según la empresa
-
+      // Obtener usuarios del almacen seleccionado para notificaciones
       let mezcladores = [];
-      if (solicitud.empresa === 'Moras Finas' || solicitud.empresa === 'Bayas del Centro') {
-        mezcladores = await _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__/* .UsuarioModel */ .S.getUserEmail({
-          rol: 'mezclador',
-          empresa: solicitud.empresa
-        });
-      } else if (solicitud.empresa === 'Lugar Agricola') {
-        mezcladores = await _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__/* .UsuarioModel */ .S.getUserEmailRancho({
-          rol: 'mezclador',
-          empresa: 'Bioagricultura',
-          rancho: 'Atemajac'
-        });
-      } else {
-        mezcladores = await _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__/* .UsuarioModel */ .S.getUserEmailRancho({
-          rol: 'mezclador',
-          empresa: solicitud.empresa,
-          rancho: solicitud.ranchoDestino
+      if (solicitud.idAlmacen) {
+        // Nuevo flujo: usar usuarios del almacen
+        mezcladores = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_10__/* .AlmacenModel */ .R.getUsuariosByAlmacen(solicitud.idAlmacen);
+        logger.info('Notificaciones enviadas a usuarios del almacen', {
+          almacenId: solicitud.idAlmacen,
+          count: mezcladores.length
         });
       }
 
       // Obtener solicitante
-
       const solicitante = await _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__/* .UsuarioModel */ .S.getOneId({
         id: solicitud.idUsuarioSolicita
       });
 
       // Enviar notificaciones
-
       if (mezcladores?.length && solicitante) {
         console.log('enviando notificaciones');
         await this.#enviarNotificaciones({
@@ -9549,7 +10580,7 @@ class MezclaModel {
           email: mezclador.email,
           nombre: mezclador.nombre,
           solicitudId: solicitud.id,
-          fechaSolicitud: (0,date_fns__WEBPACK_IMPORTED_MODULE_10__.format)(solicitud.fechaSolicitud, 'dd/MM/yyyy HH:mm:ss'),
+          fechaSolicitud: (0,date_fns__WEBPACK_IMPORTED_MODULE_11__.format)(solicitud.fechaSolicitud, 'dd/MM/yyyy HH:mm:ss'),
           data: solicitud,
           usuario: {
             nombre: solicitante.nombre,
@@ -9609,9 +10640,9 @@ class MezclaModel {
   }
   static async #ejecutarConsulta(operacion, callback, logContext) {
     try {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation(operacion, 'started', logContext);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation(operacion, 'started', logContext);
       const resultado = await callback();
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logOperation(operacion, 'completed', {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logOperation(operacion, 'completed', {
         ...logContext,
         count: Array.isArray(resultado) ? resultado.length : 1,
         duration: Date.now() - new Date(logContext.timestamp).getTime()
@@ -9619,12 +10650,12 @@ class MezclaModel {
       return resultado;
     } catch (error) {
       console.log(error);
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A.logError(error, {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logError(error, {
         ...logContext,
         stack: error.stack
       });
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .MezclaOperationError */ .Cr('QUERY', `Error al ejecutar consulta ${operacion}`, {
+      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('QUERY', `Error al ejecutar consulta ${operacion}`, {
         originalError: error.message,
         context: logContext
       });
@@ -9639,13 +10670,13 @@ class MezclaModel {
     logger
   }) {
     console.log(id);
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         const solicitud = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findByPk(id, {
           transaction
         });
         if (!solicitud) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Solicitud no encontrada', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Solicitud no encontrada', {
             required: ['idSolicitud'],
             received: {
               id
@@ -9669,8 +10700,8 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .MezclaOperationError */ .Cr('DELETE', 'Error al eliminar solicitud', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('DELETE', 'Error al eliminar solicitud', {
           originalError: error.message,
           context: logContext
         });
@@ -9688,13 +10719,13 @@ class MezclaModel {
     logger,
     rol
   }) {
-    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_11__/* .DbHelper */ .D.withTransaction(async transaction => {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         const solicitud = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findByPk(idSolicitud, {
           transaction
         });
         if (!solicitud) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Solicitud no encontrada', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Solicitud no encontrada', {
             required: ['idSolicitud'],
             received: {
               idSolicitud
@@ -9717,14 +10748,13 @@ class MezclaModel {
           transaction
         });
         if (!Receta) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .ValidationError */ .yI('Solicitud receta no encontrada', {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Solicitud receta no encontrada', {
             required: ['idSolicitud'],
             received: {
               idSolicitud
             }
           });
         }
-        console.log(Receta);
         await this.#procesarProductos({
           productos: Receta,
           idSolicitud: solicitudDuplicada.id,
@@ -9745,8 +10775,166 @@ class MezclaModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_13__/* .MezclaOperationError */ .Cr('DUPLICATE', 'Error al duplicar solicitud', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('DUPLICATE', 'Error al duplicar solicitud', {
+          originalError: error.message,
+          context: logContext
+        });
+      }
+    });
+  }
+
+  // actulizas solicitud
+  static async update({
+    idSolicitud,
+    data,
+    logContext,
+    logger
+  }) {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
+      try {
+        const solicitud = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findByPk(idSolicitud, {
+          transaction
+        });
+        if (!solicitud) {
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Solicitud no encontrada', {
+            required: ['idSolicitud'],
+            received: {
+              idSolicitud
+            }
+          });
+        }
+
+        // Actualizar la solicitud base
+        await solicitud.update({
+          ...data
+        }, {
+          transaction
+        });
+        logger.logOperation('UPDATE_SOLICITUD', 'completed', {
+          ...logContext,
+          solicitudId: idSolicitud,
+          duration: Date.now() - new Date(logContext.timestamp).getTime()
+        });
+        return {
+          message: 'Solicitud actualizada exitosamente',
+          idSolicitud
+        };
+      } catch (error) {
+        logger.logError(error, {
+          ...logContext,
+          stack: error.stack
+        });
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('UPDATE', 'Error al actualizar solicitud', {
+          originalError: error.message,
+          context: logContext
+        });
+      }
+    });
+  }
+  static async catalogoSolicitudes({
+    logContext,
+    logger,
+    rol
+  }) {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
+      try {
+        const catalogo = {};
+        // obtenemos catalogo
+        const data = await _db_db_js__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A.query('SELECT `usuario`, `empresa`, `rancho`, `temporada`, `centroCoste` FROM `total_precio_cantidad_solicitud` WHERE 1 GROUP BY `usuario`, `empresa`, `rancho`, `temporada`, `centroCoste`', {
+          type: _db_db_js__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A.QueryTypes.SELECT
+        } // Esto devolverá un array simple
+        );
+
+        // realizamos la separacion de los datos para los filtros
+        if (rol === 'adminMezclador') {
+          // valores unicos usuarios
+          const usuarioAdm = data.filter(item => item.usuario === logContext.username);
+          const usuariosEM = data.filter(item => item.usuario && item.empresa === logContext.empresa);
+          const usuarios = [...new Set([...usuarioAdm, ...usuariosEM].map(item => item.usuario))];
+          catalogo.usuarios = usuarios;
+
+          // obtenemos empresas
+          const empresas = data.filter(item => item.empresa === logContext.empresa).map(item => item.empresa);
+          const empresaAdm = data.filter(item => item.empresa && item.usuario === logContext.username);
+          const empresasUnicas = [...new Set([...empresas, ...empresaAdm.map(item => item.empresa)])];
+          catalogo.empresas = empresasUnicas;
+
+          // obtenemos ranchos
+          const ranchoEmpresa = data.filter(item => item.rancho && item.empresa === logContext.empresa);
+          const ranchosAdm = data.filter(item => item.rancho && item.usuario === logContext.username);
+          const ranchos = [...new Set([...ranchoEmpresa, ...ranchosAdm].map(item => item.rancho))];
+          catalogo.ranchos = ranchos;
+
+          // obtenemos centros de costo
+          const centrosCoste = data.filter(item => item.centroCoste && item.empresa === logContext.empresa).map(item => item.centroCoste);
+          const centrosCosteadm = data.filter(item => item.centroCoste && item.usuario === logContext.username).map(item => item.centroCoste);
+          catalogo.centrosCoste = [...new Set([...centrosCoste, ...centrosCosteadm])];
+        } else if (rol === 'administrativo') {
+          if (logContext.empresa) {
+            // obtenemos empresas
+            const empresas = data.filter(item => item.empresa === logContext.empresa).map(item => item.empresa);
+            catalogo.empresas = [...new Set(empresas)];
+            // ranchos
+            const ranchos = data.filter(item => item.rancho && item.empresa === logContext.empresa).map(item => item.rancho);
+            catalogo.ranchos = [...new Set(ranchos)];
+            // centros de costo
+            const centrosCosteFilter = data.filter(item => item.centroCoste && item.empresa === logContext.empresa).map(item => item.centroCoste);
+            catalogo.centrosCoste = [...new Set(centrosCosteFilter)];
+            const usuarios = data.filter(item => item.usuario && item.empresa === logContext.empresa);
+            catalogo.usuarios = usuarios;
+          } else if (logContext.rancho && logContext.rancho !== 'General') {
+            const empresas = data.filter(item => item.empresa === logContext.empresa).map(item => item.empresa);
+            catalogo.empresas = [...new Set(empresas)];
+            // obtenemos ranchos
+            const ranchos = data.filter(item => item.rancho === logContext.rancho).map(item => item.rancho);
+            catalogo.ranchos = [...new Set(ranchos)];
+
+            // centros de costo
+            const centrosCoste = data.filter(item => item.centroCoste && item.rancho === logContext.rancho).map(item => item.centroCoste);
+            catalogo.centrosCoste = [...new Set(centrosCoste)];
+            const usuarios = data.filter(item => item.usuario && item.rancho === logContext.rancho).map(item => item.usuario);
+            catalogo.usuarios = [...new Set(usuarios)];
+          }
+          // obtenemos empresas
+          const empresas = data.map(item => item.empresa);
+          catalogo.empresas = [...new Set(empresas)];
+          // obtenemos ranchos
+          const rancho = data.filter(item => item.rancho).map(item => item.rancho);
+          catalogo.ranchos = [...new Set(rancho)];
+          // obtenemos centros de costo
+          const centrosCoste = data.filter(item => item.centroCoste).map(item => item.centroCoste);
+          catalogo.centrosCoste = [...new Set(centrosCoste)];
+          // obtenemos usuarios
+          const usuarios = data.map(item => item.usuario);
+          catalogo.usuarios = [...new Set(usuarios)];
+        } else {
+          // obtenemos empresas
+          const empresas = data.map(item => item.empresa);
+          catalogo.empresas = [...new Set(empresas)];
+          // obtenemos ranchos
+          const rancho = data.filter(item => item.rancho).map(item => item.rancho);
+          catalogo.ranchos = [...new Set(rancho)];
+          // obtenemos centros de costo
+          const centrosCoste = data.filter(item => item.centroCoste).map(item => item.centroCoste);
+          catalogo.centrosCoste = [...new Set(centrosCoste)];
+          // obtenemos usuarios
+          const usuarios = data.map(item => item.usuario);
+          catalogo.usuarios = [...new Set(usuarios)];
+        }
+        // obtenemos temporadas
+        const temporadas = [...new Set(data.map(item => item.temporada))];
+        catalogo.temporadas = temporadas;
+        console.log(catalogo);
+        return catalogo;
+      } catch (error) {
+        logger.logError(error, {
+          ...logContext,
+          stack: error.stack
+        });
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .MezclaOperationError */ .Cr('CATALOGO', 'Error al obtener catalogo de mezclas', {
           originalError: error.message,
           context: logContext
         });
@@ -9774,9 +10962,16 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _schema_push_subscriptions_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(9111);
 /* harmony import */ var _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(6041);
 /* harmony import */ var _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(2056);
-/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(3014);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_1__, _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_2__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_3__, _schema_productos_js__WEBPACK_IMPORTED_MODULE_4__, _schema_push_subscriptions_js__WEBPACK_IMPORTED_MODULE_5__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_6__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_7__]);
-([_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_1__, _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_2__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_3__, _schema_productos_js__WEBPACK_IMPORTED_MODULE_4__, _schema_push_subscriptions_js__WEBPACK_IMPORTED_MODULE_5__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_6__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_7__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(3295);
+/* harmony import */ var _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(2443);
+/* harmony import */ var _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(1198);
+/* harmony import */ var _schema_empresas_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(5458);
+/* harmony import */ var _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(848);
+/* harmony import */ var _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(5964);
+/* harmony import */ var _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(4180);
+/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(3014);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_1__, _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_2__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_3__, _schema_productos_js__WEBPACK_IMPORTED_MODULE_4__, _schema_push_subscriptions_js__WEBPACK_IMPORTED_MODULE_5__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_6__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_7__, _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__, _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_9__, _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_10__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_11__, _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_12__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_13__, _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_14__]);
+([_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_1__, _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_2__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_3__, _schema_productos_js__WEBPACK_IMPORTED_MODULE_4__, _schema_push_subscriptions_js__WEBPACK_IMPORTED_MODULE_5__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_6__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_7__, _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__, _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_9__, _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_10__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_11__, _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_12__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_13__, _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_14__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 // models/modelAssociations.js
 
 
@@ -9787,6 +10982,19 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_sch
 
 // solicitudes mezcla modelo schema
 
+
+
+// almacenes
+
+
+
+
+
+// usuarios-ranchos
+
+
+
+// usuario-permisos (ranchos + cultivos)
 
 
 // logger
@@ -9804,6 +11012,10 @@ function setupAssociations() {
   });
   _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_2__/* .Solicitud */ .d.belongsTo(_schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_7__/* .TipoAplicacion */ .a, {
     foreignKey: 'idTipoAplicacion'
+  });
+  _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_2__/* .Solicitud */ .d.belongsTo(_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__/* .Almacen */ .C, {
+    foreignKey: 'idAlmacen',
+    as: 'almacenDestino'
   });
 
   // Asociaciones para productos Solicitud
@@ -9828,7 +11040,83 @@ function setupAssociations() {
   _schema_push_subscriptions_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.belongsTo(_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P, {
     foreignKey: 'userId'
   });
-  _utils_logger_js__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A.info('✔ Asociaciones configuradas correctamente');
+
+  // Asociaciones directas para tablas intermedias
+  _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_10__/* .SolicitanteAlmacen */ .Z.belongsTo(_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P, {
+    foreignKey: 'id_usuario'
+  });
+  _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_10__/* .SolicitanteAlmacen */ .Z.belongsTo(_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__/* .Almacen */ .C, {
+    foreignKey: 'id_almacen'
+  });
+  _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_9__/* .AlmacenUsuario */ .M.belongsTo(_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P, {
+    foreignKey: 'id_usuario'
+  });
+  _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_9__/* .AlmacenUsuario */ .M.belongsTo(_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__/* .Almacen */ .C, {
+    foreignKey: 'id_almacen'
+  });
+  // Asociaciones para Almacenes
+  _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__/* .Almacen */ .C.belongsTo(_schema_empresas_js__WEBPACK_IMPORTED_MODULE_11__/* .Empresas */ .p, {
+    foreignKey: 'id_empresa'
+  });
+
+  // Usuarios que trabajan en un almacen (reciben notificaciones)
+  _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__/* .Almacen */ .C.belongsToMany(_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P, {
+    through: _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_9__/* .AlmacenUsuario */ .M,
+    foreignKey: 'id_almacen',
+    otherKey: 'id_usuario',
+    as: 'usuariosAlmacen'
+  });
+  _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.belongsToMany(_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__/* .Almacen */ .C, {
+    through: _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_9__/* .AlmacenUsuario */ .M,
+    foreignKey: 'id_usuario',
+    otherKey: 'id_almacen',
+    as: 'almacenesTrabajo'
+  });
+
+  // Almacenes asignados a solicitantes (pueden enviar solicitudes)
+  _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__/* .Almacen */ .C.belongsToMany(_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P, {
+    through: _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_10__/* .SolicitanteAlmacen */ .Z,
+    foreignKey: 'id_almacen',
+    otherKey: 'id_usuario',
+    as: 'solicitantes'
+  });
+  _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.belongsToMany(_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_8__/* .Almacen */ .C, {
+    through: _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_10__/* .SolicitanteAlmacen */ .Z,
+    foreignKey: 'id_usuario',
+    otherKey: 'id_almacen',
+    as: 'almacenesAsignados'
+  });
+
+  // Asociaciones directas para tabla intermedia usuarios_ranchos
+  _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_12__/* .UsuarioRancho */ .m.belongsTo(_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P, {
+    foreignKey: 'id_usuario'
+  });
+  _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_12__/* .UsuarioRancho */ .m.belongsTo(_schema_ranchos_js__WEBPACK_IMPORTED_MODULE_13__/* .Ranchos */ .h, {
+    foreignKey: 'id_rancho'
+  });
+
+  // Usuarios tienen muchos ranchos (asignados)
+  _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.belongsToMany(_schema_ranchos_js__WEBPACK_IMPORTED_MODULE_13__/* .Ranchos */ .h, {
+    through: _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_12__/* .UsuarioRancho */ .m,
+    foreignKey: 'id_usuario',
+    otherKey: 'id_rancho',
+    as: 'ranchosAsignados'
+  });
+  _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_13__/* .Ranchos */ .h.belongsToMany(_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P, {
+    through: _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_12__/* .UsuarioRancho */ .m,
+    foreignKey: 'id_rancho',
+    otherKey: 'id_usuario',
+    as: 'usuariosAsignados'
+  });
+
+  // Asociaciones directas para tabla intermedia usuarios_permisos
+  _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_14__/* .UsuarioPermiso */ .K.belongsTo(_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P, {
+    foreignKey: 'id_usuario'
+  });
+  _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_14__/* .UsuarioPermiso */ .K.belongsTo(_schema_ranchos_js__WEBPACK_IMPORTED_MODULE_13__/* .Ranchos */ .h, {
+    foreignKey: 'id_rancho'
+  });
+  _utils_logger_js__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A.info('✔ Asociaciones configuradas correctamente');
 }
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } });
@@ -9923,7 +11211,8 @@ class ProduccionModel {
     rol,
     idUsuario,
     logger,
-    logContext
+    logContext,
+    filtros = {}
   }) {
     return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_5__/* .DbHelper */ .D.executeQuery(async () => {
       let data;
@@ -9932,27 +11221,91 @@ class ProduccionModel {
         if (!empresa || !rol || !idUsuario) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_3__/* .ValidationError */ .yI('Datos requeridos no proporcionados');
         }
+
+        // Construir cláusula WHERE base según el rol
+        let whereClause = '';
+        const replacements = {};
         if (rol === 'master' || rol === 'administrativo' && empresa === 'General') {
-          data = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT * FROM total_precio_cantidad_solicitud');
+          whereClause = '1=1';
         } else if (rol === 'administrativo' && !empresa) {
-          data = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT * FROM total_precio_cantidad_solicitud');
+          whereClause = '1=1';
         } else if (rol === 'administrativo' && empresa) {
-          data = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT * FROM \`total_precio_cantidad_solicitud\` WHERE \`empresa\`="${empresa}"`);
+          whereClause = '`empresa` = :empresa';
+          replacements.empresa = empresa;
         } else if (rol === 'adminMezclador') {
-          // admin de Bioagricultura id usuario 33 de francisco alvarez
           if (empresa === 'Bioagricultura') {
-            data = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT * FROM `total_precio_cantidad_solicitud` WHERE `empresa`="Bioagricultura" OR `empresa`="Moras Finas"');
+            whereClause = '`empresa` = :empresa1 OR `empresa` = :empresa2';
+            replacements.empresa1 = 'Bioagricultura';
+            replacements.empresa2 = 'Moras Finas';
           } else if (empresa === 'General') {
-            data = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT * FROM `total_precio_cantidad_solicitud`');
+            whereClause = '1=1';
           } else if (empresa) {
-            data = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT * FROM \`total_precio_cantidad_solicitud\` WHERE \`empresa\`="${empresa}"`);
+            whereClause = '`empresa` = :empresa';
+            replacements.empresa = empresa;
           }
         } else {
-          data = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT * FROM total_precio_cantidad_solicitud WHERE empresa="${empresa}"`);
+          whereClause = 'empresa = :empresa';
+          replacements.empresa = empresa;
         }
+
+        // Aplicar filtros adicionales si se proporcionan
+        const filterConditions = [];
+        if (filtros.usuario) {
+          filterConditions.push('`usuario` LIKE :usuario');
+          replacements.usuario = `%${filtros.usuario}%`;
+        }
+        if (filtros.empresa) {
+          filterConditions.push('`empresa` = :filtroEmpresa');
+          replacements.filtroEmpresa = filtros.empresa;
+        }
+        if (filtros.rancho) {
+          filterConditions.push('`rancho` = :rancho');
+          replacements.rancho = filtros.rancho;
+        }
+        if (filtros.temporada) {
+          filterConditions.push('`temporada` = :temporada');
+          replacements.temporada = filtros.temporada;
+        }
+        if (filtros.folio) {
+          filterConditions.push('`folio` LIKE :folio');
+          replacements.folio = `%${filtros.folio}%`;
+        }
+        if (filtros.centroCoste) {
+          filterConditions.push('`centroCoste` = :centroCoste');
+          replacements.centroCoste = filtros.centroCoste;
+        }
+        if (filtros.variedad) {
+          filterConditions.push('`variedad` = :variedad');
+          replacements.variedad = filtros.variedad;
+        }
+        if (filtros.convencional !== undefined && filtros.convencional !== '' && filtros.convencional !== 'todos') {
+          filterConditions.push('`convencional` = :convencional');
+          replacements.convencional = filtros.convencional === 'true' || filtros.convencional === '1' ? 1 : 0;
+        }
+        if (filtros.fechaInicio) {
+          filterConditions.push('DATE(fechaSolicitud) >= :fechaInicio');
+          replacements.fechaInicio = filtros.fechaInicio;
+        }
+        if (filtros.fechaFinal) {
+          filterConditions.push('DATE(fechaSolicitud) <= :fechaFinal');
+          replacements.fechaFinal = filtros.fechaFinal;
+        }
+
+        // Combinar condiciones
+        if (filterConditions.length > 0) {
+          whereClause = `(${whereClause}) AND (${filterConditions.join(' AND ')})`;
+        }
+
+        // Ejecutar consulta con filtros
+        data = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT * FROM total_precio_cantidad_solicitud WHERE ${whereClause}`, {
+          replacements,
+          type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
+        });
+
         // Verificamos que se hayan obtenido datos
         if (!data || data.length === 0) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_3__/* .NotFoundError */ .m_('No se encontraron datos para el usuario solicitante');
+          // Devolver array vacío en lugar de lanzar error cuando no hay resultados de filtro
+          return [];
         }
         // Verifica si hay duplicados
         const uniqueData = Array.from(new Map(data.map(item => [item.id_solicitud, item])).values());
@@ -10287,28 +11640,28 @@ class ProduccionModel {
             logContext
           });
           if (logContext.userRol === 'adminMezclador') {
-            mezclasAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\` FROM \`vista_mezclas_normalizada\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`, {
+            mezclasAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_mezclas_normalizada\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`, {
               type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
             } // Esto devolverá un array simple
             );
-            fertilizantesAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\` FROM \`vista_fertilizantes_normalizadas\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`, {
+            fertilizantesAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_fertilizantes_normalizadas\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`, {
               type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
             } // Esto devolverá un array simple
             );
-            nscAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`,\`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\` FROM \`vista_nsc_nomrmalizada\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`, {
+            nscAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`,\`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_nsc_nomrmalizada\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`, {
               type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
             } // Esto devolverá un array simple
             );
           }
-          mezclas = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\` FROM \`vista_mezclas_normalizada\` WHERE \`empresa\`="${logContext.userEmpresa}"`, {
+          mezclas = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_mezclas_normalizada\` WHERE \`empresa\`="${logContext.userEmpresa}"`, {
             type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
           } // Esto devolverá un array simple
           );
-          fertilizantes = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\` FROM \`vista_fertilizantes_normalizadas\` WHERE \`empresa\`="${logContext.userEmpresa}"`, {
+          fertilizantes = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_fertilizantes_normalizadas\` WHERE \`empresa\`="${logContext.userEmpresa}"`, {
             type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
           } // Esto devolverá un array simple
           );
-          nsc = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`,\`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\` FROM \`vista_nsc_nomrmalizada\` WHERE \`empresa\`="${logContext.userEmpresa}"`, {
+          nsc = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`,\`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_nsc_nomrmalizada\` WHERE \`empresa\`="${logContext.userEmpresa}"`, {
             type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
           } // Esto devolverá un array simple
           );
@@ -10322,36 +11675,19 @@ class ProduccionModel {
             nsc = [...nsc, ...nscAdmin];
           }
         } else {
-          logger.info('Usuario General', {
-            logContext
-          });
-          mezclas = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes` FROM `vista_mezclas_normalizada`', {
+          mezclas = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`, `TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_mezclas_normalizada`', {
             type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
           } // Esto devolverá un array simple
           );
-          fertilizantes = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes` FROM `vista_fertilizantes_normalizadas`', {
+          fertilizantes = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`, `TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_fertilizantes_normalizadas`', {
             type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
           } // Esto devolverá un array simple
           );
-          nsc = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`,`presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes` FROM `vista_nsc_nomrmalizada`', {
+          nsc = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`,`presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`, `TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_nsc_nomrmalizada`', {
             type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
           } // Esto devolverá un array simple
           );
         }
-        logger.info('Solicitudes mezclas', {
-          mezclas
-        });
-        logger.info('Solicitudes fertilizantes', {
-          fertilizantes
-        });
-        logger.info('Solicitudes nsc', {
-          nsc
-        });
-        logger.info('Solicitudes obtenidas', {
-          mezclasLength: mezclas.length,
-          fertilizantesLength: fertilizantes.length,
-          nscLength: nsc.length
-        });
         // Desglosar las solicitudes
         const resultadoNsc = await this.desgloseSolicitudes([nsc], 'NSC');
         const resultadoMezclas = await this.desgloseSolicitudes([mezclas], 'MEZCLAS');
@@ -11548,6 +12884,24 @@ class UsuarioModel {
       });
     }
   }
+  static async getMezcladores() {
+    try {
+      const usuarios = await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.findAll({
+        attributes: ['id', 'nombre', 'rol', 'empresa', 'ranchos'],
+        where: {
+          rol: 'mezclador'
+        }
+      });
+      if (usuarios.length === 0) {
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .NotFoundError */ .m_('No se encontraron usuarios mezcladores');
+      }
+      return usuarios;
+    } catch (e) {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .DatabaseError */ .a$('Error al obtener usuarios mezcladores', {
+        originalError: e.message
+      });
+    }
+  }
 
   // uso
   static async getUserEmail({
@@ -11883,7 +13237,13 @@ class UsuarioModel {
         return {
           message: 'Usuario logueado correctamente',
           token,
-          rol: usuario.rol
+          rol: usuario.rol,
+          user: {
+            id: usuario.id,
+            nombre: usuario.nombre,
+            rol: usuario.rol,
+            empresa: usuario.empresa
+          }
         };
       } catch (error) {
         logger.logError(error, {
@@ -11966,6 +13326,399 @@ class UsuarioModel {
     });
   }
 }
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 8389
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   P: () => (/* binding */ UsuarioPermisoModel)
+/* harmony export */ });
+/* harmony import */ var _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(4180);
+/* harmony import */ var _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9491);
+/* harmony import */ var _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(5964);
+/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(3014);
+/* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(2551);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__]);
+([_schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
+
+
+
+
+class UsuarioPermisoModel {
+  static async getAll() {
+    try {
+      const permisos = await _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioPermiso */ .K.findAll({
+        include: [{
+          model: _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .Usuario */ .P,
+          attributes: ['id', 'nombre', 'email']
+        }, {
+          model: _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__/* .Ranchos */ .h,
+          attributes: ['id', 'rancho']
+        }],
+        order: [[_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .Usuario */ .P, 'nombre', 'ASC']]
+      });
+      return permisos.map(p => ({
+        id: p.id,
+        usuarioId: p.usuario?.id || 'N/A',
+        usuarioNombre: p.usuario?.nombre || 'Sin usuario',
+        ranchoId: p.rancho?.id || 'N/A',
+        ranchoNombre: p.rancho?.rancho || 'Sin rancho',
+        cultivoNombre: p.cultivo || 'Sin cultivo'
+      }));
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al obtener permisos', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al obtener permisos', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getRanchosByUsuario(idUsuario) {
+    try {
+      const permisos = await _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioPermiso */ .K.findAll({
+        where: {
+          id_usuario: idUsuario
+        },
+        include: [{
+          model: _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__/* .Ranchos */ .h,
+          attributes: ['id', 'rancho']
+        }],
+        attributes: []
+      });
+      return permisos.map(p => ({
+        id: p.rancho?.id,
+        rancho: p.rancho?.rancho
+      }));
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al obtener ranchos por usuario', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al obtener ranchos por usuario', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getCultivosByUsuarioRancho(idUsuario, idRancho) {
+    try {
+      const permisos = await _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioPermiso */ .K.findAll({
+        where: {
+          id_usuario: idUsuario,
+          id_rancho: idRancho
+        },
+        include: [{
+          model: _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__/* .Ranchos */ .h,
+          attributes: ['rancho']
+        }],
+        attributes: ['cultivo']
+      });
+      const cultivos = [...new Set(permisos.map(p => p.cultivo))];
+      return {
+        cultivos,
+        rancho: permisos[0]?.rancho?.rancho
+      };
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al obtener cultivos por usuario y rancho', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al obtener cultivos por usuario y rancho', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getUsuariosByRancho(idRancho) {
+    try {
+      const permisos = await _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioPermiso */ .K.findAll({
+        where: {
+          id_rancho: idRancho
+        },
+        include: [{
+          model: _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .Usuario */ .P,
+          attributes: ['id', 'nombre', 'email']
+        }],
+        attributes: []
+      });
+      return permisos.map(p => ({
+        id: p.usuario?.id,
+        nombre: p.usuario?.nombre,
+        email: p.usuario?.email
+      }));
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al obtener usuarios por rancho', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al obtener usuarios por rancho', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getUsuariosByCultivo(cultivo) {
+    try {
+      const permisos = await _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioPermiso */ .K.findAll({
+        where: {
+          cultivo
+        },
+        include: [{
+          model: _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .Usuario */ .P,
+          attributes: ['id', 'nombre', 'email']
+        }],
+        attributes: []
+      });
+      return permisos.map(p => ({
+        id: p.usuario?.id,
+        nombre: p.usuario?.nombre,
+        email: p.usuario?.email
+      }));
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al obtener usuarios por cultivo', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al obtener usuarios por cultivo', {
+        originalError: error.message
+      });
+    }
+  }
+  static async asignar(idUsuario, idRancho, cultivo) {
+    try {
+      const [registro, created] = await _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioPermiso */ .K.findOrCreate({
+        where: {
+          id_usuario: idUsuario,
+          id_rancho: idRancho,
+          cultivo
+        },
+        defaults: {
+          id_usuario: idUsuario,
+          id_rancho: idRancho,
+          cultivo
+        }
+      });
+      return {
+        registro,
+        created
+      };
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al asignar permiso', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al asignar permiso', {
+        originalError: error.message
+      });
+    }
+  }
+  static async quitar(idUsuario, idRancho, cultivo) {
+    try {
+      const deleted = await _schema_usuario_permiso_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioPermiso */ .K.destroy({
+        where: {
+          id_usuario: idUsuario,
+          id_rancho: idRancho,
+          cultivo
+        }
+      });
+      return deleted > 0;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al quitar permiso', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al quitar permiso', {
+        originalError: error.message
+      });
+    }
+  }
+}
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 6255
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   X: () => (/* binding */ UsuarioRanchoModel)
+/* harmony export */ });
+/* harmony import */ var _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(848);
+/* harmony import */ var _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9491);
+/* harmony import */ var _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(5964);
+/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(3014);
+/* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(2551);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_0__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__]);
+([_schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_0__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
+
+
+
+
+class UsuarioRanchoModel {
+  static async getAllAsignaciones() {
+    try {
+      const asignaciones = await _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioRancho */ .m.findAll({
+        include: [{
+          model: _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .Usuario */ .P,
+          attributes: ['id', 'nombre', 'email']
+        }, {
+          model: _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__/* .Ranchos */ .h,
+          attributes: ['id', 'rancho']
+        }],
+        order: [[_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .Usuario */ .P, 'nombre', 'ASC']]
+      });
+      return asignaciones.map(a => ({
+        usuarioId: a.usuario?.id || 'N/A',
+        usuarioNombre: a.usuario?.nombre || 'Sin usuario',
+        ranchoId: a.rancho?.id || 'N/A',
+        ranchoNombre: a.rancho?.rancho || 'Sin rancho'
+      }));
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al obtener asignaciones', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al obtener asignaciones', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getRanchosByUsuario(idUsuario) {
+    try {
+      const asignaciones = await _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioRancho */ .m.findAll({
+        where: {
+          id_usuario: idUsuario
+        },
+        include: [{
+          model: _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_2__/* .Ranchos */ .h,
+          attributes: ['id', 'rancho']
+        }]
+      });
+      return asignaciones.map(a => ({
+        id: a.rancho?.id,
+        rancho: a.rancho?.rancho
+      }));
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al obtener ranchos del usuario', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al obtener ranchos del usuario', {
+        originalError: error.message
+      });
+    }
+  }
+  static async getUsuariosByRancho(idRancho) {
+    try {
+      const asignaciones = await _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioRancho */ .m.findAll({
+        where: {
+          id_rancho: idRancho
+        },
+        include: [{
+          model: _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .Usuario */ .P,
+          attributes: ['id', 'nombre', 'email']
+        }]
+      });
+      return asignaciones.map(a => ({
+        id: a.usuario?.id,
+        nombre: a.usuario?.nombre,
+        email: a.usuario?.email
+      }));
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al obtener usuarios del rancho', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al obtener usuarios del rancho', {
+        originalError: error.message
+      });
+    }
+  }
+  static async asignar(idUsuario, idRancho) {
+    try {
+      const [registro, created] = await _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioRancho */ .m.findOrCreate({
+        where: {
+          id_usuario: idUsuario,
+          id_rancho: idRancho
+        },
+        defaults: {
+          id_usuario: idUsuario,
+          id_rancho: idRancho
+        }
+      });
+      return {
+        registro,
+        created
+      };
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al asignar rancho a usuario', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al asignar rancho', {
+        originalError: error.message
+      });
+    }
+  }
+  static async quitar(idUsuario, idRancho) {
+    try {
+      const deleted = await _schema_usuarios_ranchos_js__WEBPACK_IMPORTED_MODULE_0__/* .UsuarioRancho */ .m.destroy({
+        where: {
+          id_usuario: idUsuario,
+          id_rancho: idRancho
+        }
+      });
+      return deleted > 0;
+    } catch (error) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al quitar rancho de usuario', {
+        error: error.message
+      });
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_4__/* .DatabaseError */ .a$('Error al quitar rancho', {
+        originalError: error.message
+      });
+    }
+  }
+}
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 7116
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   V: () => (/* binding */ createAlmacenesRouter)
+/* harmony export */ });
+/* harmony import */ var express__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2674);
+/* harmony import */ var _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9276);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const createAlmacenesRouter = () => {
+  const router = (0,express__WEBPACK_IMPORTED_MODULE_0__.Router)();
+  const almacenController = new _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenController */ .k();
+
+  // CRUD Almacenes
+  router.get('/', almacenController.getAllAlmacenes);
+  router.get('/con-usuarios', almacenController.getAlmacenesConUsuarios);
+  router.post('/', almacenController.createAlmacen);
+  router.put('/:id', almacenController.updateAlmacen);
+  router.delete('/:id', almacenController.deleteAlmacen);
+
+  // Asignacion de almacenes a solicitantes
+  router.post('/asignar', almacenController.asignarAlmacen);
+  router.post('/quitar', almacenController.quitarAlmacen);
+
+  // Asignacion de usuarios a almacenes (trabajadores)
+  router.post('/usuario/asignar', almacenController.asignarUsuarioAlmacen);
+  router.post('/usuario/quitar', almacenController.quitarUsuarioAlmacen);
+
+  // Obtener asignaciones
+  router.get('/solicitantes', almacenController.getSolicitantesConAlmacenes);
+  router.get('/trabajadores', almacenController.getTrabajadoresConAlmacenes);
+  return router;
+};
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } });
 
@@ -12604,147 +14357,25 @@ const createCatalogoRouter = ({
 
 /***/ },
 
-/***/ 7678
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+/***/ 786
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
 
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  V: () => (/* binding */ createCentroCosteRouter)
-});
-
-// EXTERNAL MODULE: external "express"
-var external_express_ = __webpack_require__(2674);
-// EXTERNAL MODULE: ./src/utils/asyncHandler.js
-var asyncHandler = __webpack_require__(6466);
-;// ./src/controller/centro.controller.js
-
-class CentroController {
-  constructor({
-    centroModel
-  }) {
-    this.centroModel = centroModel;
-  }
-  create = (0,asyncHandler/* asyncHandler */.L)(async (req, res) => {
-    const {
-      user
-    } = req.session;
-    const logger = req.logger;
-    const logContext = {
-      operation: 'Creacion centro de coste',
-      userName: user.nombre,
-      userId: user.id,
-      userRole: user.rol,
-      data: {
-        ...req.body
-      }
-    };
-    logger.info('Iniciando controlador', logContext);
-    const centroCoste = await this.centroModel.create({
-      data: req.body,
-      logContext,
-      logger
-    });
-    logger.info('Finalizando controlador', logContext);
-    res.json(centroCoste);
-  });
-  delete = (0,asyncHandler/* asyncHandler */.L)(async (req, res) => {
-    const {
-      user
-    } = req.session;
-    const {
-      id
-    } = req.params;
-    const logger = req.logger;
-    const logContext = {
-      operation: 'Eliminacion de centro de coste',
-      userName: user.nombre,
-      userId: user.id,
-      userRole: user.rol
-    };
-    logger.info('Iniciando controlador', logContext);
-    const centroCoste = await this.centroModel.delete({
-      id,
-      logContext,
-      logger
-    });
-    logger.info('Finalizando controlador', logContext);
-    res.json(centroCoste);
-  });
-
-  // extraer
-  getCentrosPorRancho = (0,asyncHandler/* asyncHandler */.L)(async (req, res) => {
-    const {
-      rancho
-    } = req.params;
-    const {
-      user
-    } = req.session;
-    const logger = req.logger; // Logger con correlación
-
-    let centroCoste;
-    const logContext = {
-      operation: 'GET_CENTROS_POR_RANCHO',
-      userName: user.nombre,
-      userId: user.id,
-      userRole: user.rol,
-      rancho,
-      cultivo: user.cultivo
-    };
-    logger.info('Inicio de operación para obtener centros de coste por rancho', logContext);
-
-    // esta validacion es especial para fransico ya que el solo podra solicitar de fresa en estos ranchos
-    if (user.rol === 'administrativo' && (rancho === 'Romero' || rancho === 'Potrero')) {
-      centroCoste = await this.centroModel.getCentrosPorRancho({
-        rancho,
-        cultivo: 'Fresa'
-      });
-    } else {
-      centroCoste = await this.centroModel.getCentrosPorRancho({
-        rancho,
-        cultivo: user.cultivo
-      });
-    }
-    logger.info('Operación finalizada para obtener centros de coste por rancho', logContext, centroCoste);
-    res.json(centroCoste);
-  });
-  getVariedadPorCentroCoste = (0,asyncHandler/* asyncHandler */.L)(async (req, res) => {
-    const {
-      id
-    } = req.params;
-    const variedad = await this.centroModel.getVariedadPorCentroCoste({
-      id
-    });
-    res.json(variedad);
-  });
-  getAll = (0,asyncHandler/* asyncHandler */.L)(async (req, res) => {
-    const variedad = await this.centroModel.getAll();
-    res.json(variedad);
-  });
-  getAllOption = (0,asyncHandler/* asyncHandler */.L)(async (req, res) => {
-    const variedad = await this.centroModel.getAllOption();
-    res.json(variedad);
-  });
-
-  // actualizar porcentajes de las variedades
-  porcentajeVariedad = (0,asyncHandler/* asyncHandler */.L)(async (req, res) => {
-    const result = await this.centroModel.porcentajeVariedad({
-      id: req.body.centroCoste,
-      data: req.body.porcentajes
-    });
-    return res.json({
-      message: result.message
-    });
-  });
-}
-;// ./src/routes/centro.routes.js
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   V: () => (/* binding */ createCentroCosteRouter)
+/* harmony export */ });
+/* harmony import */ var express__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2674);
+/* harmony import */ var _controller_centro_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(8398);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_centro_controller_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_controller_centro_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
 
 
 const createCentroCosteRouter = ({
   centroModel
 }) => {
-  const router = (0,external_express_.Router)();
-  const centroController = new CentroController({
+  const router = (0,express__WEBPACK_IMPORTED_MODULE_0__.Router)();
+  const centroController = new _controller_centro_controller_js__WEBPACK_IMPORTED_MODULE_1__/* .CentroController */ .A({
     centroModel
   });
 
@@ -12753,6 +14384,9 @@ const createCentroCosteRouter = ({
 
   // obtener variedades de centro de coste por id
   router.get('/centros_coste/:id/variedades', centroController.getVariedadPorCentroCoste);
+
+  // obtener Cultivo por rancho
+  router.get('/centros_coste/:rancho/cultivos', centroController.getCultivosPorRancho);
 
   // obtener todos los centros de costo
   router.get('/centros_coste', centroController.getAll);
@@ -12765,6 +14399,8 @@ const createCentroCosteRouter = ({
   router.post('/centros_coste/porcentaje_variedad', centroController.porcentajeVariedad);
   return router;
 };
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -13249,10 +14885,11 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony export */ });
 /* harmony import */ var express__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2674);
 /* harmony import */ var _controller_mezclas_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(7392);
-/* harmony import */ var _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(5830);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_mezclas_controller_js__WEBPACK_IMPORTED_MODULE_1__]);
-var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
-_controller_mezclas_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+/* harmony import */ var _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9276);
+/* harmony import */ var _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(5830);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_mezclas_controller_js__WEBPACK_IMPORTED_MODULE_1__, _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_2__]);
+([_controller_mezclas_controller_js__WEBPACK_IMPORTED_MODULE_1__, _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -13263,31 +14900,37 @@ const createMezclasRouter = ({
   const mezclasController = new _controller_mezclas_controller_js__WEBPACK_IMPORTED_MODULE_1__/* .MezclasController */ .C({
     mezclaModel
   });
+  const almacenController = new _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_2__/* .AlmacenController */ .k();
 
   // Crear solicitud
   router.post('/mezclas/registro', mezclasController.create); // crear solicitud
   // registar solicitud master
-  router.post('/mezclas/registrar', _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_2__/* .uploadFotoMezclas */ .Pv.single('imagen'), mezclasController.registrarSolicitud); // registrar mezcla por administrador
+  router.post('/mezclas/registrar', _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_3__/* .uploadFotoMezclas */ .Pv.single('imagen'), mezclasController.registrarSolicitud); // registrar mezcla por administrador
   router.post('/mezclas/validacion', mezclasController.validacion); // confirmacion de solicitudes para mandar a almacen
   // obtener solicitud
   // router.get('/mezclas/solicitadas/:status', mezclasController.obtenerTablaMezclasEmpresa) // obtener mezclas por estatus
   router.get('/mezclas/solicitadas/:status', mezclasController.obtenerStatusId); // obtener mezclas por estatus
   router.get('/mezclas/canceladas', mezclasController.obtenerTablasCancelada);
   router.get('/mezclas/confirmar', mezclasController.obtenerTablasConfirmar);
+  router.get('/mezclas/catalogo', mezclasController.catalogoSolicitudes);
   router.get('/mezclas/:id', mezclasController.obtenerTablaMezclasId); // obtener mezclas con id
   // actualizar
-  router.put('/mezclas/cerrar/:idSolicitud', _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_2__/* .uploadFotoMezclas */ .Pv.single('imagen'), mezclasController.cerrarSolicitid); // cerrar mezcla
+  router.put('/mezclas/cerrar/:idSolicitud', _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_3__/* .uploadFotoMezclas */ .Pv.single('imagen'), mezclasController.cerrarSolicitid); // cerrar mezcla
   router.patch('/mezclas/solicitudProceso/:idSolicitud', mezclasController.estadoProceso); // actualizar estado proceso
   router.patch('/mezclas/validacion/:idSolicitud', mezclasController.validaciones); // ✔
   router.patch('/mezclas/cancelar/:idSolicitud', mezclasController.cancelar); // actualizar mensaje de notificacion
   router.patch('/mezclas/confirmar/:idSolicitud', mezclasController.mezclaConfirmar); // confirmacion de solicitud por parte de produccion
   router.patch('/mezclas/programacion/:idSolicitud', mezclasController.programacion); // programacion de solicitud por parte de produccion
   router.patch('/mezclas/revalidacion/:idSolicitud', mezclasController.revalidacion); // programacion de solicitud por parte de produccion
+  router.patch('/mezclas/actualizar/:idSolicitud', mezclasController.update); // programacion de solicitud por parte de produccion
   // eliminar
   router.delete('/mezclas/registro/:id', mezclasController.delete);
 
   // duplicar
   router.post('/mezclas/duplicar/:idSolicitud', mezclasController.duplicar);
+
+  // Almacenes - obtener almacenes asignados a un usuario solicitante
+  router.get('/mezclas/almacenes/:idUsuario', almacenController.getAlmacenesByUsuario);
   return router;
 };
 __webpack_async_result__();
@@ -13468,27 +15111,63 @@ class ProduccionController {
       user
     } = req.session;
     const logger = req.logger;
+    const {
+      usuario,
+      empresa,
+      rancho,
+      temporada,
+      folio,
+      centroCoste,
+      variedad,
+      convencional,
+      fechaInicio,
+      fechaFinal
+    } = req.query;
     const logContext = {
       operation: 'Obtencion de reporte',
       name: user.nombre,
       userRol: user.rol,
-      userId: user.id
+      userId: user.id,
+      filtros: {
+        usuario,
+        empresa,
+        rancho,
+        temporada,
+        folio,
+        centroCoste,
+        variedad,
+        convencional,
+        fechaInicio,
+        fechaFinal
+      }
     };
     logger.info('Iniciando controlador de solicitud de reporte de mezclas', logContext);
-    const centroCoste = await this.produccionModel.solicitudReporte({
+    const resultado = await this.produccionModel.solicitudReporte({
       empresa: user.empresa,
       rol: user.rol,
       idUsuario: user.id,
       logger,
-      logContext
+      logContext,
+      filtros: {
+        usuario,
+        empresa,
+        rancho,
+        temporada,
+        folio,
+        centroCoste,
+        variedad,
+        convencional,
+        fechaInicio,
+        fechaFinal
+      }
     });
-    if (centroCoste.error) {
+    if (resultado.error) {
       res.status(404).json({
-        error: `${centroCoste.error}`
+        error: `${resultado.error}`
       });
     }
     logger.info('Finalizando controlador de solicitud de reporte de mezclas', logContext);
-    res.json(centroCoste);
+    res.json(resultado);
   });
   descargarEcxel = async (req, res) => {
     try {
@@ -13684,12 +15363,12 @@ const createProduccionRouter = ({
   router.get('/solicitudReporte', produccionController.solicitudReporte);
   router.get('/asignacionesActivos', produccionController.solicitudReporte);
   router.post('/descargar-excel', produccionController.descargarEcxel);
-  router.post('/descargar-solicitud', produccionController.descargarSolicitud); // uso
+  router.post('/descargar-solicitud', produccionController.descargarSolicitud);
   router.get('/obetenerReceta', produccionController.ObtenerReceta);
-  router.post('/descargarReporte', produccionController.descargarReporte); // uso
-  router.post('/descargarReporte-v2', produccionController.descargarReporteV2); // uso
-  router.get('/reporte-pendientes', produccionController.descargarReportePendientes); // uso
-  router.get('/reporte-pendientes/:empresa', produccionController.descargarReportePendientes); // uso
+  router.post('/descargarReporte', produccionController.descargarReporte);
+  router.post('/descargarReporte-v2', produccionController.descargarReporteV2);
+  router.get('/reporte-pendientes', produccionController.descargarReportePendientes);
+  router.get('/reporte-pendientes/:empresa', produccionController.descargarReportePendientes);
   router.get('/activos_fijos', produccionController.ObtenerActivosFijos);
   router.get('/asignacion_activos', produccionController.ObtenerAsignacionActivos);
   router.get('/activos_baja', produccionController.ObtenerActivosBaja);
@@ -14051,11 +15730,11 @@ const createProtetedRouter = () => {
 
   // rutas protegidas
   // activos fijos
-  router.get('/activos_fijos', activosController.activosFijos);
+  router.get('/activo_fijos', activosController.activosFijos);
   router.get('/asignaciones', activosController.asignaciones);
   router.get('/activo_fijo/bajas', activosController.bajas);
   router.get('/asignacion/registro', activosController.historialA);
-  router.get('/activos/historial', activosController.historialE);
+  router.get('/activo/historial', activosController.historialE);
   router.get('/empleados', activosController.empleados);
 
   // mezclas
@@ -14076,6 +15755,8 @@ const createProtetedRouter = () => {
   router.get('/empresas/', adminController.empresas);
   router.get('/departamentos/', adminController.departamentos);
   router.get('/ranchos/', adminController.ranchos);
+  router.get('/almacenes', adminController.almacenes);
+  router.get('/permisos', adminController.permisos);
 
   // graficas
   router.get('/grafica/:tipo', commonController.graficas);
@@ -14318,18 +15999,184 @@ const createUsuarioRouter = ({
   // Crear un usuario
   router.post('/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.create);
   router.get('/usuarios', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.getUsuarios);
+  router.get('/solicitantes', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.getSolicitantes);
+  router.get('/mezcladores', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.getMezcladores);
   router.get('/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.getAll);
   router.get('/:id', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.getOne);
   router.patch('/:id', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.update);
   router.delete('/:id', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.delete);
   router.put('/:id', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.changePassword);
-
   // rutas de inicio de sesion
   router.post('/login', usuarioController.login); // logear usuario
   router.get('/verify-token', usuarioController.verifyToken); // verificar token sin autenticación
 
   return router;
 };
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 2210
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (/* binding */ createUsuarioPermisosRouter)
+/* harmony export */ });
+/* harmony import */ var express__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2674);
+/* harmony import */ var _controller_usuario_permiso_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1033);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_usuario_permiso_controller_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_controller_usuario_permiso_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const createUsuarioPermisosRouter = () => {
+  const router = (0,express__WEBPACK_IMPORTED_MODULE_0__.Router)();
+  const controller = new _controller_usuario_permiso_controller_js__WEBPACK_IMPORTED_MODULE_1__/* .UsuarioPermisoController */ .C();
+  router.get('/', controller.getAll);
+  router.post('/asignar', controller.asignar);
+  router.post('/quitar', controller.quitar);
+  return router;
+};
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 1344
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   w: () => (/* binding */ createUsuarioRanchosRouter)
+/* harmony export */ });
+/* harmony import */ var express__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2674);
+/* harmony import */ var _controller_usuario_rancho_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3547);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_usuario_rancho_controller_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_controller_usuario_rancho_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const createUsuarioRanchosRouter = () => {
+  const router = (0,express__WEBPACK_IMPORTED_MODULE_0__.Router)();
+  const controller = new _controller_usuario_rancho_controller_js__WEBPACK_IMPORTED_MODULE_1__/* .UsuarioRanchoController */ .y();
+  router.get('/', controller.getAllAsignaciones);
+  router.post('/asignar', controller.asignar);
+  router.post('/quitar', controller.quitar);
+  return router;
+};
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 3295
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   C: () => (/* binding */ Almacen)
+/* harmony export */ });
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(8265);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_db_db_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const centroConfig = {
+  id: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  nombre: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.STRING,
+    allowNull: false,
+    unique: true,
+    field: 'nombre',
+    // Nombre de columna en la base de datos
+    validate: {
+      notEmpty: {
+        msg: 'El nombre es requerido'
+      },
+      len: {
+        args: [3, 50],
+        msg: 'El nombre debe tener entre 3 y 50 caracteres'
+      }
+    }
+  },
+  id_empresa: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: false,
+    field: 'id_empresa',
+    // Nombre de columna en la base de datos
+    validate: {
+      notEmpty: {
+        msg: 'El id de la empresa es requerido'
+      }
+    }
+  }
+};
+const Almacen = _db_db_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.define('almacenes', centroConfig, {
+  tableName: 'almacenes',
+  // Nombre de la tabla en la base de datos
+  timestamps: false // Agrega createdAt y updatedAt automáticamente
+});
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 2443
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   M: () => (/* binding */ AlmacenUsuario)
+/* harmony export */ });
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(8265);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_db_db_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const centroConfig = {
+  id: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  id_almacen: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: false,
+    field: 'id_almacen',
+    // Nombre de columna en la base de datos
+    validate: {
+      notEmpty: {
+        msg: 'El id del almacen es requerido'
+      }
+    }
+  },
+  id_usuario: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: false,
+    field: 'id_usuario',
+    // Nombre de columna en la base de datos
+    validate: {
+      notEmpty: {
+        msg: 'El id del usuario es requerido'
+      }
+    }
+  }
+};
+const AlmacenUsuario = _db_db_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.define('almacenes_usuarios', centroConfig, {
+  tableName: 'almacenes_usuarios',
+  // Nombre de la tabla en la base de datos
+  timestamps: false // Agrega createdAt y updatedAt automáticamente
+});
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } });
 
@@ -14901,8 +16748,8 @@ const equiposConfig = {
         msg: 'La marca es requerida'
       },
       len: {
-        args: [3, 50],
-        msg: 'La marca debe tener entre 3 y 50 caracteres'
+        args: [2, 50],
+        msg: 'La marca debe tener entre 2 y 50 caracteres'
       }
     }
   },
@@ -14914,8 +16761,8 @@ const equiposConfig = {
         msg: 'El modelo es requerido'
       },
       len: {
-        args: [3, 50],
-        msg: 'El modelo debe tener entre 3 y 50 caracteres'
+        args: [1, 50],
+        msg: 'El modelo debe tener entre 1 y 50 caracteres'
       }
     }
   },
@@ -14928,8 +16775,8 @@ const equiposConfig = {
         msg: 'El numero economico es Requerido'
       },
       len: {
-        args: [1, 20],
-        msg: 'El numero economico debe tener entre 1 y 20 caracteres'
+        args: [1, 50],
+        msg: 'El numero economico debe tener entre 1 y 50 caracteres'
       }
     }
   },
@@ -14941,8 +16788,8 @@ const equiposConfig = {
         msg: 'El NS es requerido'
       },
       len: {
-        args: [3, 50],
-        msg: 'El NS debe tener entre 3 y 50 caracteres'
+        args: [1, 50],
+        msg: 'El NS debe tener entre 1 y 50 caracteres'
       }
     }
   },
@@ -14954,8 +16801,8 @@ const equiposConfig = {
         msg: 'El tag es requerido'
       },
       len: {
-        args: [3, 50],
-        msg: 'El tag debe tener entre 3 y 50 caracteres'
+        args: [1, 50],
+        msg: 'El tag debe tener entre 1 y 50 caracteres'
       }
     }
   },
@@ -14984,8 +16831,8 @@ const equiposConfig = {
     allowNull: true,
     validate: {
       len: {
-        args: [3, 50],
-        msg: 'La empresa pertenece debe tener entre 3 y 50 caracteres'
+        args: [1, 50],
+        msg: 'La empresa pertenece debe tener entre 1 y 50 caracteres'
       }
     }
   },
@@ -14994,8 +16841,8 @@ const equiposConfig = {
     allowNull: true,
     validate: {
       len: {
-        args: [3, 50],
-        msg: 'El centro de coste debe tener entre 3 y 50 caracteres'
+        args: [1, 50],
+        msg: 'El centro de coste debe tener entre 1 y 50 caracteres'
       }
     }
   },
@@ -15013,8 +16860,8 @@ const equiposConfig = {
     allowNull: true,
     validate: {
       len: {
-        args: [3, 100],
-        msg: 'El documento de baja debe tener entre 3 y 50 caracteres'
+        args: [1, 100],
+        msg: 'El documento de baja debe tener entre 1 y 100 caracteres'
       }
     }
   },
@@ -15369,9 +17216,26 @@ const solicitudConfig = {
     field: 'idAplicacion',
     allowNull: true
   },
+  convencional: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.BOOLEAN,
+    field: 'convencional',
+    allowNull: true,
+    defaultValue: true
+  },
+  intervalo: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    field: 'intervalo',
+    allowNull: false,
+    defaultValue: 0
+  },
   fechaProgramadaValidacion: {
     type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.DATE,
     field: 'fechaProgramadaValidacion',
+    allowNull: true
+  },
+  idAlmacen: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    field: 'idAlmacen',
     allowNull: true
   }
 };
@@ -15384,9 +17248,6 @@ const Solicitud = _db_db_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.def
       if (solicitud.folio) {
         solicitud.folio = solicitud.folio.trim().toUpperCase();
       }
-    },
-    afterCreate: solicitud => {
-      // Hook afterCreate - nueva solicitud creada
     }
   }
 });
@@ -15683,6 +17544,60 @@ __webpack_async_result__();
 
 /***/ },
 
+/***/ 1198
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Z: () => (/* binding */ SolicitanteAlmacen)
+/* harmony export */ });
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(8265);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_db_db_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const solicitantesAlmacenesConfig = {
+  id: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  id_usuario: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: false,
+    field: 'id_usuario',
+    validate: {
+      notEmpty: {
+        msg: 'El id del usuario es requerido'
+      }
+    }
+  },
+  id_almacen: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: false,
+    field: 'id_almacen',
+    validate: {
+      notEmpty: {
+        msg: 'El id del almacen es requerido'
+      }
+    }
+  }
+};
+const SolicitanteAlmacen = _db_db_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.define('solicitantes_almacenes', solicitantesAlmacenesConfig, {
+  tableName: 'solicitantes_almacenes',
+  timestamps: false,
+  indexes: [{
+    unique: true,
+    fields: ['id_usuario', 'id_almacen']
+  }]
+});
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
 /***/ 7399
 (__webpack_module__, __webpack_exports__, __webpack_require__) {
 
@@ -15861,6 +17776,74 @@ __webpack_async_result__();
 
 /***/ },
 
+/***/ 4180
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   K: () => (/* binding */ UsuarioPermiso)
+/* harmony export */ });
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(8265);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_db_db_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const usuarioPermisoConfig = {
+  id: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  id_usuario: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: false,
+    field: 'id_usuario',
+    validate: {
+      notEmpty: {
+        msg: 'El id del usuario es requerido'
+      }
+    }
+  },
+  id_rancho: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: false,
+    field: 'id_rancho',
+    validate: {
+      notEmpty: {
+        msg: 'El id del rancho es requerido'
+      }
+    }
+  },
+  cultivo: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.STRING,
+    allowNull: false,
+    field: 'cultivo',
+    validate: {
+      notEmpty: {
+        msg: 'El cultivo es requerido'
+      },
+      len: {
+        args: [3, 50],
+        msg: 'El cultivo debe tener entre 3 y 50 caracteres'
+      }
+    }
+  }
+};
+const UsuarioPermiso = _db_db_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.define('usuarios_permisos', usuarioPermisoConfig, {
+  tableName: 'usuarios_permisos',
+  timestamps: false,
+  indexes: [{
+    unique: true,
+    fields: ['id_usuario', 'id_rancho', 'cultivo']
+  }]
+});
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
 /***/ 9491
 (__webpack_module__, __webpack_exports__, __webpack_require__) {
 
@@ -15994,6 +17977,60 @@ __webpack_async_result__();
 
 /***/ },
 
+/***/ 848
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   m: () => (/* binding */ UsuarioRancho)
+/* harmony export */ });
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(8265);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_db_db_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const usuarioRanchoConfig = {
+  id: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  id_usuario: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: false,
+    field: 'id_usuario',
+    validate: {
+      notEmpty: {
+        msg: 'El id del usuario es requerido'
+      }
+    }
+  },
+  id_rancho: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: false,
+    field: 'id_rancho',
+    validate: {
+      notEmpty: {
+        msg: 'El id del rancho es requerido'
+      }
+    }
+  }
+};
+const UsuarioRancho = _db_db_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.define('usuarios_ranchos', usuarioRanchoConfig, {
+  tableName: 'usuarios_ranchos',
+  timestamps: false,
+  indexes: [{
+    unique: true,
+    fields: ['id_usuario', 'id_rancho']
+  }]
+});
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
 /***/ 2936
 (__webpack_module__, __webpack_exports__, __webpack_require__) {
 
@@ -16021,7 +18058,7 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _middlewares_correlationMiddleware_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(7176);
 /* harmony import */ var _routes_protected_routes_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(4155);
 /* harmony import */ var _routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(5541);
-/* harmony import */ var _routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(7678);
+/* harmony import */ var _routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(786);
 /* harmony import */ var _routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(1592);
 /* harmony import */ var _routes_productos_routes_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(6069);
 /* harmony import */ var _routes_productosSolicitud_routes_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(3332);
@@ -16034,20 +18071,23 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(1189);
 /* harmony import */ var _routes_pdf_routes_js__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(9629);
 /* harmony import */ var _routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(1813);
-/* harmony import */ var _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(2477);
-/* harmony import */ var _models_centro_models_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(7818);
-/* harmony import */ var _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(2020);
-/* harmony import */ var _models_productos_models_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(9594);
-/* harmony import */ var _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(1954);
-/* harmony import */ var _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(7069);
-/* harmony import */ var _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(1899);
-/* harmony import */ var _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(8015);
-/* harmony import */ var _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(9633);
-/* harmony import */ var _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(3724);
-/* harmony import */ var _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(1148);
-/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(9815);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__, _routes_protected_routes_js__WEBPACK_IMPORTED_MODULE_18__, _routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__, _routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__, _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__, _routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_33__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_34__, _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_35__, _models_productos_models_js__WEBPACK_IMPORTED_MODULE_36__, _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_37__, _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_38__, _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_39__, _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_40__, _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_41__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_42__, _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_43__, _db_db_js__WEBPACK_IMPORTED_MODULE_44__]);
-([_middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__, _routes_protected_routes_js__WEBPACK_IMPORTED_MODULE_18__, _routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__, _routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__, _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__, _routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_33__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_34__, _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_35__, _models_productos_models_js__WEBPACK_IMPORTED_MODULE_36__, _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_37__, _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_38__, _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_39__, _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_40__, _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_41__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_42__, _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_43__, _db_db_js__WEBPACK_IMPORTED_MODULE_44__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _routes_almacenes_routes_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(7116);
+/* harmony import */ var _routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(1344);
+/* harmony import */ var _routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(2210);
+/* harmony import */ var _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(2477);
+/* harmony import */ var _models_centro_models_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(7818);
+/* harmony import */ var _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(2020);
+/* harmony import */ var _models_productos_models_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(9594);
+/* harmony import */ var _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(1954);
+/* harmony import */ var _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(7069);
+/* harmony import */ var _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(1899);
+/* harmony import */ var _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(8015);
+/* harmony import */ var _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(9633);
+/* harmony import */ var _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(3724);
+/* harmony import */ var _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(1148);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__, _routes_protected_routes_js__WEBPACK_IMPORTED_MODULE_18__, _routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__, _routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__, _routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__, _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__, _routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__, _routes_almacenes_routes_js__WEBPACK_IMPORTED_MODULE_33__, _routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__, _routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_36__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_37__, _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_38__, _models_productos_models_js__WEBPACK_IMPORTED_MODULE_39__, _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_40__, _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_41__, _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_42__, _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_43__, _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_44__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_45__, _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_46__, _db_db_js__WEBPACK_IMPORTED_MODULE_47__]);
+([_middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__, _routes_protected_routes_js__WEBPACK_IMPORTED_MODULE_18__, _routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__, _routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__, _routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__, _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__, _routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__, _routes_almacenes_routes_js__WEBPACK_IMPORTED_MODULE_33__, _routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__, _routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_36__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_37__, _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_38__, _models_productos_models_js__WEBPACK_IMPORTED_MODULE_39__, _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_40__, _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_41__, _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_42__, _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_43__, _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_44__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_45__, _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_46__, _db_db_js__WEBPACK_IMPORTED_MODULE_47__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
 
 
@@ -16091,6 +18131,9 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_mid
 
 
 
+
+
+
 // Models
 
 
@@ -16131,6 +18174,7 @@ const startServer = async options => {
   } else {
     _utils_logger_js__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A.info('📦 Modo de producción');
   }
+
   // Agregar middleware de correlación
   app.use(_middlewares_correlationMiddleware_js__WEBPACK_IMPORTED_MODULE_17__/* .correlationMiddleware */ .t);
   app.use((0,compression__WEBPACK_IMPORTED_MODULE_1__["default"])({
@@ -16172,7 +18216,9 @@ const startServer = async options => {
         workerSrc: ["'self'", 'blob:'],
         childSrc: ["'self'", 'blob:'],
         frameSrc: ["'self'", 'https://mezclas.portalrancho.com.mx', ...(isDev ? ['http://localhost:3000'] : [])],
-        frameAncestors: isDev ? ["'self'", 'http://localhost:3000'] : ["'none'"],
+        frameAncestors: isDev ? ["'self'", 'http://localhost:3000'] : ["'self'", 'https://mezclas.portalrancho.com.mx'],
+        // ✅ permite iframes desde tu propio dominio
+
         // ✅ Corregido: 'none' no puede combinarse con otros valores
         objectSrc: isDev ? ["'self'", 'http://localhost:3000'] : ["'self'", 'https://mezclas.portalrancho.com.mx'],
         baseUri: ["'self'"],
@@ -16228,35 +18274,38 @@ const startServer = async options => {
   }
   // rutas API
   app.use('/api/', (0,_routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__/* .createPushRouter */ .U)());
+  app.use('/api/almacenes', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_almacenes_routes_js__WEBPACK_IMPORTED_MODULE_33__/* .createAlmacenesRouter */ .V)());
+  app.use('/api/usuarios-ranchos', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__/* .createUsuarioRanchosRouter */ .w)());
+  app.use('/api/usuarios-permisos', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__/* .createUsuarioPermisosRouter */ .A)());
   app.use('/api/usuario/', (0,_routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__/* .createUsuarioRouter */ .G)({
-    usuarioModel: _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_33__/* .UsuarioModel */ .S
+    usuarioModel: _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_36__/* .UsuarioModel */ .S
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__/* .createCentroCosteRouter */ .V)({
-    centroModel: _models_centro_models_js__WEBPACK_IMPORTED_MODULE_34__/* .CentroCosteModel */ .V
+    centroModel: _models_centro_models_js__WEBPACK_IMPORTED_MODULE_37__/* .CentroCosteModel */ .V
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__/* .createMezclasRouter */ .F)({
-    mezclaModel: _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_35__/* .MezclaModel */ .w
+    mezclaModel: _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_38__/* .MezclaModel */ .w
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_productos_routes_js__WEBPACK_IMPORTED_MODULE_22__/* .createProductosRouter */ .t)({
-    productosModel: _models_productos_models_js__WEBPACK_IMPORTED_MODULE_36__/* .ProductosModel */ .t
+    productosModel: _models_productos_models_js__WEBPACK_IMPORTED_MODULE_39__/* .ProductosModel */ .t
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_productosSolicitud_routes_js__WEBPACK_IMPORTED_MODULE_23__/* .createProductosSolicitudRouter */ .H)({
-    productossModel: _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_37__/* .ProductosSolicitudModel */ .V
+    productossModel: _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_40__/* .ProductosSolicitudModel */ .V
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_produccion_routes_js__WEBPACK_IMPORTED_MODULE_24__/* .createProduccionRouter */ .I)({
-    produccionModel: _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_38__/* .ProduccionModel */ .Y
+    produccionModel: _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_41__/* .ProduccionModel */ .Y
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_equipos_routes_js__WEBPACK_IMPORTED_MODULE_25__/* .createEquiposRouter */ .O)({
-    equiposModel: _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_39__/* .EquiposModel */ .G
+    equiposModel: _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_42__/* .EquiposModel */ .G
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_empleados_routes_js__WEBPACK_IMPORTED_MODULE_26__/* .createEmpleadosRouter */ .m)({
-    empleadosModel: _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_40__/* .EmpleadosModel */ .m
+    empleadosModel: _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_43__/* .EmpleadosModel */ .m
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_asignaciones_routes_js__WEBPACK_IMPORTED_MODULE_28__/* .createAsignacionesRouter */ .U)({
-    asignacionesModel: _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_41__/* .AsignacionesModel */ .a
+    asignacionesModel: _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_44__/* .AsignacionesModel */ .a
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_catalogo_corporativo_routes_js__WEBPACK_IMPORTED_MODULE_29__/* .createCatalogoRouter */ .U)({
-    catalogoModel: _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_42__/* .CatalogoModel */ .W
+    catalogoModel: _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_45__/* .CatalogoModel */ .W
   }));
 
   // Modulo Dashboard
@@ -16285,15 +18334,15 @@ const startServer = async options => {
   app.use(_middlewares_error500Middleware_js__WEBPACK_IMPORTED_MODULE_14__/* .errorHandler */ .r);
   try {
     // Verificar conexión a la base de datos antes de iniciar
-    await _db_db_js__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A.authenticate({
+    await _db_db_js__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.authenticate({
       retry: {
         max: 3,
         timeout: 10000
       }
     });
     // asociaciones antes de sincronizar
-    (0,_models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_43__/* .setupAssociations */ .i)();
-    await _db_db_js__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A.sync();
+    (0,_models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_46__/* .setupAssociations */ .i)();
+    await _db_db_js__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.sync();
     _utils_logger_js__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A.info('📦 Base de datos conectada y sincronizada');
     // Iniciamos el servidor en el puerto especificado
     app.listen(PORT, () => _utils_logger_js__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A.info(`🚀 Servidor corriendo en puerto ${PORT}`));
@@ -16990,12 +19039,14 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _push_service_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(850);
 /* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(3014);
 /* harmony import */ var _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(2477);
-/* harmony import */ var _config_env_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(9097);
-/* harmony import */ var _reporte_fertilizacion_service_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(2661);
-/* harmony import */ var _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(5964);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_1__, _notification_service_js__WEBPACK_IMPORTED_MODULE_3__, _push_service_js__WEBPACK_IMPORTED_MODULE_4__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_6__, _reporte_fertilizacion_service_js__WEBPACK_IMPORTED_MODULE_8__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_9__]);
-([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_1__, _notification_service_js__WEBPACK_IMPORTED_MODULE_3__, _push_service_js__WEBPACK_IMPORTED_MODULE_4__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_6__, _reporte_fertilizacion_service_js__WEBPACK_IMPORTED_MODULE_8__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_9__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(4388);
+/* harmony import */ var _config_env_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(9097);
+/* harmony import */ var _reporte_fertilizacion_service_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(2661);
+/* harmony import */ var _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(5964);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_1__, _notification_service_js__WEBPACK_IMPORTED_MODULE_3__, _push_service_js__WEBPACK_IMPORTED_MODULE_4__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_6__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_7__, _reporte_fertilizacion_service_js__WEBPACK_IMPORTED_MODULE_9__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_10__]);
+([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_1__, _notification_service_js__WEBPACK_IMPORTED_MODULE_3__, _push_service_js__WEBPACK_IMPORTED_MODULE_4__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_6__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_7__, _reporte_fertilizacion_service_js__WEBPACK_IMPORTED_MODULE_9__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_10__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 /* eslint-disable no-undef */
+
 
 
 
@@ -17008,7 +19059,7 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_sch
 
 class SchedulerService {
   static init() {
-    const cronJob = _config_env_mjs__WEBPACK_IMPORTED_MODULE_7__/* .envs */ .D.CRON_JOB_VALIDACIONES_PROGRAMADAS || '*/5 * * * *';
+    const cronJob = _config_env_mjs__WEBPACK_IMPORTED_MODULE_8__/* .envs */ .D.CRON_JOB_VALIDACIONES_PROGRAMADAS || '*/5 * * * *';
     _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.info('✅ Scheduler Service inicializado correctamente');
     _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.info(`⏰ Cron job configurado para ejecutarse cada ${cronJob === '*/5 * * * *' ? '5 minutos' : cronJob === '*/15 * * * *' ? '15 minutos' : cronJob === '* * * * *' ? '1 minuto' : cronJob}`);
 
@@ -17036,7 +19087,7 @@ class SchedulerService {
       // Obtener lista de ranchos activos (lo ideal es consultarlo de BD, pero usaré una lista quemada o consulta simple)
       // Importaremos el modelo de Ranchos si es necesario, por ahora simulo consulta o uso modelo
       // TODO: Importar RanchosModel
-      const ranchos = await _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_9__/* .Ranchos */ .h.findAll({
+      const ranchos = await _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_10__/* .Ranchos */ .h.findAll({
         where: {
           status: 1
         }
@@ -17044,7 +19095,7 @@ class SchedulerService {
       for (const rancho of ranchos) {
         try {
           _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.info(`Procesando rancho: ${rancho.rancho} (ID: ${rancho.id})`);
-          const htmlReport = await _reporte_fertilizacion_service_js__WEBPACK_IMPORTED_MODULE_8__/* .ReporteFertilizacionService */ .w.generarReporteMensual(rancho.id, mes, anio);
+          const htmlReport = await _reporte_fertilizacion_service_js__WEBPACK_IMPORTED_MODULE_9__/* .ReporteFertilizacionService */ .w.generarReporteMensual(rancho.id, mes, anio);
 
           // Si no hay datos (retorna mensaje simple), tal vez no queramos enviar correo o sí para informar
           if (htmlReport.includes('No se encontraron registros')) {
@@ -17164,11 +19215,19 @@ class SchedulerService {
 
           // Determinar destinatarios
           _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.info(`📧 Determinando destinatarios para solicitud ${solicitud.id}...`);
-          const destinatarios = await _notification_service_js__WEBPACK_IMPORTED_MODULE_3__/* .NotificationService */ .J.determinarDestinatarios({
-            rancho: solicitud.ranchoDestino,
-            empresa: solicitud.empresa,
-            user: userSolicita
-          });
+          let destinatarios = [];
+          if (solicitud.idAlmacen) {
+            // Nuevo flujo: usar usuarios del almacen
+            destinatarios = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_7__/* .AlmacenModel */ .R.getUsuariosByAlmacen(solicitud.idAlmacen);
+            _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.info(`📦 Usando almacen ${solicitud.idAlmacen}: ${destinatarios.length} destinatario(s)`);
+          } else {
+            // Fallback: logica anterior por empresa/rancho
+            destinatarios = await _notification_service_js__WEBPACK_IMPORTED_MODULE_3__/* .NotificationService */ .J.determinarDestinatarios({
+              rancho: solicitud.ranchoDestino,
+              empresa: solicitud.empresa,
+              user: userSolicita
+            });
+          }
           _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.info(`📧 ${destinatarios.length} destinatario(s) encontrado(s)`);
 
           // Enviar notificaciones
