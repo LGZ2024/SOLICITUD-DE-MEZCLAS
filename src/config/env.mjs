@@ -1,6 +1,5 @@
 import env from 'dotenv'
 import path from 'path'
-import logger from '../utils/logger.js'
 
 const envPath = path.resolve(process.cwd(), `.env.${process.env.NODE_ENV || 'development'}`)
 const isDevelopment = process.env.NODE_ENV === 'development'
@@ -39,47 +38,32 @@ const loadEnvVars = () => {
   env.config({ path: envPath })
 
   if (!isPleskMode) {
-    logger.info('variables de desarrollo tomadas de archivo .env')
+    console.log('variables de desarrollo tomadas de archivo .env')
   } else {
-    logger.info('variables de entorno tomadas del servidor y respaldadas por archivos .env:')
+    console.log('variables de entorno tomadas del servidor y respaldadas por archivos .env:')
   }
   // Verificar variables críticas
 }
 // Cargar variables de entorno
 loadEnvVars()
 
-// Valores por defecto para producción si las variables no están configuradas
-const setDefaultsIfMissing = () => {
-  if (!process.env.DB_HOST) {
-    logger.warn('⚠️ DB_HOST no configurado, usando localhost')
-    process.env.DB_HOST = 'localhost'
-  }
-
-  if (!process.env.DB_USER) {
-    logger.warn('⚠️ DB_USER no configurado, usando root')
-    process.env.DB_USER = 'root'
-  }
-
-  if (!process.env.DB_PASSWORD) {
-    logger.warn('⚠️ DB_PASSWORD no configurado, usando vacío')
-    process.env.DB_PASSWORD = ''
-  }
-
-  if (!process.env.DB_NAME) {
-    logger.warn('⚠️ DB_NAME no configurado, usando mezclaslg')
-    process.env.DB_NAME = 'mezclaslg'
-  }
-
-  if (!process.env.PORT) {
-    logger.warn('⚠️ PORT no configurado, usando 3000')
-    process.env.PORT = '3000'
+// Validación estricta de variables requeridas
+const validateRequiredEnv = () => {
+  const required = [
+    { key: 'DB_HOST', label: 'DB_HOST' },
+    { key: 'DB_USER', label: 'DB_USER' },
+    { key: 'DB_PASSWORD', label: 'DB_PASSWORD' },
+    { key: 'DB_NAME', label: 'DB_NAME' }
+  ]
+  for (const { key, label } of required) {
+    if (!process.env[key]) {
+      console.warn(`WARN: ${label} no configurado — se usará valor vacío`)
+      process.env[key] = ''
+    }
   }
 }
 
-// Establecer valores por defecto si estamos en producción
-if (process.env.NODE_ENV === 'production') {
-  setDefaultsIfMissing()
-}
+validateRequiredEnv()
 
 // este es un objeto que guarda nuestas variables de entorno para utilizarlas en nuestro proyecto
 export const envs = {
@@ -107,6 +91,10 @@ export const envs = {
   validate () {
     // Validar versión de Node.js
     validateNodeVersion()
+    // Validar que SECRET_JWT_KEY tenga al menos 32 caracteres
+    if (!process.env.SECRET_JWT_KEY || process.env.SECRET_JWT_KEY.length < 32) {
+      throw new Error('FATAL: SECRET_JWT_KEY debe tener al menos 32 caracteres')
+    }
   }
 }
 

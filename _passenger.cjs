@@ -38,10 +38,7 @@ async function loadModule () {
     verifyBundle()
 
     // Configurar variables de entorno
-    process.env = {
-      ...process.env,
-      ...PLESK_CONFIG
-    }
+    Object.assign(process.env, PLESK_CONFIG)
 
     // Cargar aplicación
     await import('./dist/bundle.mjs')

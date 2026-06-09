@@ -1,5 +1,7 @@
 import jwt from 'jsonwebtoken'
+import { createHash } from 'crypto'
 import { envs } from '../../config/env.mjs'
+import { TokenBlacklist } from '../../schema/token_blacklist.js'
 import logger from '../../utils/logger.js'
 
 export class CommonPageController {
@@ -56,6 +58,19 @@ export class CommonPageController {
   // cerras sesion
   logout = async (req, res) => {
     try {
+      const token = req.cookies.access_token
+      if (token) {
+        try {
+          const decoded = jwt.verify(token, envs.SECRET_JWT_KEY)
+          const tokenHash = createHash('sha256').update(token).digest('hex')
+          await TokenBlacklist.create({
+            token_hash: tokenHash,
+            expires_at: new Date(decoded.exp * 1000)
+          })
+        } catch (e) {
+          // Token ya inválido, no es necesario blacklistear
+        }
+      }
       res.clearCookie('access_token')
       return res.redirect('/')
     } catch (error) {

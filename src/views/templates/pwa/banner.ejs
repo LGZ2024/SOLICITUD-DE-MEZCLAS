@@ -5,8 +5,8 @@
             <span class="push-banner-text" id="pushPermissionText">Actívalas para recibir avisos.</span>
         </div>
         <button type="button" id="enablePushBtn">Activar notificaciones</button>
-        <button type="button" class="btn-close"
-            onclick="document.getElementById('pushPermissionBanner').classList.add('d-none')">&times;</button>
+        <button type="button" class="banner-close-btn"
+            onclick="var b=document.getElementById('pushPermissionBanner'); b.style.display='none'; b.classList.add('d-none'); try { localStorage.setItem('push_banner_dismissed', 'true') } catch(e) {}">Cerrar</button>
     </div>
 </div>
 
@@ -24,6 +24,7 @@
                 // Función básica de banner si app.js no carga
                 function showBasicBanner() {
                     try {
+                        if (localStorage.getItem('push_banner_dismissed') === 'true') return
                         var permission = Notification.permission
                         if (permission === 'default') {
                             banner.classList.remove('d-none')
@@ -48,6 +49,7 @@
 
                 function checkSubscriptionFromAppJS() {
                     try {
+                        if (localStorage.getItem('push_banner_dismissed') === 'true') return
                         if (!('PushManager' in window)) {
                             console.warn('[PWA-BANNER] PushManager no soportado en este navegador')
                             setTimeout(() => {

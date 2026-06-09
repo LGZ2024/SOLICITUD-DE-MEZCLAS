@@ -97,6 +97,15 @@ const usuarioConfig = {
         msg: 'La variedad debe tener entre 0 y 50 caracteres'
       }
     }
+  },
+  failed_attempts: {
+    type: DataTypes.INTEGER,
+    allowNull: true,
+    defaultValue: 0
+  },
+  lockout_until: {
+    type: DataTypes.DATE,
+    allowNull: true
   }
 }
 

@@ -1,6 +1,20 @@
 import jwt from 'jsonwebtoken'
+import { createHash } from 'crypto'
 import { envs } from '../config/env.mjs'
+import { TokenBlacklist } from '../schema/token_blacklist.js'
+import { Op } from 'sequelize'
 import { tieneAccesoASistema, tienePermiso, tieneAccesoARancho } from '../utils/authHelper.js'
+
+const isTokenRevoked = async (token) => {
+  const tokenHash = createHash('sha256').update(token).digest('hex')
+  const found = await TokenBlacklist.findOne({
+    where: {
+      token_hash: tokenHash,
+      expires_at: { [Op.gt]: new Date() }
+    }
+  })
+  return !!found
+}
 
 const authenticate = async (req, res, next) => {
   const token = req.cookies.access_token
@@ -12,6 +26,11 @@ const authenticate = async (req, res, next) => {
     if (!token) {
       if (isApiRoute) return res.status(401).json({ message: 'No se ha iniciado sesión' })
       return res.status(403).render('errorSesion', { codeError: 403, title: '403 - token no proveeido', errorMsg: 'No se ha iniciado sesion' })
+    }
+    // Verificar si el token está revocado
+    if (await isTokenRevoked(token)) {
+      if (isApiRoute) return res.status(401).json({ message: 'Sesión expirada' })
+      return res.status(401).render('errorSesion', { codeError: 401, title: '401 - Sesion Expirada', errorMsg: 'Su sesión ha sido cerrada' })
     }
     // Verificamos token
     decoded = await verifyToken(token)

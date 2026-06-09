@@ -23,19 +23,8 @@
 <meta name="apple-mobile-web-app-title" content="Solicitudes Almacen">
 <meta name="apple-touch-fullscreen" content="yes">
 
-<!-- Splash screens para iOS -->
-<link rel="apple-touch-startup-image" href="/images/splash/apple-splash-2048-2732.png"
-    media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
-<link rel="apple-touch-startup-image" href="/images/splash/apple-splash-1668-2388.png"
-    media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
-<link rel="apple-touch-startup-image" href="/images/splash/apple-splash-1536-2048.png"
-    media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
-<link rel="apple-touch-startup-image" href="/images/splash/apple-splash-1125-2436.png"
-    media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
-<link rel="apple-touch-startup-image" href="/images/splash/apple-splash-828-1792.png"
-    media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
-
 <!-- Otros metadatos -->
+<meta name="csrf-token" content="<%= csrfToken %>">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="msapplication-tap-highlight" content="no">
@@ -49,13 +38,13 @@
 <!-- Estilos y scripts globales -->
 <link rel="stylesheet" href="/css/pwa.css">
 <script src="/js/debug.js" nonce="<%= nonce %>"></script>
+<script src="/js/csrf-interceptor.js" nonce="<%= nonce %>" defer></script>
 <% if (!process.env.DISABLE_PWA) { %>
 <script type="module" src="/js/app.js" nonce="<%= nonce %>"></script>
 <% } %>
+<% if (!process.env.DISABLE_PWA) { %>
 <script src="/js/session-manager.js" defer nonce="<%= nonce %>"></script>
 <script src="/js/session-persistence.js" defer nonce="<%= nonce %>"></script>
-<% if (!process.env.DISABLE_PWA) { %>
-<script src="/js/sw-updates.js" defer nonce="<%= nonce %>"></script>
 <% } %>
 <script src="/js/pwa-ui.js" defer nonce="<%= nonce %>"></script>
 <script nonce="<%= nonce %>">

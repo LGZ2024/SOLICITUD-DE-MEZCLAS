@@ -35,7 +35,9 @@
     "security:check": "npm audit --json",
     "install:prod": "npm ci --only=production",
     "install:dev": "npm ci",
-    "migrate": "node scripts/migrate-usuarios-permisos.mjs"
+    "migrate": "node scripts/migrations/run.mjs",
+    "backup": "node scripts/backup-db.mjs",
+    "migrate:usuarios": "node scripts/migrate-usuarios-permisos.mjs"
   },
   "jest": {
     "testEnvironment": "node",
@@ -91,6 +93,7 @@
     "cookie-parser": "1.4.7",
     "cors": "2.8.5",
     "cross-env": "7.0.3",
+    "csrf-csrf": "4.0.3",
     "date-fns": "4.1.0",
     "dotenv": "16.4.5",
     "ejs": "3.1.10",

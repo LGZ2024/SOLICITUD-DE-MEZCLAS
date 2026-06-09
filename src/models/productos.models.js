@@ -2,6 +2,7 @@ import logger from '../utils/logger.js'
 import { Productos } from '../schema/productos.js'
 import { NotFoundError, ValidationError, DatabaseError, CustomError } from '../utils/CustomError.js'
 import { DbHelper } from '../utils/dbHelper.js'
+import { sanitizeFields } from '../utils/sanitizeFields.js'
 import { Op } from 'sequelize'
 export class ProductosModel {
   // uso
@@ -89,7 +90,7 @@ export class ProductosModel {
           throw new ValidationError(`Ya existe un producto con el mismo ${duplicateField}`)
         }
 
-        await Productos.create(datos, { transaction })
+        await Productos.create(sanitizeFields(datos, ['id_sap', 'nombre', 'descripcion', 'unidad_medida']), { transaction })
 
         return { message: 'Entrada registrada correctamente' }
       } catch (error) {

@@ -10,6 +10,7 @@ import { TipoAplicacion } from '../schema/tipo_aplicacion.js'
 import { MetodoAplicacion } from '../schema/metodo_aplicacion.js'
 
 import { NotFoundError, ValidationError, DatabaseError } from '../utils/CustomError.js'
+import { sanitizeFields } from '../utils/sanitizeFields.js'
 
 export class CatalogoModel {
   // funciones para agregar
@@ -20,7 +21,7 @@ export class CatalogoModel {
           throw new ValidationError('Datos para la operación son requeridos')
         }
 
-        await Empresas.create(datos, { transaction })
+        await Empresas.create(sanitizeFields(datos, ['razon_social', 'nombre_comercial', 'rfc', 'status']), { transaction })
 
         return { message: 'Empresa registrada correctamente' }
       } catch (error) {
@@ -40,7 +41,7 @@ export class CatalogoModel {
           throw new ValidationError('Datos para la operación son requeridos')
         }
 
-        await Departamentos.create(datos, { transaction })
+        await Departamentos.create(sanitizeFields(datos, ['departamento', 'status']), { transaction })
 
         return { message: 'Departamento registrado correctamente' }
       } catch (error) {
@@ -60,7 +61,7 @@ export class CatalogoModel {
           throw new ValidationError('Datos para la operación son requeridos')
         }
 
-        await Roles.create(datos, { transaction })
+        await Roles.create(sanitizeFields(datos, ['rol', 'status']), { transaction })
 
         return { message: 'Rol registrado correctamente' }
       } catch (error) {
@@ -80,7 +81,7 @@ export class CatalogoModel {
           throw new ValidationError('Datos para la operación son requeridos')
         }
 
-        await Ranchos.create(datos, { transaction })
+        await Ranchos.create(sanitizeFields(datos, ['rancho', 'status']), { transaction })
 
         return { message: 'Rancho registrado correctamente' }
       } catch (error) {
@@ -100,7 +101,7 @@ export class CatalogoModel {
           throw new ValidationError('Datos para la operación son requeridos')
         }
 
-        await Temporada.create(datos, { transaction })
+        await Temporada.create(sanitizeFields(datos, ['temporada', 'status']), { transaction })
 
         return { message: 'Temporada registrada correctamente' }
       } catch (error) {
@@ -120,7 +121,7 @@ export class CatalogoModel {
           throw new ValidationError('Datos para la operación son requeridos')
         }
 
-        await Presentacion.create(datos, { transaction })
+        await Presentacion.create(sanitizeFields(datos, ['presentacion', 'status']), { transaction })
 
         return { message: 'Presentacion registrada correctamente' }
       } catch (error) {
@@ -139,7 +140,7 @@ export class CatalogoModel {
         if (!datos) {
           throw new ValidationError('Datos para la operación son requeridos')
         }
-        await Aplicaciones.create(datos, { transaction })
+        await Aplicaciones.create(sanitizeFields(datos, ['aplicacion', 'status', 'id_tipo_aplicacion']), { transaction })
         return { message: 'Aplicacion registrada correctamente' }
       } catch (error) {
         logger.error('Error al registrar aplicacion:', {
@@ -157,7 +158,7 @@ export class CatalogoModel {
         if (!datos) {
           throw new ValidationError('Datos para la operación son requeridos')
         }
-        await TipoAplicacion.create(datos, { transaction })
+        await TipoAplicacion.create(sanitizeFields(datos, ['tipo_aplicacion', 'status']), { transaction })
         return { message: 'TipoAplicacion registrada correctamente' }
       } catch (error) {
         logger.error('Error al registrar tipoAplicacion:', {
@@ -175,7 +176,7 @@ export class CatalogoModel {
         if (!datos) {
           throw new ValidationError('Datos para la operación son requeridos')
         }
-        await MetodoAplicacion.create(datos, { transaction })
+        await MetodoAplicacion.create(sanitizeFields(datos, ['metodo', 'status']), { transaction })
         return { message: 'MetodoAplicacion registrada correctamente' }
       } catch (error) {
         logger.error('Error al registrar metodoAplicacion:', {

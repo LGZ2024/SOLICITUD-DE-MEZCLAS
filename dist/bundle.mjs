@@ -3,27 +3,28 @@ import * as __WEBPACK_EXTERNAL_MODULE_body_parser_496b7721__ from "body-parser";
 import * as __WEBPACK_EXTERNAL_MODULE_compression__ from "compression";
 import * as __WEBPACK_EXTERNAL_MODULE_cookie_parser_591162dd__ from "cookie-parser";
 import * as __WEBPACK_EXTERNAL_MODULE_crypto__ from "crypto";
+import * as __WEBPACK_EXTERNAL_MODULE_csrf_csrf_2f36c25c__ from "csrf-csrf";
 import * as __WEBPACK_EXTERNAL_MODULE_date_fns_f4130be9__ from "date-fns";
 import * as __WEBPACK_EXTERNAL_MODULE_dotenv__ from "dotenv";
 import * as __WEBPACK_EXTERNAL_MODULE_ejs__ from "ejs";
 import * as __WEBPACK_EXTERNAL_MODULE_exceljs__ from "exceljs";
 import * as __WEBPACK_EXTERNAL_MODULE_express__ from "express";
 import * as __WEBPACK_EXTERNAL_MODULE_fs__ from "fs";
+import * as __WEBPACK_EXTERNAL_MODULE_fs_promises_f8dae9d1__ from "fs/promises";
 import * as __WEBPACK_EXTERNAL_MODULE_helmet__ from "helmet";
 import * as __WEBPACK_EXTERNAL_MODULE_jsonwebtoken__ from "jsonwebtoken";
 import * as __WEBPACK_EXTERNAL_MODULE_node_cron_63232134__ from "node-cron";
 import * as __WEBPACK_EXTERNAL_MODULE_path__ from "path";
 import * as __WEBPACK_EXTERNAL_MODULE_sequelize__ from "sequelize";
 import * as __WEBPACK_EXTERNAL_MODULE_swagger_ui_express_613ebf08__ from "swagger-ui-express";
+import * as __WEBPACK_EXTERNAL_MODULE_url__ from "url";
 import * as __WEBPACK_EXTERNAL_MODULE_web_push_91d280f0__ from "web-push";
-import { fileURLToPath as __WEBPACK_EXTERNAL_MODULE_url_fileURLToPath__ } from "url";
 import { default as __WEBPACK_EXTERNAL_MODULE_nodemailer_default__ } from "nodemailer";
 import { default as __WEBPACK_EXTERNAL_MODULE_cors_default__ } from "cors";
 import { default as __WEBPACK_EXTERNAL_MODULE_express_rate_limit_c965cf1c_default__ } from "express-rate-limit";
 import { default as __WEBPACK_EXTERNAL_MODULE_multer_default__ } from "multer";
 import { default as __WEBPACK_EXTERNAL_MODULE_pdfkit_default__ } from "pdfkit";
 import { v4 as __WEBPACK_EXTERNAL_MODULE_uuid_v4__ } from "uuid";
-import { writeFile as __WEBPACK_EXTERNAL_MODULE_fs_promises_f8dae9d1_writeFile__ } from "fs/promises";
 import { default as __WEBPACK_EXTERNAL_MODULE_winston_default__ } from "winston";
 import "winston-daily-rotate-file";
 import { default as __WEBPACK_EXTERNAL_MODULE_chalk_default__ } from "chalk";
@@ -81,7 +82,18 @@ var x = (y) => {
 	var x = {}; __webpack_require__.d(x, y); return x
 } 
 var y = (x) => (() => (x))
-module.exports = x({ ["default"]: () => (__WEBPACK_EXTERNAL_MODULE_crypto__["default"]) });
+module.exports = x({ ["createHash"]: () => (__WEBPACK_EXTERNAL_MODULE_crypto__.createHash), ["default"]: () => (__WEBPACK_EXTERNAL_MODULE_crypto__["default"]) });
+
+/***/ },
+
+/***/ 8205
+(module, __unused_webpack_exports, __webpack_require__) {
+
+var x = (y) => {
+	var x = {}; __webpack_require__.d(x, y); return x
+} 
+var y = (x) => (() => (x))
+module.exports = x({ ["doubleCsrf"]: () => (__WEBPACK_EXTERNAL_MODULE_csrf_csrf_2f36c25c__.doubleCsrf) });
 
 /***/ },
 
@@ -151,6 +163,17 @@ module.exports = x({ ["default"]: () => (__WEBPACK_EXTERNAL_MODULE_fs__["default
 
 /***/ },
 
+/***/ 7932
+(module, __unused_webpack_exports, __webpack_require__) {
+
+var x = (y) => {
+	var x = {}; __webpack_require__.d(x, y); return x
+} 
+var y = (x) => (() => (x))
+module.exports = x({ ["open"]: () => (__WEBPACK_EXTERNAL_MODULE_fs_promises_f8dae9d1__.open), ["unlink"]: () => (__WEBPACK_EXTERNAL_MODULE_fs_promises_f8dae9d1__.unlink), ["writeFile"]: () => (__WEBPACK_EXTERNAL_MODULE_fs_promises_f8dae9d1__.writeFile) });
+
+/***/ },
+
 /***/ 7979
 (module, __unused_webpack_exports, __webpack_require__) {
 
@@ -191,7 +214,7 @@ var x = (y) => {
 	var x = {}; __webpack_require__.d(x, y); return x
 } 
 var y = (x) => (() => (x))
-module.exports = x({ ["default"]: () => (__WEBPACK_EXTERNAL_MODULE_path__["default"]), ["dirname"]: () => (__WEBPACK_EXTERNAL_MODULE_path__.dirname), ["join"]: () => (__WEBPACK_EXTERNAL_MODULE_path__.join) });
+module.exports = x({ ["basename"]: () => (__WEBPACK_EXTERNAL_MODULE_path__.basename), ["default"]: () => (__WEBPACK_EXTERNAL_MODULE_path__["default"]), ["dirname"]: () => (__WEBPACK_EXTERNAL_MODULE_path__.dirname), ["join"]: () => (__WEBPACK_EXTERNAL_MODULE_path__.join), ["resolve"]: () => (__WEBPACK_EXTERNAL_MODULE_path__.resolve) });
 
 /***/ },
 
@@ -214,6 +237,17 @@ var x = (y) => {
 } 
 var y = (x) => (() => (x))
 module.exports = x({ ["default"]: () => (__WEBPACK_EXTERNAL_MODULE_swagger_ui_express_613ebf08__["default"]) });
+
+/***/ },
+
+/***/ 6887
+(module, __unused_webpack_exports, __webpack_require__) {
+
+var x = (y) => {
+	var x = {}; __webpack_require__.d(x, y); return x
+} 
+var y = (x) => (() => (x))
+module.exports = x({ ["fileURLToPath"]: () => (__WEBPACK_EXTERNAL_MODULE_url__.fileURLToPath) });
 
 /***/ },
 
@@ -281,9 +315,11 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9097);
 /* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(3014);
 /* harmony import */ var _deploy_config_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(777);
-/* harmony import */ var _services_scheduler_service_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(4003);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_server_server_mjs__WEBPACK_IMPORTED_MODULE_0__, _services_scheduler_service_js__WEBPACK_IMPORTED_MODULE_4__]);
-([_server_server_mjs__WEBPACK_IMPORTED_MODULE_0__, _services_scheduler_service_js__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(9815);
+/* harmony import */ var _services_scheduler_service_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(4003);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_server_server_mjs__WEBPACK_IMPORTED_MODULE_0__, _db_db_js__WEBPACK_IMPORTED_MODULE_4__, _services_scheduler_service_js__WEBPACK_IMPORTED_MODULE_5__]);
+([_server_server_mjs__WEBPACK_IMPORTED_MODULE_0__, _db_db_js__WEBPACK_IMPORTED_MODULE_4__, _services_scheduler_service_js__WEBPACK_IMPORTED_MODULE_5__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -297,17 +333,40 @@ const config = {
 async function bootstrap() {
   try {
     // Iniciar Scheduler
-    _services_scheduler_service_js__WEBPACK_IMPORTED_MODULE_4__/* .SchedulerService */ .P.init();
+    _services_scheduler_service_js__WEBPACK_IMPORTED_MODULE_5__/* .SchedulerService */ .P.init();
     _utils_logger_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.info('Iniciando aplicación', {
       environment: env,
       nodeVersion: process.version,
       port: _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__/* .envs */ .D.PORT
     });
-    await (0,_server_server_mjs__WEBPACK_IMPORTED_MODULE_0__/* .startServer */ .U)({
+    const server = await (0,_server_server_mjs__WEBPACK_IMPORTED_MODULE_0__/* .startServer */ .U)({
       PORT: _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__/* .envs */ .D.PORT,
       MODE: _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__/* .envs */ .D.MODE,
       config
     });
+    function gracefulShutdown(signal) {
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.info(`Recibida señal ${signal}, iniciando shutdown graceful...`);
+      if (server) {
+        server.close(() => {
+          _utils_logger_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.info('Servidor HTTP cerrado');
+          _db_db_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.close().then(() => {
+            _utils_logger_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.info('Conexión DB cerrada');
+            process.exit(0);
+          }).catch(err => {
+            _utils_logger_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.error('Error cerrando DB', {
+              error: err.message
+            });
+            process.exit(1);
+          });
+        });
+        setTimeout(() => {
+          _utils_logger_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.error('Shutdown forzado por timeout');
+          process.exit(1);
+        }, 10000);
+      }
+    }
+    process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+    process.on('SIGINT', () => gracefulShutdown('SIGINT'));
     _utils_logger_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.info('✅ Servidor iniciado correctamente', {
       port: _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__/* .envs */ .D.PORT,
       mode: _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__/* .envs */ .D.MODE
@@ -329,6 +388,7 @@ process.on('unhandledRejection', (reason, promise) => {
     reason,
     promise
   });
+  process.exit(1);
 });
 process.on('uncaughtException', error => {
   _utils_logger_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.error('Uncaught Exception', {
@@ -402,34 +462,32 @@ const loadEnvVars = () => {
 // Cargar variables de entorno
 loadEnvVars();
 
-// Valores por defecto para producción si las variables no están configuradas
-const setDefaultsIfMissing = () => {
-  if (!process.env.DB_HOST) {
-    console.warn('⚠️ DB_HOST no configurado, usando localhost');
-    process.env.DB_HOST = 'localhost';
-  }
-  if (!process.env.DB_USER) {
-    console.warn('⚠️ DB_USER no configurado, usando root');
-    process.env.DB_USER = 'root';
-  }
-  if (!process.env.DB_PASSWORD) {
-    console.warn('⚠️ DB_PASSWORD no configurado, usando vacío');
-    process.env.DB_PASSWORD = '';
-  }
-  if (!process.env.DB_NAME) {
-    console.warn('⚠️ DB_NAME no configurado, usando mezclaslg');
-    process.env.DB_NAME = 'mezclaslg';
-  }
-  if (!process.env.PORT) {
-    console.warn('⚠️ PORT no configurado, usando 3000');
-    process.env.PORT = '3000';
+// Validación estricta de variables requeridas
+const validateRequiredEnv = () => {
+  const required = [{
+    key: 'DB_HOST',
+    label: 'DB_HOST'
+  }, {
+    key: 'DB_USER',
+    label: 'DB_USER'
+  }, {
+    key: 'DB_PASSWORD',
+    label: 'DB_PASSWORD'
+  }, {
+    key: 'DB_NAME',
+    label: 'DB_NAME'
+  }];
+  for (const {
+    key,
+    label
+  } of required) {
+    if (!process.env[key]) {
+      console.warn(`WARN: ${label} no configurado — se usará valor vacío`);
+      process.env[key] = '';
+    }
   }
 };
-
-// Establecer valores por defecto si estamos en producción
-if (true) {
-  setDefaultsIfMissing();
-}
+validateRequiredEnv();
 
 // este es un objeto que guarda nuestas variables de entorno para utilizarlas en nuestro proyecto
 const envs = {
@@ -457,6 +515,10 @@ const envs = {
   validate() {
     // Validar versión de Node.js
     validateNodeVersion();
+    // Validar que SECRET_JWT_KEY tenga al menos 32 caracteres
+    if (!process.env.SECRET_JWT_KEY || process.env.SECRET_JWT_KEY.length < 32) {
+      throw new Error('FATAL: SECRET_JWT_KEY debe tener al menos 32 caracteres');
+    }
   }
 };
 
@@ -729,7 +791,7 @@ const crearExcel = async parametros => {
           column.width = maxLength + 2; // Añadir un poco de espacio extra
         });
       } catch (error) {
-        console.error(`Error al procesar solicitud ${idSolicitud}:`, error);
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error(`Error al procesar solicitud ${idSolicitud}:`, error);
         const hojaError = workbook.addWorksheet(`Error ${idSolicitud}`);
         hojaError.addRow(['Error al obtener productos para esta solicitud.']);
       }
@@ -894,7 +956,6 @@ const reporteSolicitud = async parametros => {
     }
   };
   // varialbles globales
-  let variedades;
   let filtrados = [];
   try {
     // Extraer los datos correctamente
@@ -914,16 +975,16 @@ const reporteSolicitud = async parametros => {
     try {
       // Crear una hoja para esta solicitud
       const hojaGeneral = workbook.addWorksheet('Datos Generales');
-      // obtenemos datos de la variedad
       for (const dato of datos) {
-        if (dato.variedad.split(',').length > 1) {
+        const id = dato.id_solicitud ? dato.id_solicitud : dato.id;
+        const variedadMultiple = dato.variedad.split(',').length > 1;
+        const [variedadesData, datosF, productos] = await Promise.all([variedadMultiple ? obtenerVariedades(dato.id) : Promise.resolve(null), !variedadMultiple ? obtenerDatosSolicitud(id) : Promise.resolve(null), obtenerProductosPorSolicitud(id)]);
+        if (variedadMultiple) {
           // Obtener variedades
-          variedades = await obtenerVariedades(dato.id);
-          // console.log('Variedades obtenidas:', variedades)
 
           // Agregar nombres de variedades a la cabecera
-          if (variedades && variedades.length > 0) {
-            for (const variedad of variedades) {
+          if (variedadesData && variedadesData.length > 0) {
+            for (const variedad of variedadesData) {
               const variedadSplit = variedad.variedad.split(',');
               const porcentajeSplit = variedad.porcentajes.split(',');
               // Filtrar ambos arrays en paralelo
@@ -952,12 +1013,12 @@ const reporteSolicitud = async parametros => {
         } else {
           cabecera.push(dato.variedad);
         }
-        if (dato.variedad.split(',').length > 1) {
+        if (variedadMultiple) {
           hojaGeneral.addRow(['Datos Generales Fertilizantes']).eachCell(cell => {
             cell.style = headerStyle;
           }); // Encabezado de la hoja
 
-          hojaGeneral.addRow(['ID Solicitud', dato.id_solicitud ? dato.id_solicitud : dato.id]).eachCell(cell => {
+          hojaGeneral.addRow(['ID Solicitud', id]).eachCell(cell => {
             cell.style = cellStyle;
           });
           hojaGeneral.addRow(['Solicita', dato.usuario]).eachCell(cell => {
@@ -991,10 +1052,6 @@ const reporteSolicitud = async parametros => {
           hojaGeneral.addRow(['Datos Generales Mezclas']).eachCell(cell => {
             cell.style = headerStyle;
           }); // Encabezado de la hoja
-
-          // obtenemos datos faltantes de la solicitud
-          const datosF = await obtenerDatosSolicitud(dato.id_solicitud ? dato.id_solicitud : dato.id);
-          // console.log('Datos de la solicitud:', datosF)
 
           hojaGeneral.addRow(['ID Solicitud', dato.id_solicitud ? dato.idSolicitud : dato.id]).eachCell(cell => {
             cell.style = cellStyle;
@@ -1051,10 +1108,6 @@ const reporteSolicitud = async parametros => {
         cabecera = ['id_sap', 'Productos', 'Unidad', 'Cantidad Solicitada'];
         porcentaje = ['', '', ''];
 
-        // Obtener productos de la base de datos
-        const productos = await obtenerProductosPorSolicitud(dato.id_solicitud ? dato.id_solicitud : dato.id);
-        // console.log('Productos obtenidos:', productos)
-
         // Crear el arreglo de datos
         const data = [];
         if (productos && productos.length > 0) {
@@ -1062,8 +1115,8 @@ const reporteSolicitud = async parametros => {
             const fila = [producto.id_sap, producto.nombre, producto.unidad_medida, producto.cantidad];
 
             // Calcular porcentajes de variedades
-            if (dato.variedad.split(',').length > 1) {
-              if (variedades && variedades.length > 0) {
+            if (variedadMultiple) {
+              if (variedadesData && variedadesData.length > 0) {
                 for (const variedad of filtrados) {
                   const variedadSplit = variedad.porcentajes.split(',');
                   for (const item of variedadSplit) {
@@ -1140,7 +1193,6 @@ const reporteSolicitud = async parametros => {
   }
 };
 const reporteSolicitudV2 = async parametros => {
-  // console.log(parametros)
   // Definir estilos
   const headerStyle = {
     font: {
@@ -1201,14 +1253,11 @@ const reporteSolicitudV2 = async parametros => {
     }
   };
   // varialbles globales
-  let variedades;
   const dataMescla = [];
   // const dataFertilizante = []
   try {
     // Extraer los datos correctamente
     const datos = Array.isArray(parametros) ? parametros : parametros.datos || [];
-
-    // console.log('Datos a procesar:', datos)
 
     // Crear un nuevo libro de Excel
     const workbook = new exceljs__WEBPACK_IMPORTED_MODULE_0__["default"].Workbook();
@@ -1221,16 +1270,13 @@ const reporteSolicitudV2 = async parametros => {
       hojaGeneral.addRow(cabeceraMezclas).eachCell(cell => {
         cell.style = headerStyle;
       });
-
-      // obtenemos datos de la variedad
       for (const dato of datos) {
-        const datosF = await obtenerDatosSolicitud(dato.id_solicitud ? dato.id_solicitud : dato.id);
-        const productos = await obtenerProductosPorSolicitud(dato.id_solicitud ? dato.id_solicitud : dato.id);
-        // console.log('Productos obtenidos:', productos)
+        const id = dato.id_solicitud ? dato.id_solicitud : dato.id;
+        const variedadMultiple = dato.variedad.split(',').length > 1;
+        const [datosF, productos] = await Promise.all([obtenerDatosSolicitud(id), obtenerProductosPorSolicitud(id)]);
+        const variedades = variedadMultiple ? await obtenerPorcentajes(id) : null;
         // Crear el arreglo de datos
-        if (dato.variedad.split(',').length > 1) {
-          variedades = await obtenerPorcentajes(dato.id_solicitud ? dato.id_solicitud : dato.id);
-          // console.log('Variedades obtenidas:', variedades)
+        if (variedadMultiple) {
           if (variedades && variedades.length > 0) {
             for (const variedad of variedades) {
               const porcentajeSplit = variedad.dataValues.porcentajes.split(',');
@@ -1242,12 +1288,12 @@ const reporteSolicitudV2 = async parametros => {
                     dataMescla.push(fila);
                   }
                 } else {
-                  console.error('No se encontraron productos o la estructura es incorrecta');
+                  _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('No se encontraron productos o la estructura es incorrecta');
                 }
               }
             }
           } else {
-            console.error('No se encontraron productos o la estructura es incorrecta');
+            _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('No se encontraron productos o la estructura es incorrecta');
           }
         } else {
           for (const producto of productos) {
@@ -1270,7 +1316,7 @@ const reporteSolicitudV2 = async parametros => {
         column.width = maxLength + 2; // Añadir un poco de espacio extra
       });
     } catch (error) {
-      console.error('Error al procesar solicitud:', error);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error al procesar solicitud:', error);
       const hojaError = workbook.addWorksheet('Error');
       hojaError.addRow(['Error al obtener productos para esta solicitud.']);
     }
@@ -1278,7 +1324,7 @@ const reporteSolicitudV2 = async parametros => {
     // Retornar el buffer del archivo Excel
     return await workbook.xlsx.writeBuffer();
   } catch (error) {
-    console.error('Error general al generar Excel:', error);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error general al generar Excel:', error);
     throw error;
   }
 };
@@ -1371,7 +1417,6 @@ const crearSolicitud = async parametros => {
     const descripcion = parametros.descripcion;
     const intervalo = parametros.intervalo || 0;
     const varie = variedad.split(',');
-    // console.log(varie)
     try {
       // Crear una hoja para esta solicitud
       const hojaGeneral = workbook.addWorksheet('Datos Generales');
@@ -1537,7 +1582,7 @@ const crearSolicitud = async parametros => {
     // Retornar el buffer del archivo Excel
     return await workbook.xlsx.writeBuffer();
   } catch (error) {
-    console.error('Error general al generar Excel:', error);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.error('Error general al generar Excel:', error);
     throw error;
   }
 };
@@ -1894,29 +1939,23 @@ const loggerConfig = {
 
 /***/ },
 
-/***/ 1566
+/***/ 8165
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  f: () => (/* binding */ paths)
-});
-
-;// external "url"
-
-// EXTERNAL MODULE: external "path"
-var external_path_ = __webpack_require__(2521);
-;// ./src/config/paths.js
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   f: () => (/* binding */ paths)
+/* harmony export */ });
+/* harmony import */ var url__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(6887);
+/* harmony import */ var path__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(2521);
 
 
-const paths_filename = __WEBPACK_EXTERNAL_MODULE_url_fileURLToPath__("file:///C:/Users/ZARAGOZA051/Desktop/LGZ2024/src/config/paths.js");
-const paths_dirname = (0,external_path_.dirname)(paths_filename);
+const __filename = (0,url__WEBPACK_IMPORTED_MODULE_0__.fileURLToPath)("file:///C:/Users/ZARAGOZA051/Desktop/LGZ2024/src/config/paths.js");
+const __dirname = (0,path__WEBPACK_IMPORTED_MODULE_1__.dirname)(__filename);
 const paths = {
-  root: (0,external_path_.join)(paths_dirname, '..'),
-  views: (0,external_path_.join)(paths_dirname, '..', 'views'),
-  public: (0,external_path_.join)(paths_dirname, '..', '..', 'public'),
-  uploads: (0,external_path_.join)(paths_dirname, '..', 'uploads')
+  root: (0,path__WEBPACK_IMPORTED_MODULE_1__.join)(__dirname, '..'),
+  views: (0,path__WEBPACK_IMPORTED_MODULE_1__.join)(__dirname, '..', 'views'),
+  public: (0,path__WEBPACK_IMPORTED_MODULE_1__.join)(__dirname, '..', '..', 'public'),
+  uploads: (0,path__WEBPACK_IMPORTED_MODULE_1__.join)(__dirname, '..', 'uploads')
 };
 
 /***/ },
@@ -2051,6 +2090,9 @@ const enviarCorreo = async params => {
     usuario = {},
     data = {}
   } = params;
+  // Definir constantes de desarrollo
+  const DEV_EMAIL = 'zaragoza051@lgfrutas.com.mx';
+  const PRODUCTION_MODE = 'production';
 
   // Validar datos requeridos según el tipo
   validateEmailData(type, params);
@@ -2066,8 +2108,8 @@ const enviarCorreo = async params => {
       from: '"Grupo LG" <mezclas.rancho@portalrancho.com.mx>',
       subject: `Actualización de Solicitud - ${solicitudId}`,
       html: `<body style="font-family: Arial, sans-serif;line-height: 1.6;color: #333;max-width: 600px;margin: 0 auto;padding: 20px;">
-            <div style="background-color: #4CAF50;color: white;text-align: center;padding: 20px;">
-                <h1>Grupo LG</h1>
+             <div style="background-color: #4CAF50;color: white;text-align: center;padding: 20px;">
+                 <h1>Grupo LG</h1>
             </div>
             <div style="background-color: #f9f9f9;border-radius: 5px;padding: 20px;margin-top: 20px;">
                 <h2>Actualización de Solicitud</h2>
@@ -2079,10 +2121,10 @@ const enviarCorreo = async params => {
                 <h4>Detalles de la Solicitud:</h4>
                 ${getAdditionalDetails(status)}
       
-              <a href="https://mezclas.portalrancho.com.mx/protected/${status}" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Ver Detalles de la Solicitud</a>
+               <a href="https://mezclas.portalrancho.com.mx/protected/${status}" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Ver Detalles de la Solicitud</a>
       
-              <p>Si tiene alguna pregunta o necesita más información, por favor contacte a nuestro equipo de soporte.</p>
-              <p>Atentamente,<br>El equipo de Grupo LG</p>
+               <p>Si tiene alguna pregunta o necesita más información, por favor contacte a nuestro equipo de soporte.</p>
+               <p>Atentamente,<br>El equipo de Grupo LG</p>
           </div>
       </body>`
     },
@@ -2102,7 +2144,7 @@ const enviarCorreo = async params => {
                 <li>Nombre de usuario:<b>${email}</b></li>
                 <li>Contraseña temporal:<b>${password}</b></li>
             </ul>
-            <a href="https://mezclas.portalrancho.com.mx/" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Iniciar Sesión</a>
+             <a href="https://mezclas.portalrancho.com.mx/" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Iniciar Sesión</a>
             <p>Si tienes alguna pregunta o necesitas ayuda, no dudes en contactar a nuestro equipo de soporte.</p>
             <p>¡Gracias por unirte a nosotros!</p>
             <p>Atentamente,<br>El equipo de Grupo LG</p>
@@ -2516,8 +2558,8 @@ const enviarCorreo = async params => {
           </div>
 
           <div style="background-color: #FFFFFF; padding: 15px; border-left: 4px solid #2196F3; margin: 20px 0; overflow-x: auto;">
-            <!-- El contenido HTML de la tabla se inyecta aquí -->
-            ${data.htmlContent}
+             <!-- El contenido HTML de la tabla se inyecta aquí -->
+             ${data.htmlContent}
           </div>
 
           <p style="color: #666; font-size: 0.9em; margin-top: 20px;">
@@ -2537,12 +2579,12 @@ const enviarCorreo = async params => {
     logger/* default */.A.debug('Enviando correo con los siguientes datos:', {
       MODE: env/* envs */.D.MODE,
       type,
-      to: usuario?.email
+      to: env/* envs */.D.MODE !== PRODUCTION_MODE ? DEV_EMAIL : email
     });
     // Configurar el mensaje
     const message = {
       ...template,
-      to: usuario?.email
+      to: env/* envs */.D.MODE !== PRODUCTION_MODE ? DEV_EMAIL : email
     };
     const result = await sendMail(message);
     return {
@@ -2574,15 +2616,15 @@ _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_depende
 class AlmacenController {
   getAlmacenesByUsuario = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_0__/* .asyncHandler */ .L)(async (req, res) => {
     const {
-      idUsuario
-    } = req.params;
+      user
+    } = req.session;
     const logger = req.logger;
     const logContext = {
       operation: 'GET_ALMACENES_BY_USUARIO',
-      idUsuario
+      userId: user?.id
     };
     logger.info('Obteniendo almacenes por usuario', logContext);
-    const almacenes = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.getAlmacenesByUsuario(parseInt(idUsuario));
+    const almacenes = await _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenModel */ .R.getAlmacenesByUsuario(parseInt(user?.id));
     return res.json({
       message: 'Almacenes obtenidos correctamente',
       almacenes
@@ -3207,7 +3249,11 @@ class MezclasController {
       userId: user.id,
       userRole: user.rol,
       id_solocitud: idSolicitud,
-      requestBody: req.body
+      requestBody: {
+        status: req.body.status,
+        tipo: req.body.tipo,
+        totalProductos: req.body.productos?.length
+      }
     };
 
     // Validación inicial
@@ -3574,7 +3620,10 @@ class MezclasController {
       userRole: user.rol,
       username: user.nombre,
       solicitudId: idSolicitud,
-      requestBody: req.body
+      requestBody: {
+        status: req.body.status,
+        tipo: req.body.tipo
+      }
     };
     logger.info('CONFIRM_MEZCLA started', logContext);
     const response = await this.mezclaModel.mezclaConfirmar({
@@ -3828,7 +3877,7 @@ class MezclasController {
       logger,
       rol: user.rol
     });
-    console.log(result);
+    logger.debug(result);
     logger.info('CATALOGO_MEZCLAS COMPLETADO', {
       ...logContext
     });
@@ -4421,53 +4470,58 @@ class AdminPageController {
 /***/ },
 
 /***/ 50
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
 
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   J: () => (/* binding */ CommonPageController)
 /* harmony export */ });
 /* harmony import */ var jsonwebtoken__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(9071);
-/* harmony import */ var _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9097);
+/* harmony import */ var crypto__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(7823);
+/* harmony import */ var _config_env_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9097);
+/* harmony import */ var _schema_token_blacklist_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(2133);
+/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(3014);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_token_blacklist_js__WEBPACK_IMPORTED_MODULE_3__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_schema_token_blacklist_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_async_dependencies_result__[0];
+
+
+
 
 
 class CommonPageController {
   // Página principal - verifica si ya hay sesión activa
   index = async (req, res) => {
     try {
-      console.log('[CommonPageController] Iniciando verificación de sesión');
-      console.log('[CommonPageController] Cookies disponibles:', Object.keys(req.cookies || {}));
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.debug('[CommonPageController] Iniciando verificación de sesión');
       const token = req.cookies.access_token;
-      console.log('[CommonPageController] Token encontrado:', !!token);
 
       // Si hay token, verificarlo y redirigir al inicio
       if (token) {
-        console.log('[CommonPageController] Verificando token...');
         try {
-          const decoded = jsonwebtoken__WEBPACK_IMPORTED_MODULE_0__["default"].verify(token, _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__/* .envs */ .D.SECRET_JWT_KEY);
-          console.log('[CommonPageController] Token decodificado:', decoded);
+          const decoded = jsonwebtoken__WEBPACK_IMPORTED_MODULE_0__["default"].verify(token, _config_env_mjs__WEBPACK_IMPORTED_MODULE_2__/* .envs */ .D.SECRET_JWT_KEY);
           if (decoded && decoded.id) {
-            console.log('[CommonPageController] Usuario válido, redirigiendo al inicio');
+            _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.debug('[CommonPageController] Usuario válido, redirigiendo al inicio');
             return res.redirect('/protected/admin');
           } else {
-            console.log('[CommonPageController] Token sin ID válido');
+            _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.debug('[CommonPageController] Token sin ID válido');
           }
         } catch (jwtError) {
-          console.log('[CommonPageController] Error JWT:', jwtError.message);
+          _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.debug('[CommonPageController] Error JWT:', jwtError.message);
           // Token inválido, limpiar cookie y mostrar login
           res.clearCookie('access_token');
         }
       } else {
-        console.log('[CommonPageController] No hay token, mostrando login');
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.debug('[CommonPageController] No hay token, mostrando login');
       }
 
       // No hay token válido, mostrar página de login
-      console.log('[CommonPageController] Renderizando página de login');
       res.render('main', {
         title: 'Iniciar Sesión - Solicitudes Almacen',
         error: null
       });
     } catch (error) {
-      console.error('[CommonPageController] Error en index:', error);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('[CommonPageController] Error en index:', error);
       res.render('main', {
         title: 'Iniciar Sesión - Solicitudes Almacen',
         error: 'Error al cargar la página'
@@ -4498,16 +4552,31 @@ class CommonPageController {
   // cerras sesion
   logout = async (req, res) => {
     try {
+      const token = req.cookies.access_token;
+      if (token) {
+        try {
+          const decoded = jsonwebtoken__WEBPACK_IMPORTED_MODULE_0__["default"].verify(token, _config_env_mjs__WEBPACK_IMPORTED_MODULE_2__/* .envs */ .D.SECRET_JWT_KEY);
+          const tokenHash = (0,crypto__WEBPACK_IMPORTED_MODULE_1__.createHash)('sha256').update(token).digest('hex');
+          await _schema_token_blacklist_js__WEBPACK_IMPORTED_MODULE_3__/* .TokenBlacklist */ .f.create({
+            token_hash: tokenHash,
+            expires_at: new Date(decoded.exp * 1000)
+          });
+        } catch (e) {
+          // Token ya inválido, no es necesario blacklistear
+        }
+      }
       res.clearCookie('access_token');
-      return res.redirect('/'); // Asegúrate de usar return aquí
+      return res.redirect('/');
     } catch (error) {
-      console.error('Logout error:', error);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('Logout error:', error);
       return res.status(500).json({
         error: 'Internal Server Error'
-      }); // Asegúrate de usar return aquí
+      });
     }
   };
 }
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -5111,12 +5180,7 @@ class UsuarioController {
       const decoded = jsonwebtoken__WEBPACK_IMPORTED_MODULE_3__["default"].verify(token, _config_env_mjs__WEBPACK_IMPORTED_MODULE_4__/* .envs */ .D.SECRET_JWT_KEY);
       if (decoded && decoded.id) {
         return res.json({
-          valid: true,
-          user: {
-            id: decoded.id,
-            nombre: decoded.nombre,
-            rol: decoded.rol
-          }
+          valid: true
         });
       }
       res.json({
@@ -5138,6 +5202,12 @@ class UsuarioController {
     const {
       user
     } = req.session;
+    if (user.rol !== 'master' && user.rol !== 'admin') {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ForbiddenError */ .qQ('No tienes permiso para eliminar usuarios');
+    }
+    if (user.id === parseInt(id)) {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ValidationError */ .yI('No puedes eliminarte a ti mismo');
+    }
     const logContext = {
       operation: 'ELIMINAR USUARIO',
       nombre: user.nombre,
@@ -5192,9 +5262,8 @@ class UsuarioController {
     });
     await (0,_config_smtp_js__WEBPACK_IMPORTED_MODULE_0__/* .enviarCorreo */ .k)({
       email: req.body.email,
-      subject: 'Bienvenido Nuevo Usuario',
-      password: req.body.password
-    }); // si se creo con exito el usuario enviamos correo con la contraseña
+      subject: 'Bienvenido Nuevo Usuario'
+    });
     return res.json({
       message: result.message
     });
@@ -5203,6 +5272,12 @@ class UsuarioController {
     const {
       id
     } = req.params;
+    const {
+      user
+    } = req.session;
+    if (user.rol !== 'master' && user.rol !== 'admin' && user.id !== parseInt(id)) {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ForbiddenError */ .qQ('No tienes permiso para actualizar este usuario');
+    }
     const result = await this.usuarioModel.update({
       id,
       data: req.body
@@ -5229,23 +5304,12 @@ class UsuarioController {
         logContext,
         logger
       });
-
-      // Determinar configuración de cookies según el entorno
-      const isLocalhost = req.hostname === 'localhost' || req.hostname === '127.0.0.1';
       return res.cookie('access_token', result.token, {
         httpOnly: true,
-        // la cookie solo se puede acceder en el servidor
-        secure: !isLocalhost,
-        // HTTPS en producción y túneles, no en localhost
-        sameSite: isLocalhost ? 'lax' : 'none',
-        // 'lax' para localhost, 'none' para túneles
-        maxAge: 60 * 60 * 24 * 30 * 1000,
-        // 30 días en milisegundos
-        expires: new Date(Date.now() + 60 * 60 * 24 * 30 * 1000),
-        // 30 días como fecha explícita
-        path: '/',
-        // disponible en todo el sitio
-        domain: undefined // no especificar dominio para que funcione en cualquier dominio
+        secure: true,
+        sameSite: 'strict',
+        maxAge: 24 * 60 * 60 * 1000,
+        path: '/'
       }).send({
         message: result.message,
         rol: result.rol,
@@ -5305,7 +5369,7 @@ class UsuarioController {
   });
 
   // obtener una empresa
-  getOne = async (req, res) => {
+  getOne = (0,_utils_asyncHandler_js__WEBPACK_IMPORTED_MODULE_1__/* .asyncHandler */ .L)(async (req, res) => {
     const {
       id
     } = req.params;
@@ -5313,7 +5377,7 @@ class UsuarioController {
       id
     });
     return res.json(usuario);
-  };
+  });
 }
 
 /***/ },
@@ -5529,14 +5593,31 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* unused harmony import specifier */ var tieneAccesoARancho;
 /* unused harmony import specifier */ var tienePermiso;
 /* harmony import */ var jsonwebtoken__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(9071);
-/* harmony import */ var _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9097);
-/* harmony import */ var _utils_authHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9648);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_utils_authHelper_js__WEBPACK_IMPORTED_MODULE_2__]);
-var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
-_utils_authHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_async_dependencies_result__[0];
+/* harmony import */ var crypto__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(7823);
+/* harmony import */ var _config_env_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9097);
+/* harmony import */ var _schema_token_blacklist_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(2133);
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(8265);
+/* harmony import */ var _utils_authHelper_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(9648);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_token_blacklist_js__WEBPACK_IMPORTED_MODULE_3__, _utils_authHelper_js__WEBPACK_IMPORTED_MODULE_5__]);
+([_schema_token_blacklist_js__WEBPACK_IMPORTED_MODULE_3__, _utils_authHelper_js__WEBPACK_IMPORTED_MODULE_5__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
 
 
+
+
+
+const isTokenRevoked = async token => {
+  const tokenHash = (0,crypto__WEBPACK_IMPORTED_MODULE_1__.createHash)('sha256').update(token).digest('hex');
+  const found = await _schema_token_blacklist_js__WEBPACK_IMPORTED_MODULE_3__/* .TokenBlacklist */ .f.findOne({
+    where: {
+      token_hash: tokenHash,
+      expires_at: {
+        [sequelize__WEBPACK_IMPORTED_MODULE_4__.Op.gt]: new Date()
+      }
+    }
+  });
+  return !!found;
+};
 const authenticate = async (req, res, next) => {
   const token = req.cookies.access_token;
   const isApiRoute = req.path.startsWith('/api/') || req.originalUrl.includes('/api/');
@@ -5553,6 +5634,17 @@ const authenticate = async (req, res, next) => {
         codeError: 403,
         title: '403 - token no proveeido',
         errorMsg: 'No se ha iniciado sesion'
+      });
+    }
+    // Verificar si el token está revocado
+    if (await isTokenRevoked(token)) {
+      if (isApiRoute) return res.status(401).json({
+        message: 'Sesión expirada'
+      });
+      return res.status(401).render('errorSesion', {
+        codeError: 401,
+        title: '401 - Sesion Expirada',
+        errorMsg: 'Su sesión ha sido cerrada'
       });
     }
     // Verificamos token
@@ -5588,7 +5680,7 @@ const authenticate = async (req, res, next) => {
 };
 const verifyToken = async token => {
   try {
-    const decoded = jsonwebtoken__WEBPACK_IMPORTED_MODULE_0__["default"].verify(token, _config_env_mjs__WEBPACK_IMPORTED_MODULE_1__/* .envs */ .D.SECRET_JWT_KEY);
+    const decoded = jsonwebtoken__WEBPACK_IMPORTED_MODULE_0__["default"].verify(token, _config_env_mjs__WEBPACK_IMPORTED_MODULE_2__/* .envs */ .D.SECRET_JWT_KEY);
     decoded.userRole = decoded.rol; // Agrega la propiedad userRole al objeto decoded
     return decoded;
   } catch (error) {
@@ -5736,18 +5828,16 @@ __webpack_require__.d(__webpack_exports__, {
 
 ;// ./src/middlewares/cors.js
 
-const ACCEPTED_ORIGINS = ['http://localhost:3000', 'http://localhost:3001', 'https://solicitudmezclas.portalrancho.com.mx', 'https://mezclas.portalrancho.com.mx', 'https://5xx636dm-3000.usw3.devtunnels.ms/'];
+const ACCEPTED_ORIGINS = ['https://solicitudmezclas.portalrancho.com.mx', 'https://mezclas.portalrancho.com.mx', 'http://localhost:3000'];
 const corsMiddleware = ({
   acceptedOrigins = ACCEPTED_ORIGINS
 } = {}) => __WEBPACK_EXTERNAL_MODULE_cors_default__({
   origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
     if (acceptedOrigins.includes(origin)) {
       return callback(null, true);
     }
-    if (!origin) {
-      return callback(null, true);
-    }
-    return callback(new Error('Not allowed by CORS'));
+    return callback(null, false);
   }
 });
 
@@ -5817,13 +5907,81 @@ const errorHandler = (err, req, res, next) => {
 
 /***/ },
 
+/***/ 9645
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  g: () => (/* binding */ validateUpload)
+});
+
+// EXTERNAL MODULE: external "fs/promises"
+var promises_ = __webpack_require__(7932);
+;// ./src/utils/fileValidation.js
+
+const MAGIC_BYTES = {
+  'image/jpeg': [0xFF, 0xD8, 0xFF],
+  'image/png': [0x89, 0x50, 0x4E, 0x47],
+  'image/gif': [0x47, 0x49, 0x46, 0x38],
+  'image/webp': [0x52, 0x49, 0x46, 0x46],
+  'application/pdf': [0x25, 0x50, 0x44, 0x46]
+};
+async function validateMagicBytes(filepath, mimeType) {
+  const expected = MAGIC_BYTES[mimeType];
+  if (!expected) return true;
+  const fileHandle = await (0,promises_.open)(filepath, 'r');
+  try {
+    const {
+      buffer
+    } = await fileHandle.read({
+      length: expected.length
+    });
+    const header = new Uint8Array(buffer.slice(0, expected.length));
+    const matches = expected.every((byte, i) => header[i] === byte);
+    return matches;
+  } finally {
+    await fileHandle.close();
+  }
+}
+// EXTERNAL MODULE: ./src/utils/logger.js + 3 modules
+var logger = __webpack_require__(3014);
+;// ./src/middlewares/fileValidation.js
+
+
+
+function validateUpload(fieldName) {
+  return async (req, res, next) => {
+    const file = req.file;
+    if (!file) return next();
+    const valid = await validateMagicBytes(file.path, file.mimetype);
+    if (!valid) {
+      await (0,promises_.unlink)(file.path).catch(() => {});
+      logger/* default */.A.warn('Archivo rechazado por magic bytes inválidos', {
+        field: file.fieldname,
+        originalname: file.originalname,
+        mimetype: file.mimetype,
+        path: file.path
+      });
+      return res.status(400).json({
+        error: 'El archivo subido no coincide con el tipo esperado'
+      });
+    }
+    next();
+  };
+}
+
+/***/ },
+
 /***/ 9250
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
-  N: () => (/* binding */ apiLimiter)
+  Nu: () => (/* binding */ apiLimiter),
+  G1: () => (/* binding */ loginLimiter),
+  a: () => (/* binding */ passwordChangeLimiter)
 });
 
 ;// external "express-rate-limit"
@@ -5835,9 +5993,7 @@ var logger = __webpack_require__(3014);
 
 const apiLimiter = __WEBPACK_EXTERNAL_MODULE_express_rate_limit_c965cf1c_default__({
   windowMs: 15 * 60 * 1000,
-  // 15 minutos
-  max: 1000,
-  // máximo 100 peticiones por ventana
+  max: 200,
   message: {
     error: 'Demasiadas peticiones, por favor intente más tarde'
   },
@@ -5849,10 +6005,39 @@ const apiLimiter = __WEBPACK_EXTERNAL_MODULE_express_rate_limit_c965cf1c_default
       path: req.path
     });
     res.status(429).json(options.message);
+  }
+});
+const loginLimiter = __WEBPACK_EXTERNAL_MODULE_express_rate_limit_c965cf1c_default__({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: {
+    error: 'Demasiados intentos de inicio de sesión, intente más tarde'
   },
-  skip: req => {
-    // Ignorar rutas específicas
-    return req.path.startsWith('/public');
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (req, res, next, options) => {
+    logger/* default */.A.warn('Límite de login excedido', {
+      ip: req.ip,
+      path: req.path
+    });
+    res.status(429).json(options.message);
+  },
+  skipSuccessfulRequests: true
+});
+const passwordChangeLimiter = __WEBPACK_EXTERNAL_MODULE_express_rate_limit_c965cf1c_default__({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: {
+    error: 'Demasiados intentos de cambio de contraseña, intente más tarde'
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (req, res, next, options) => {
+    logger/* default */.A.warn('Límite de cambio de contraseña excedido', {
+      ip: req.ip,
+      path: req.path
+    });
+    res.status(429).json(options.message);
   }
 });
 
@@ -5892,7 +6077,10 @@ const fileFilterMezclas = (req, file, cb) => {
 };
 const uploadFotoMezclas = __WEBPACK_EXTERNAL_MODULE_multer_default__({
   storage: storageMezclas,
-  fileFilter: fileFilterMezclas
+  fileFilter: fileFilterMezclas,
+  limits: {
+    fileSize: 10 * 1024 * 1024
+  }
 });
 
 // 2. Archivos de activos (foto, factura, documento de baja)
@@ -5915,7 +6103,10 @@ const fileFilterActivos = (req, file, cb) => {
 // Para múltiples campos
 const uploadArchivosActivos = __WEBPACK_EXTERNAL_MODULE_multer_default__({
   storage: storageActivos,
-  fileFilter: fileFilterActivos
+  fileFilter: fileFilterActivos,
+  limits: {
+    fileSize: 10 * 1024 * 1024
+  }
 });
 
 // 3. Responsivas de activos (PDF)
@@ -5932,7 +6123,10 @@ const fileFilterResponsivas = (req, file, cb) => {
 };
 const uploadResponsiva = __WEBPACK_EXTERNAL_MODULE_multer_default__({
   storage: storageResponsivas,
-  fileFilter: fileFilterResponsivas
+  fileFilter: fileFilterResponsivas,
+  limits: {
+    fileSize: 10 * 1024 * 1024
+  }
 });
 
 /***/ },
@@ -5969,9 +6163,13 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _schema_empresas_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(5458);
 /* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(3014);
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(2551);
-/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(8265);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__, _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_4__]);
-([_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__, _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(7084);
+/* harmony import */ var _utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(9948);
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(8265);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__, _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_4__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__]);
+([_schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__, _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__, _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_4__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
+
 
 
 
@@ -6046,7 +6244,7 @@ class AlmacenModel {
       const solicitantes = await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P.findAll({
         where: {
           rol: {
-            [sequelize__WEBPACK_IMPORTED_MODULE_7__.Op.in]: ['solicita', 'solicita2', 'adminMezclador']
+            [sequelize__WEBPACK_IMPORTED_MODULE_9__.Op.in]: ['solicita', 'solicita2', 'adminMezclador']
           }
         }
       });
@@ -6203,7 +6401,7 @@ class AlmacenModel {
         }],
         order: [[_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_3__/* .Usuario */ .P, 'nombre', 'ASC']]
       });
-      console.log(asignaciones);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.debug(asignaciones);
       return asignaciones.map(a => ({
         usuarioId: a.usuario?.id || 'N/A',
         usuarioNombre: a.usuario?.nombre || 'Sin usuario',
@@ -6247,63 +6445,54 @@ class AlmacenModel {
     }
   }
   static async createAlmacen(data) {
-    try {
-      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.create(data);
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__/* .DbHelper */ .D.withTransaction(async transaction => {
+      const allowedFields = ['nombre', 'id_empresa', 'ubicacion'];
+      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_8__/* .sanitizeFields */ .b)(data, allowedFields), {
+        transaction
+      });
       return almacen;
-    } catch (error) {
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al crear almacen', {
-        error: error.message
-      });
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al crear almacen', {
-        originalError: error.message
-      });
-    }
+    });
   }
   static async updateAlmacen(id, data) {
-    try {
-      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findByPk(id);
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__/* .DbHelper */ .D.withTransaction(async transaction => {
+      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findByPk(id, {
+        transaction
+      });
       if (!almacen) {
         throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_(`Almacen ${id} no encontrado`);
       }
-      await almacen.update(data);
+      const allowedFields = ['nombre', 'id_empresa', 'ubicacion'];
+      await almacen.update((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_8__/* .sanitizeFields */ .b)(data, allowedFields), {
+        transaction
+      });
       return almacen;
-    } catch (error) {
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_) throw error;
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al actualizar almacen', {
-        error: error.message
-      });
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al actualizar almacen', {
-        originalError: error.message
-      });
-    }
+    });
   }
   static async deleteAlmacen(id) {
-    try {
-      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findByPk(id);
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__/* .DbHelper */ .D.withTransaction(async transaction => {
+      const almacen = await _schema_almacenes_js__WEBPACK_IMPORTED_MODULE_0__/* .Almacen */ .C.findByPk(id, {
+        transaction
+      });
       if (!almacen) {
         throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_(`Almacen ${id} no encontrado`);
       }
       await _schema_almacenes_usuarios_js__WEBPACK_IMPORTED_MODULE_1__/* .AlmacenUsuario */ .M.destroy({
         where: {
           id_almacen: id
-        }
+        },
+        transaction
       });
       await _schema_solicitantes_almacenes_js__WEBPACK_IMPORTED_MODULE_2__/* .SolicitanteAlmacen */ .Z.destroy({
         where: {
           id_almacen: id
-        }
+        },
+        transaction
       });
-      await almacen.destroy();
+      await almacen.destroy({
+        transaction
+      });
       return true;
-    } catch (error) {
-      if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_) throw error;
-      _utils_logger_js__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.error('Error al eliminar almacen', {
-        error: error.message
-      });
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al eliminar almacen', {
-        originalError: error.message
-      });
-    }
+    });
   }
 
   // obtener almacen por id_almacenista
@@ -6342,8 +6531,9 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _schema_equipos_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4694);
 /* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(7084);
 /* harmony import */ var fs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(4421);
-/* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(2551);
-/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(3014);
+/* harmony import */ var _utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(9948);
+/* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(2551);
+/* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(3014);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_0__, _schema_empleados_js__WEBPACK_IMPORTED_MODULE_1__, _schema_equipos_js__WEBPACK_IMPORTED_MODULE_2__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__]);
 ([_schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_0__, _schema_empleados_js__WEBPACK_IMPORTED_MODULE_1__, _schema_equipos_js__WEBPACK_IMPORTED_MODULE_2__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
@@ -6351,6 +6541,7 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_sch
 
 
 // utils
+
 
 
 
@@ -6379,10 +6570,10 @@ class AsignacionesModel {
       try {
         // Validación de datos de entrada
         if (!data) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Datos requeridos no proporcionados');
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('Datos requeridos no proporcionados');
         }
         if (new Date(data.fecha_asignacion) > new Date()) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('La fecha de asignación no puede ser futura');
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('La fecha de asignación no puede ser futura');
         }
         try {
           // Verificar empleado
@@ -6390,10 +6581,10 @@ class AsignacionesModel {
             attributes: ['nombre', 'apellido_paterno', 'estado']
           });
           if (!empleado) {
-            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .NotFoundError */ .m_('Empleado no encontrado');
+            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_('Empleado no encontrado');
           }
           if (empleado.estado !== 'disponible') {
-            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('El empleado no está disponible para asignaciones');
+            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('El empleado no está disponible para asignaciones');
           }
 
           // Verificar equipo
@@ -6401,15 +6592,16 @@ class AsignacionesModel {
             attributes: ['equipo', 'status']
           });
           if (!equipo) {
-            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .NotFoundError */ .m_('Equipo no encontrado');
+            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_('Equipo no encontrado');
           }
           if (equipo.status !== 'disponible') {
-            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('El equipo no está disponible para asignación');
+            throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('El equipo no está disponible para asignación');
           }
           const relativePath = responsiva ? `/uploads/responsivas_activos/${responsiva.filename}` : null;
-          // Crear asignación
+          // Crear asignación (whitelist de campos)
+          const allowedFields = ['id_empleado', 'id_equipo', 'fecha_asignacion', 'ubicacion', 'observaciones'];
           const asignacion = await _schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_0__/* .Asignaciones */ .R.create({
-            ...data,
+            ...(0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_5__/* .sanitizeFields */ .b)(data, allowedFields),
             responsiva: relativePath
           }, {
             transaction
@@ -6453,8 +6645,8 @@ class AsignacionesModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .DatabaseError */ .a$('Error al crear asignación', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al crear asignación', {
           originalError: error.message,
           context: logContext
         });
@@ -6471,13 +6663,13 @@ class AsignacionesModel {
       try {
         // Validación de datos de entrada
         if (!data) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Datos requeridos no proporcionados');
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('Datos requeridos no proporcionados');
         }
 
         // Verificar asignación existente
         const asignacion = await _schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_0__/* .Asignaciones */ .R.findByPk(id);
         if (!asignacion) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .NotFoundError */ .m_('Asignación no encontrada');
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_('Asignación no encontrada');
         }
 
         // Actualizar asignación
@@ -6494,7 +6686,7 @@ class AsignacionesModel {
         });
         const equipos = await _schema_equipos_js__WEBPACK_IMPORTED_MODULE_2__/* .Equipos */ .Z.findByPk(asignacion.id_equipo);
         if (!equipos) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .NotFoundError */ .m_('Equipo no encontrado');
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_('Equipo no encontrado');
         }
 
         // Actualizar estado del equipo
@@ -6533,8 +6725,8 @@ class AsignacionesModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .DatabaseError */ .a$('Error al actualizar asignación', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al actualizar asignación', {
           originalError: error.message,
           context: logContext
         });
@@ -6551,13 +6743,13 @@ class AsignacionesModel {
       try {
         // Validación de datos de entrada
         if (!responsiva) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Archivo de responsiva no proporcionado');
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .ValidationError */ .yI('Archivo de responsiva no proporcionado');
         }
 
         // Verificar asignación existente
         const asignacion = await _schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_0__/* .Asignaciones */ .R.findByPk(id);
         if (!asignacion) {
-          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .NotFoundError */ .m_('Asignación no encontrada');
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .NotFoundError */ .m_('Asignación no encontrada');
         }
         // guardamos la direccion de la responsiva anterior
         const direcionResponsiva = asignacion.responsiva;
@@ -6585,8 +6777,8 @@ class AsignacionesModel {
           ...logContext,
           stack: error.stack
         });
-        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw error;
-        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .DatabaseError */ .a$('Error al editar responsiva de asignación', {
+        if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .CustomError */ .eo) throw error;
+        throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_6__/* .DatabaseError */ .a$('Error al editar responsiva de asignación', {
           originalError: error.message,
           context: logContext
         });
@@ -6598,7 +6790,7 @@ const eliminarArchivo = async ruta => {
   try {
     await fs__WEBPACK_IMPORTED_MODULE_4__["default"].promises.unlink(ruta);
   } catch (error) {
-    _utils_logger_js__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A.error(`Error al eliminar archivo: ${ruta}`, error);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A.error(`Error al eliminar archivo: ${ruta}`, error);
   }
 };
 __webpack_async_result__();
@@ -6624,8 +6816,10 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(2056);
 /* harmony import */ var _schema_metodo_aplicacion_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(6192);
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(2551);
+/* harmony import */ var _utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(9948);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_0__, _schema_departamentos_js__WEBPACK_IMPORTED_MODULE_1__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_2__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_3__, _schema_temporada_js__WEBPACK_IMPORTED_MODULE_4__, _schema_roles_js__WEBPACK_IMPORTED_MODULE_5__, _schema_presentacion_js__WEBPACK_IMPORTED_MODULE_6__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_7__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_8__, _schema_metodo_aplicacion_js__WEBPACK_IMPORTED_MODULE_9__]);
 ([_utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_0__, _schema_departamentos_js__WEBPACK_IMPORTED_MODULE_1__, _schema_empresas_js__WEBPACK_IMPORTED_MODULE_2__, _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_3__, _schema_temporada_js__WEBPACK_IMPORTED_MODULE_4__, _schema_roles_js__WEBPACK_IMPORTED_MODULE_5__, _schema_presentacion_js__WEBPACK_IMPORTED_MODULE_6__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_7__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_8__, _schema_metodo_aplicacion_js__WEBPACK_IMPORTED_MODULE_9__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -6649,7 +6843,7 @@ class CatalogoModel {
         if (!datos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__/* .ValidationError */ .yI('Datos para la operación son requeridos');
         }
-        await _schema_empresas_js__WEBPACK_IMPORTED_MODULE_2__/* .Empresas */ .p.create(datos, {
+        await _schema_empresas_js__WEBPACK_IMPORTED_MODULE_2__/* .Empresas */ .p.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__/* .sanitizeFields */ .b)(datos, ['razon_social', 'nombre_comercial', 'rfc', 'status']), {
           transaction
         });
         return {
@@ -6674,7 +6868,7 @@ class CatalogoModel {
         if (!datos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__/* .ValidationError */ .yI('Datos para la operación son requeridos');
         }
-        await _schema_departamentos_js__WEBPACK_IMPORTED_MODULE_1__/* .Departamentos */ .i.create(datos, {
+        await _schema_departamentos_js__WEBPACK_IMPORTED_MODULE_1__/* .Departamentos */ .i.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__/* .sanitizeFields */ .b)(datos, ['departamento', 'status']), {
           transaction
         });
         return {
@@ -6699,7 +6893,7 @@ class CatalogoModel {
         if (!datos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__/* .ValidationError */ .yI('Datos para la operación son requeridos');
         }
-        await _schema_roles_js__WEBPACK_IMPORTED_MODULE_5__/* .Roles */ .Y.create(datos, {
+        await _schema_roles_js__WEBPACK_IMPORTED_MODULE_5__/* .Roles */ .Y.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__/* .sanitizeFields */ .b)(datos, ['rol', 'status']), {
           transaction
         });
         return {
@@ -6724,7 +6918,7 @@ class CatalogoModel {
         if (!datos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__/* .ValidationError */ .yI('Datos para la operación son requeridos');
         }
-        await _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_3__/* .Ranchos */ .h.create(datos, {
+        await _schema_ranchos_js__WEBPACK_IMPORTED_MODULE_3__/* .Ranchos */ .h.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__/* .sanitizeFields */ .b)(datos, ['rancho', 'status']), {
           transaction
         });
         return {
@@ -6749,7 +6943,7 @@ class CatalogoModel {
         if (!datos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__/* .ValidationError */ .yI('Datos para la operación son requeridos');
         }
-        await _schema_temporada_js__WEBPACK_IMPORTED_MODULE_4__/* .Temporada */ .S.create(datos, {
+        await _schema_temporada_js__WEBPACK_IMPORTED_MODULE_4__/* .Temporada */ .S.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__/* .sanitizeFields */ .b)(datos, ['temporada', 'status']), {
           transaction
         });
         return {
@@ -6774,7 +6968,7 @@ class CatalogoModel {
         if (!datos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__/* .ValidationError */ .yI('Datos para la operación son requeridos');
         }
-        await _schema_presentacion_js__WEBPACK_IMPORTED_MODULE_6__/* .Presentacion */ .y.create(datos, {
+        await _schema_presentacion_js__WEBPACK_IMPORTED_MODULE_6__/* .Presentacion */ .y.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__/* .sanitizeFields */ .b)(datos, ['presentacion', 'status']), {
           transaction
         });
         return {
@@ -6799,7 +6993,7 @@ class CatalogoModel {
         if (!datos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__/* .ValidationError */ .yI('Datos para la operación son requeridos');
         }
-        await _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_7__/* .Aplicaciones */ .U.create(datos, {
+        await _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_7__/* .Aplicaciones */ .U.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__/* .sanitizeFields */ .b)(datos, ['aplicacion', 'status', 'id_tipo_aplicacion']), {
           transaction
         });
         return {
@@ -6824,7 +7018,7 @@ class CatalogoModel {
         if (!datos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__/* .ValidationError */ .yI('Datos para la operación son requeridos');
         }
-        await _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_8__/* .TipoAplicacion */ .a.create(datos, {
+        await _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_8__/* .TipoAplicacion */ .a.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__/* .sanitizeFields */ .b)(datos, ['tipo_aplicacion', 'status']), {
           transaction
         });
         return {
@@ -6849,7 +7043,7 @@ class CatalogoModel {
         if (!datos) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_10__/* .ValidationError */ .yI('Datos para la operación son requeridos');
         }
-        await _schema_metodo_aplicacion_js__WEBPACK_IMPORTED_MODULE_9__/* .MetodoAplicacion */ .m.create(datos, {
+        await _schema_metodo_aplicacion_js__WEBPACK_IMPORTED_MODULE_9__/* .MetodoAplicacion */ .m.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_11__/* .sanitizeFields */ .b)(datos, ['metodo', 'status']), {
           transaction
         });
         return {
@@ -7146,9 +7340,11 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3014);
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(2551);
 /* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(7084);
-/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(8265);
+/* harmony import */ var _utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(9948);
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(8265);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_centro_js__WEBPACK_IMPORTED_MODULE_0__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__]);
 ([_schema_centro_js__WEBPACK_IMPORTED_MODULE_0__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -7187,8 +7383,8 @@ class CentroCosteModel {
     rancho,
     cultivos
   }) {
-    console.log('ranchos', rancho);
-    console.log('cultivos', cultivos);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.debug('ranchos', rancho);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.debug('cultivos', cultivos);
     let centros;
     const logContext = {
       operation: 'GET_CENTROS_POR_RANCHO_Modelo',
@@ -7213,7 +7409,7 @@ class CentroCosteModel {
           where: {
             rancho,
             cultivo: {
-              [sequelize__WEBPACK_IMPORTED_MODULE_4__.Op.in]: cultivos
+              [sequelize__WEBPACK_IMPORTED_MODULE_5__.Op.in]: cultivos
             }
           },
           attributes: ['id', 'centroCoste'] // Especifica los atributos que quieres devolver
@@ -7311,7 +7507,7 @@ class CentroCosteModel {
         error: 'usuario no encontrada'
       };
     } catch (e) {
-      console.error(e.message); // Salida: Error la usuario
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.error(e.message); // Salida: Error la usuario
       return {
         error: 'Error al obtener al usuario'
       };
@@ -7331,7 +7527,7 @@ class CentroCosteModel {
         message: 'No se encontraron variedades de este centro de coste'
       };
     } catch (e) {
-      console.error(e.message); // Salida: Error al obtener los variedades de coste
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.error(e.message); // Salida: Error al obtener los variedades de coste
       return {
         error: 'Error al obtener los variedades de centro de coste'
       };
@@ -7379,10 +7575,9 @@ class CentroCosteModel {
           }
         });
         if (usuario) throw (0,_utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ValidationError */ .yI)('Centro de coste ya Registrado');
-        // creamos el usuario
-        await _schema_centro_js__WEBPACK_IMPORTED_MODULE_0__/* .Centrocoste */ .w.create({
-          ...data
-        }, {
+        // creamos centro de coste (whitelist de campos)
+        const allowedFields = ['centroCoste', 'cultivo', 'empresa', 'rancho', 'variedad', 'porcentajes'];
+        await _schema_centro_js__WEBPACK_IMPORTED_MODULE_0__/* .Centrocoste */ .w.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_4__/* .sanitizeFields */ .b)(data, allowedFields), {
           transaction
         });
         return {
@@ -7418,10 +7613,12 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(8265);
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(2551);
 /* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(7084);
+/* harmony import */ var _utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(9948);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_empleados_js__WEBPACK_IMPORTED_MODULE_0__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__]);
 ([_schema_empleados_js__WEBPACK_IMPORTED_MODULE_0__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
  // Agregar esta importación
+
 
 
 class EmpleadosModel {
@@ -7503,8 +7700,9 @@ class EmpleadosModel {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ValidationError */ .yI('Ya existe un empleado con ese número de empleado');
         }
 
-        // Crear el nuevo empleado
-        const nuevoEmpleado = await _schema_empleados_js__WEBPACK_IMPORTED_MODULE_0__/* .Empleados */ .j.create(data, {
+        // Crear el nuevo empleado (whitelist de campos)
+        const allowedFields = ['empleado_id', 'nombre', 'apellido_paterno', 'apellido_materno', 'departamento', 'puesto', 'estado'];
+        const nuevoEmpleado = await _schema_empleados_js__WEBPACK_IMPORTED_MODULE_0__/* .Empleados */ .j.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_4__/* .sanitizeFields */ .b)(data, allowedFields), {
           transaction
         });
         return {
@@ -7551,9 +7749,9 @@ class EmpleadosModel {
         }
 
         // Actualizar los campos proporcionados
-        if (data.nombre) empleado.nombre = data.nombreE;
-        if (data.apellido_paterno) empleado.apellido_paterno = data.apellido_paternoE;
-        if (data.apellido_materno) empleado.apellido_materno = data.apellido_maternoE;
+        if (data.nombre) empleado.nombre = data.nombre;
+        if (data.apellido_paterno) empleado.apellido_paterno = data.apellido_paterno;
+        if (data.apellido_materno) empleado.apellido_materno = data.apellido_materno;
         if (data.departamento) empleado.departamento = data.departamento;
         if (data.estado) empleado.estado = data.estado;
 
@@ -7618,6 +7816,7 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var path__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(2521);
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(2551);
 /* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(7084);
+/* harmony import */ var _utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(9948);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_equipos_js__WEBPACK_IMPORTED_MODULE_0__, _schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_1__, _schema_historial_equipo_js__WEBPACK_IMPORTED_MODULE_2__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_6__]);
 ([_schema_equipos_js__WEBPACK_IMPORTED_MODULE_0__, _schema_asignaciones_js__WEBPACK_IMPORTED_MODULE_1__, _schema_historial_equipo_js__WEBPACK_IMPORTED_MODULE_2__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_6__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
@@ -7626,6 +7825,7 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_sch
 
 
 // utils
+
 
 
 class EquiposModel {
@@ -7752,10 +7952,9 @@ class EquiposModel {
       if (equipo) return {
         error: 'Equipo ya existe'
       };
-      // creamos el equipo
-      await _schema_equipos_js__WEBPACK_IMPORTED_MODULE_0__/* .Equipos */ .Z.create({
-        ...data
-      });
+      // creamos el equipo (whitelist de campos)
+      const allowedFields = ['no_economico', 'equipo', 'marca', 'modelo', 'serie', 'descripcion', 'estado'];
+      await _schema_equipos_js__WEBPACK_IMPORTED_MODULE_0__/* .Equipos */ .Z.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_7__/* .sanitizeFields */ .b)(data, allowedFields));
       return {
         message: `Activo registrado exitosamente ${data.no_economico}`
       };
@@ -7784,10 +7983,9 @@ class EquiposModel {
         // verificamos que no exista el usuario
         const equipo = await _schema_equipos_js__WEBPACK_IMPORTED_MODULE_0__/* .Equipos */ .Z.findByPk(id);
         if (!equipo) throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .NotFoundError */ .m_('Equipo no encontrado');
-        // actualizamos el equipo
-        await equipo.update({
-          ...data
-        }, {
+        // actualizamos el equipo (whitelist de campos)
+        const allowedFields = ['equipo', 'marca', 'modelo', 'serie', 'descripcion', 'estado'];
+        await equipo.update((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_7__/* .sanitizeFields */ .b)(data, allowedFields), {
           transaction
         });
         return {
@@ -7839,10 +8037,10 @@ class EquiposModel {
               fs__WEBPACK_IMPORTED_MODULE_3__["default"].unlinkSync(absolutePath);
             }
           } catch (err) {
-            console.error('Error al eliminar la imagen guardada:', err.message);
+            logger.error('Error al eliminar la imagen guardada:', err.message);
           }
         }
-        console.error(e.message); // Salida: Error al agregar la imagen
+        logger.error(e.message); // Salida: Error al agregar la imagen
         if (e instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw e;
         throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .DatabaseError */ .a$('Error al crear la imagen');
       }
@@ -7882,7 +8080,7 @@ class EquiposModel {
               fs__WEBPACK_IMPORTED_MODULE_3__["default"].unlinkSync(absolutePath);
             }
           } catch (err) {
-            console.error('Error al eliminar la factura guardada:', err.message);
+            logger.error('Error al eliminar la factura guardada:', err.message);
           }
         }
         if (e instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw e;
@@ -7922,7 +8120,7 @@ class EquiposModel {
               fs__WEBPACK_IMPORTED_MODULE_3__["default"].unlinkSync(absolutePath);
             }
           } catch (err) {
-            console.error('Error al eliminar la factura guardada:', err.message);
+            logger.error('Error al eliminar la factura guardada:', err.message);
           }
         }
         if (e instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw e;
@@ -7959,9 +8157,10 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(3014);
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(2551);
 /* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(8265);
-/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(9815);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_1__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_2__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_3__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_7__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_8__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_10__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__, _db_db_js__WEBPACK_IMPORTED_MODULE_16__]);
-([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_1__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_2__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_3__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_7__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_8__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_10__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__, _db_db_js__WEBPACK_IMPORTED_MODULE_16__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(9948);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_1__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_2__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_3__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_7__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_8__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_10__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__, _db_db_js__WEBPACK_IMPORTED_MODULE_17__]);
+([_schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__, _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_1__, _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_2__, _schema_centro_js__WEBPACK_IMPORTED_MODULE_3__, _schema_aplicaciones_js__WEBPACK_IMPORTED_MODULE_4__, _schema_tipo_aplicacion_js__WEBPACK_IMPORTED_MODULE_5__, _services_push_service_js__WEBPACK_IMPORTED_MODULE_7__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_8__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_9__, _models_almacen_models_js__WEBPACK_IMPORTED_MODULE_10__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__, _db_db_js__WEBPACK_IMPORTED_MODULE_17__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 // Modelos de Base de Datos
 
 
@@ -7980,6 +8179,7 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_sch
 
 
 // Utilidades
+
 
 
 
@@ -8255,7 +8455,6 @@ class MezclaModel {
         });
         return resultado;
       } catch (error) {
-        console.log(error);
         logger.logError(error, {
           ...logContext,
           stack: error.stack
@@ -8733,7 +8932,7 @@ class MezclaModel {
               status: data.status || 'Proceso'
             })
           };
-          console.log(cambios);
+          logger.debug(cambios);
           Object.assign(solicitud, cambios);
           await solicitud.save({
             transaction
@@ -9070,7 +9269,7 @@ class MezclaModel {
             respuestaSolicitud: m.respuestaSolicitud
           };
         });
-        console.log('resultadosFormateados:', resultadosFormateados[131]);
+        logger.debug('resultadosFormateados:', resultadosFormateados[131]);
         return Array.isArray(resultadosFormateados) ? resultadosFormateados : [];
       }, logContext);
     });
@@ -9173,8 +9372,6 @@ class MezclaModel {
       });
       return Array.isArray(resultadosFormateados) ? resultadosFormateados : [];
     } catch (error) {
-      console.log(error);
-
       // 8. Manejo de errores
 
       logger.error('Error al obtener mezclas por empresa', {
@@ -9543,7 +9740,6 @@ class MezclaModel {
       });
       return Array.isArray(resultadosFormateados) ? resultadosFormateados : [];
     } catch (error) {
-      console.log(error);
       if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .CustomError */ .eo) throw error;
       throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .DatabaseError */ .a$('Error al obtener mezclas de usuario', {
         originalError: error.message,
@@ -9595,7 +9791,7 @@ class MezclaModel {
             queryConfig.where.idUsuarioValida = idUsuario;
           } else if (rol === 'solicita' || rol === 'solicita2') {
             queryConfig.where.idUsuarioSolicita = idUsuario;
-          } else if (rol !== 'master' || rol !== 'administrativo') {
+          } else if (rol !== 'master' && rol !== 'administrativo') {
             queryConfig.where.idUsuarioSolicita = idUsuario;
           } else {
             throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_14__/* .ValidationError */ .yI('Rol no válido');
@@ -9719,8 +9915,6 @@ class MezclaModel {
         });
         return Array.isArray(resultadosFormateados) ? resultadosFormateados : [];
       } catch (error) {
-        console.log(error);
-        console.log(error.message);
         logger.logError(error, {
           ...logContext,
           stack: error.stack
@@ -10182,7 +10376,6 @@ class MezclaModel {
         });
         return resultado;
       } catch (error) {
-        console.log(error);
         logger.logError(error, {
           ...logContext,
           stack: error.stack
@@ -10256,8 +10449,8 @@ class MezclaModel {
       variedadesFiltradas,
       porcentajesFiltrados
     } = this.#filtrarVariedades(variedades[0].dataValues);
-    console.log('variedadesFiltradas', variedadesFiltradas);
-    console.log('porcentajesFiltrados', porcentajesFiltrados);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.debug('variedadesFiltradas', variedadesFiltradas);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.debug('porcentajesFiltrados', porcentajesFiltrados);
     return {
       variedad: variedadesFiltradas.join(','),
       porcentajes: porcentajesFiltrados.join(',')
@@ -10282,10 +10475,10 @@ class MezclaModel {
     idSolicitud,
     transaction
   }) => {
-    console.log('=== DEBUG #procesarProductos ===');
-    console.log('idSolicitud recibido:', idSolicitud);
-    console.log('productos recibidos:', productos);
-    console.log('transaction activa:', !!transaction);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.debug('=== DEBUG #procesarProductos ===');
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.debug('idSolicitud recibido:', idSolicitud);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.debug('productos recibidos:', productos);
+    _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.debug('transaction activa:', !!transaction);
     if (!idSolicitud) {
       throw new Error('idSolicitud es requerido y no puede ser nulo o undefined');
     }
@@ -10517,7 +10710,7 @@ class MezclaModel {
 
       // Enviar notificaciones
       if (mezcladores?.length && solicitante) {
-        console.log('enviando notificaciones');
+        logger.debug('enviando notificaciones');
         await this.#enviarNotificaciones({
           mezcladores,
           solicitante,
@@ -10649,7 +10842,6 @@ class MezclaModel {
       });
       return resultado;
     } catch (error) {
-      console.log(error);
       _utils_logger_js__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A.logError(error, {
         ...logContext,
         stack: error.stack
@@ -10669,7 +10861,7 @@ class MezclaModel {
     logContext,
     logger
   }) {
-    console.log(id);
+    logger.debug(id);
     return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_12__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
         const solicitud = await _schema_mezclas_js__WEBPACK_IMPORTED_MODULE_0__/* .Solicitud */ .d.findByPk(id, {
@@ -10770,7 +10962,6 @@ class MezclaModel {
           idSolicitud: solicitudDuplicada.id
         };
       } catch (error) {
-        console.log(error);
         logger.logError(error, {
           ...logContext,
           stack: error.stack
@@ -10805,10 +10996,9 @@ class MezclaModel {
           });
         }
 
-        // Actualizar la solicitud base
-        await solicitud.update({
-          ...data
-        }, {
+        // Actualizar la solicitud base (whitelist de campos)
+        const allowedFields = ['descripcion', 'cantidad', 'presentacion', 'metodoAplicacion', 'folio', 'notaMezcla', 'observaciones'];
+        await solicitud.update((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_16__/* .sanitizeFields */ .b)(data, allowedFields), {
           transaction
         });
         logger.logOperation('UPDATE_SOLICITUD', 'completed', {
@@ -10842,8 +11032,8 @@ class MezclaModel {
       try {
         const catalogo = {};
         // obtenemos catalogo
-        const data = await _db_db_js__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A.query('SELECT `usuario`, `empresa`, `rancho`, `temporada`, `centroCoste` FROM `total_precio_cantidad_solicitud` WHERE 1 GROUP BY `usuario`, `empresa`, `rancho`, `temporada`, `centroCoste`', {
-          type: _db_db_js__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A.QueryTypes.SELECT
+        const data = await _db_db_js__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A.query('SELECT `usuario`, `empresa`, `rancho`, `temporada`, `centroCoste` FROM `total_precio_cantidad_solicitud` WHERE 1 GROUP BY `usuario`, `empresa`, `rancho`, `temporada`, `centroCoste`', {
+          type: _db_db_js__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A.QueryTypes.SELECT
         } // Esto devolverá un array simple
         );
 
@@ -10926,7 +11116,7 @@ class MezclaModel {
         // obtenemos temporadas
         const temporadas = [...new Set(data.map(item => item.temporada))];
         catalogo.temporadas = temporadas;
-        console.log(catalogo);
+        logger.debug(catalogo);
         return catalogo;
       } catch (error) {
         logger.logError(error, {
@@ -11173,20 +11363,27 @@ class ProduccionModel {
   static async ObtenerGastoUsuario({
     tipo
   }) {
-    // comprobar que el objeto tipo tenga alguno de los siguientes datos Usuario,temporada, empresa entre otros antes de proceder a la consulta
-    const permitidos = ['usuario', 'temporada', 'empresa', 'centroCoste', 'rancho', 'variedad'];
-    const valido = permitidos.includes(tipo);
+    const columnMap = {
+      usuario: 'usuario',
+      temporada: 'temporada',
+      empresa: 'empresa',
+      centroCoste: 'centroCoste',
+      rancho: 'rancho',
+      variedad: 'variedad'
+    };
+    const column = columnMap[tipo];
+    if (!column) {
+      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_3__/* .ValidationError */ .yI('Tipo de filtro inválido');
+    }
     try {
-      if (valido) {
-        const data = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT ${tipo} , SUM(precio_cantidad) AS precio_cantidad FROM vista_solicitudes GROUP BY ${tipo}`);
-        // Verifica si hay duplicados
-        const uniqueData = Array.from(new Map(data.map(item => [valido, item])).values());
-        // Si llegamos aquí, la ejecución fue exitosa
-        return uniqueData;
-      }
+      const [data] = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT ??, SUM(precio_cantidad) AS precio_cantidad FROM vista_solicitudes GROUP BY ??', {
+        replacements: [column, column]
+      });
+      // Eliminar duplicados por si acaso
+      const uniqueData = Array.from(new Map(data.map(item => [item[column], item])).values());
+      return uniqueData;
     } catch (error) {
-      // Manejo de errores
-      console.error('Error al procesar producto:', error);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('Error al procesar producto:', error);
       return {
         status: 'error',
         message: error.message || 'Error desconocido'
@@ -11419,7 +11616,7 @@ class ProduccionModel {
       if (!datos) {
         throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_3__/* .NotFoundError */ .m_('No se encontraron datos para esta empresa');
       }
-      console.log('Datos para el reporte:', datos);
+      logger.debug('Datos para el reporte:', datos);
       const excel = await (0,_config_excel_js__WEBPACK_IMPORTED_MODULE_1__/* .reporteSolicitudv3 */ .Tu)(datos);
       return excel;
     } catch (error) {
@@ -11492,7 +11689,7 @@ class ProduccionModel {
       };
     } catch (error) {
       // Manejo de errores
-      console.error(`Error al procesar producto ${data.producto}:`, error);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error(`Error al procesar producto ${data.producto}:`, error);
       return {
         status: 'error',
         message: error.message || 'Error desconocido'
@@ -11507,7 +11704,7 @@ class ProduccionModel {
       return uniqueData;
     } catch (error) {
       // Manejo de errores
-      console.error('Error al procesar producto', error);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('Error al procesar producto', error);
       return {
         status: 'error',
         message: error.message || 'Error desconocido'
@@ -11523,7 +11720,7 @@ class ProduccionModel {
         return uniqueData;
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error);
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('Error al procesar activos fijos', error);
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -11540,7 +11737,7 @@ class ProduccionModel {
         return uniqueData[0] || uniqueData || [];
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error);
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('Error al procesar activos fijos', error);
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -11577,7 +11774,7 @@ class ProduccionModel {
         return uniqueData;
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error);
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('Error al procesar activos fijos', error);
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -11594,7 +11791,7 @@ class ProduccionModel {
         return uniqueData;
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error);
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('Error al procesar activos fijos', error);
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -11611,7 +11808,7 @@ class ProduccionModel {
         return uniqueData;
       } catch (error) {
         // Manejo de errores
-        console.error('Error al procesar activos fijos', error);
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('Error al procesar activos fijos', error);
         return {
           status: 'error',
           message: error.message || 'Error desconocido'
@@ -11640,31 +11837,31 @@ class ProduccionModel {
             logContext
           });
           if (logContext.userRol === 'adminMezclador') {
-            mezclasAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_mezclas_normalizada\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`, {
+            mezclasAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_mezclas_normalizada` WHERE `idUsuarioSolicita` = ?', {
+              replacements: [logContext.userId],
               type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
-            } // Esto devolverá un array simple
-            );
-            fertilizantesAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_fertilizantes_normalizadas\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`, {
+            });
+            fertilizantesAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_fertilizantes_normalizadas` WHERE `idUsuarioSolicita` = ?', {
+              replacements: [logContext.userId],
               type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
-            } // Esto devolverá un array simple
-            );
-            nscAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`,\`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_nsc_nomrmalizada\` WHERE \`idUsuarioSolicita\`="${logContext.userId}"`, {
+            });
+            nscAdmin = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`,`presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_nsc_nomrmalizada` WHERE `idUsuarioSolicita` = ?', {
+              replacements: [logContext.userId],
               type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
-            } // Esto devolverá un array simple
-            );
+            });
           }
-          mezclas = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_mezclas_normalizada\` WHERE \`empresa\`="${logContext.userEmpresa}"`, {
+          mezclas = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_mezclas_normalizada` WHERE `empresa` = ?', {
+            replacements: [logContext.userEmpresa],
             type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
-          } // Esto devolverá un array simple
-          );
-          fertilizantes = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_fertilizantes_normalizadas\` WHERE \`empresa\`="${logContext.userEmpresa}"`, {
+          });
+          fertilizantes = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_fertilizantes_normalizadas` WHERE `empresa` = ?', {
+            replacements: [logContext.userEmpresa],
             type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
-          } // Esto devolverá un array simple
-          );
-          nsc = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query(`SELECT \`id\`,\`cantidad_normalizada\`, \`centroCoste\`, \`empresa\`, \`fechaSolicitud\`, \`nombre\`, \`metodoAplicacion\`,\`presentacion\`, \`ranchoDestino\`, \`status\`, \`temporada\`, \`variedad\`, \`fechaEntrega\`, \`porcentajes\`,\`TipoAplicacion\`, \`aplicacion\`, \`convencional\` FROM \`vista_nsc_nomrmalizada\` WHERE \`empresa\`="${logContext.userEmpresa}"`, {
+          });
+          nsc = await _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.query('SELECT `id`,`cantidad_normalizada`, `centroCoste`, `empresa`, `fechaSolicitud`, `nombre`, `metodoAplicacion`,`presentacion`, `ranchoDestino`, `status`, `temporada`, `variedad`, `fechaEntrega`, `porcentajes`,`TipoAplicacion`, `aplicacion`, `convencional` FROM `vista_nsc_nomrmalizada` WHERE `empresa` = ?', {
+            replacements: [logContext.userEmpresa],
             type: _db_db_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.QueryTypes.SELECT
-          } // Esto devolverá un array simple
-          );
+          });
           if (mezclasAdmin.length > 0 && fertilizantesAdmin.length > 0 && nscAdmin.length > 0) {
             mezclas = [...mezclas, ...mezclasAdmin];
           }
@@ -11754,7 +11951,7 @@ class ProduccionModel {
           // Obtener de memoria en vez de hacer query
           const recetaRaw = recetasPorId[mezclaData.id];
           if (!recetaRaw || recetaRaw.length === 0) {
-            console.warn(`No se encontró receta para la mezcla ID: ${mezclaData.id}`);
+            _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.warn(`No se encontró receta para la mezcla ID: ${mezclaData.id}`);
             continue;
           }
           // Transformar datos de receta
@@ -11772,7 +11969,7 @@ class ProduccionModel {
           const porcentajes = mezclaData.porcentajes?.split(',').map(p => p.trim()) || [];
           // Validar que tengamos datos válidos
           if (!variedades.length || !porcentajes.length || variedades.length !== porcentajes.length) {
-            console.warn(`Datos incompletos para mezcla ID: ${mezclaData.id}`);
+            _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.warn(`Datos incompletos para mezcla ID: ${mezclaData.id}`);
             continue;
           }
 
@@ -11803,7 +12000,7 @@ class ProduccionModel {
         }
         return resultadoMezclas;
       } catch (error) {
-        console.error('Error en desgloseSolicitudes:', error);
+        _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error('Error en desgloseSolicitudes:', error);
         throw error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_3__/* .CustomError */ .eo ? error : new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_3__/* .DatabaseError */ .a$('Error al desglosar solicitudes');
       }
     });
@@ -11825,9 +12022,11 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _schema_productos_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4601);
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(2551);
 /* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(7084);
-/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(8265);
+/* harmony import */ var _utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(9948);
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(8265);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_productos_js__WEBPACK_IMPORTED_MODULE_1__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__]);
 ([_schema_productos_js__WEBPACK_IMPORTED_MODULE_1__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -11908,7 +12107,7 @@ class ProductosModel {
         }
         const existingProduct = await _schema_productos_js__WEBPACK_IMPORTED_MODULE_1__/* .Productos */ .A.findOne({
           where: {
-            [sequelize__WEBPACK_IMPORTED_MODULE_4__.Op.or]: [{
+            [sequelize__WEBPACK_IMPORTED_MODULE_5__.Op.or]: [{
               id_sap: datos.id_sap
             }, {
               nombre: datos.nombre
@@ -11929,7 +12128,7 @@ class ProductosModel {
           });
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_2__/* .ValidationError */ .yI(`Ya existe un producto con el mismo ${duplicateField}`);
         }
-        await _schema_productos_js__WEBPACK_IMPORTED_MODULE_1__/* .Productos */ .A.create(datos, {
+        await _schema_productos_js__WEBPACK_IMPORTED_MODULE_1__/* .Productos */ .A.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_4__/* .sanitizeFields */ .b)(datos, ['id_sap', 'nombre', 'descripcion', 'unidad_medida']), {
           transaction
         });
         return {
@@ -12345,30 +12544,35 @@ class ProductosSolicitudModel {
     noExistencia,
     transaction
   }) {
-    let ultimaReceta = null;
     try {
-      const estadosPromesas = data.estados.map(async estado => {
+      const idsRecetas = data.estados.map(e => e.id_receta);
+      const recetas = await _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_0__/* .SolicitudProductos */ .y.findAll({
+        where: {
+          id_receta: idsRecetas
+        },
+        transaction
+      });
+      const recetaMap = Object.fromEntries(recetas.map(r => [r.id_receta, r]));
+      for (const estado of data.estados) {
         if (!estado.existe) {
           noExistencia.push({
             id_receta: estado.id_receta
           });
         }
-        const receta = await _schema_solicitud_receta_js__WEBPACK_IMPORTED_MODULE_0__/* .SolicitudProductos */ .y.findByPk(estado.id_receta, {
-          transaction
-        });
+        const receta = recetaMap[estado.id_receta];
         if (!receta) {
           throw new Error(`Producto ${estado.id_receta} no encontrado`);
         }
         receta.status = estado.existe;
+      }
+      for (const receta of Object.values(recetaMap)) {
         await receta.save({
           transaction
         });
-        ultimaReceta = receta;
-      });
-      await Promise.all(estadosPromesas);
-      return ultimaReceta;
+      }
+      return recetas[recetas.length - 1] || null;
     } catch (error) {
-      console.log(error);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error(error);
       if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw error;
       throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .DatabaseError */ .a$('Error al procesar estados productos');
     }
@@ -12455,7 +12659,7 @@ class ProductosSolicitudModel {
         idUsuarioSolicita: item.idUsuarioSolicita
       }));
     } catch (error) {
-      console.log(error);
+      _utils_logger_js__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A.error(error);
       if (error instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw error;
       throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .DatabaseError */ .a$('Error al obtener datos usuario solicitante');
     }
@@ -12754,8 +12958,10 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(2551);
 /* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(3014);
 /* harmony import */ var _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(7084);
+/* harmony import */ var _utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(9948);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__]);
 ([_schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__, _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -13143,7 +13349,7 @@ class UsuarioModel {
   static async create({
     data
   }) {
-    try {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__/* .DbHelper */ .D.withTransaction(async transaction => {
       // Verificar si se proporcionaron los parámetros requeridos
       if (!data.usuario || !data.email || !data.password || !data.rol || !data.empresa) {
         throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Datos requeridos no proporcionados');
@@ -13153,21 +13359,20 @@ class UsuarioModel {
         where: {
           usuario: data.usuario,
           email: data.email
-        }
+        },
+        transaction
       });
       if (usuario) throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('El usuario o email ya existe');
       // creamos el usuario
-      const newUser = await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.create({
-        ...data
+      const allowedFields = ['nombre', 'usuario', 'email', 'password', 'empresa', 'ranchos', 'variedad'];
+      const newUser = await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.create((0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_8__/* .sanitizeFields */ .b)(data, allowedFields), {
+        transaction
       });
       return {
         message: `usuario registrado exitosamente ${data.nombre}`,
         user: newUser
       };
-    } catch (e) {
-      if (e instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw e;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .DatabaseError */ .a$('Error al crear usuario');
-    }
+    });
   }
 
   // para actualizar datos de usuario
@@ -13175,30 +13380,32 @@ class UsuarioModel {
     id,
     data
   }) {
-    try {
+    return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__/* .DbHelper */ .D.withTransaction(async transaction => {
       // Verificar si se proporcionaron los parámetros requeridos
       if (!id || !data.nombre || !data.email || !data.password || !data.rol || !data.empresa) {
         throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Datos requeridos no proporcionados');
       }
       // verificamos si existe alguna empresa con el id proporcionado
-      const usuario = await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.findByPk(id);
+      const usuario = await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.findByPk(id, {
+        transaction
+      });
       if (!usuario) return {
         error: 'usuario no encontrado'
       };
-      // Actualiza solo los campos que se han proporcionado
-      if (data.nombre) usuario.nombre = data.nombre;
-      if (data.email) usuario.email = data.email;
-      if (data.rol) usuario.rol = data.rol;
-      if (data.empresa) usuario.empresa = data.empresa;
-      await usuario.save();
+      // Actualiza solo los campos permitidos (sin rol)
+      const allowedFields = ['nombre', 'email', 'empresa'];
+      const safeData = (0,_utils_sanitizeFields_js__WEBPACK_IMPORTED_MODULE_8__/* .sanitizeFields */ .b)(data, allowedFields);
+      if (safeData.nombre) usuario.nombre = safeData.nombre;
+      if (safeData.email) usuario.email = safeData.email;
+      if (safeData.empresa) usuario.empresa = safeData.empresa;
+      await usuario.save({
+        transaction
+      });
       return {
         message: 'usuario actualizada correctamente',
         rol: data.rol
       };
-    } catch (e) {
-      if (e instanceof _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .CustomError */ .eo) throw e;
-      throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .DatabaseError */ .a$('Error al actualizar usuario');
-    }
+    });
   }
 
   // funcion login
@@ -13219,9 +13426,41 @@ class UsuarioModel {
             usuario: user
           }
         });
-        if (!usuario) throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .NotFoundError */ .m_('Usuario no encontrado');
-        const isValidPassword = await bcryptjs__WEBPACK_IMPORTED_MODULE_1__["default"].compare(password, usuario.password);
-        if (!isValidPassword) throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Contraseña incorrecta');
+
+        // Check account lockout
+        if (usuario && usuario.lockout_until && new Date(usuario.lockout_until) > new Date()) {
+          const remainingMs = new Date(usuario.lockout_until) - new Date();
+          const remainingMin = Math.ceil(remainingMs / 60000);
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI(`Cuenta bloqueada. Intente de nuevo en ${remainingMin} minutos`);
+        }
+        const isValidPassword = usuario ? await bcryptjs__WEBPACK_IMPORTED_MODULE_1__["default"].compare(password, usuario.password) : false;
+        if (!usuario || !isValidPassword) {
+          if (usuario) {
+            const attempts = (usuario.failed_attempts || 0) + 1;
+            const updateData = {
+              failed_attempts: attempts
+            };
+            if (attempts >= 5) {
+              updateData.lockout_until = new Date(Date.now() + 15 * 60 * 1000);
+            }
+            await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.update(updateData, {
+              where: {
+                id: usuario.id
+              }
+            });
+          }
+          throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Credenciales inválidas');
+        }
+
+        // Login exitoso — resetear contadores
+        await _schema_usuarios_js__WEBPACK_IMPORTED_MODULE_0__/* .Usuario */ .P.update({
+          failed_attempts: 0,
+          lockout_until: null
+        }, {
+          where: {
+            id: usuario.id
+          }
+        });
 
         // creamos jwt
         const token = jsonwebtoken__WEBPACK_IMPORTED_MODULE_2__["default"].sign({
@@ -13301,7 +13540,7 @@ class UsuarioModel {
   }) {
     return await _utils_dbHelper_js__WEBPACK_IMPORTED_MODULE_7__/* .DbHelper */ .D.withTransaction(async transaction => {
       try {
-        console.log('cambiar contraseña Admin', id, newPassword);
+        logger.debug('cambiar contraseña Admin', id);
         // Verificar si se proporcionaron los parámetros requeridos
         if (!id || !newPassword) {
           throw new _utils_CustomError_js__WEBPACK_IMPORTED_MODULE_5__/* .ValidationError */ .yI('Datos requeridos no proporcionados');
@@ -13825,7 +14064,10 @@ class AsignacionesController {
 }
 // EXTERNAL MODULE: ./src/middlewares/upload.js + 1 modules
 var upload = __webpack_require__(5830);
+// EXTERNAL MODULE: ./src/middlewares/fileValidation.js + 1 modules
+var fileValidation = __webpack_require__(9645);
 ;// ./src/routes/asignaciones.routes.js
+
 
 
 
@@ -13838,9 +14080,9 @@ const createAsignacionesRouter = ({
   });
 
   // Obtener centros de coste. pasamos
-  router.post('/asignaciones', upload/* uploadResponsiva */.m1.single('responsiva'), asignacionesController.agregarAsignacion);
+  router.post('/asignaciones', upload/* uploadResponsiva */.m1.single('responsiva'), (0,fileValidation/* validateUpload */.g)('responsiva'), asignacionesController.agregarAsignacion);
   router.put('/asignaciones/:id', asignacionesController.editarAsignacion);
-  router.put('/asignaciones/responsiva/:id', upload/* uploadResponsiva */.m1.single('responsiva'), asignacionesController.editarResponsiva);
+  router.put('/asignaciones/responsiva/:id', upload/* uploadResponsiva */.m1.single('responsiva'), (0,fileValidation/* validateUpload */.g)('responsiva'), asignacionesController.editarResponsiva);
   return router;
 };
 
@@ -14850,7 +15092,10 @@ class EquiposController {
 }
 // EXTERNAL MODULE: ./src/middlewares/upload.js + 1 modules
 var upload = __webpack_require__(5830);
+// EXTERNAL MODULE: ./src/middlewares/fileValidation.js + 1 modules
+var fileValidation = __webpack_require__(9645);
 ;// ./src/routes/equipos.routes.js
+
 
 
 
@@ -14867,12 +15112,62 @@ const createEquiposRouter = ({
   router.post('/equipos', equiposController.agregarActivo);
   router.put('/equipos/editar/:id', equiposController.editarActivo);
   router.put('/equipo/estado/:id', equiposController.cambiarEstado);
-  router.put('/equipo/:id', upload/* uploadArchivosActivos */.QE.single('foto'), equiposController.agregarFoto);
-  router.put('/equipo/factura/:id', upload/* uploadArchivosActivos */.QE.single('factura'), equiposController.agregarFactura);
-  router.put('/equipo/baja/:id', upload/* uploadArchivosActivos */.QE.single('baja'), equiposController.agregarBaja);
+  router.put('/equipo/:id', upload/* uploadArchivosActivos */.QE.single('foto'), (0,fileValidation/* validateUpload */.g)('foto'), equiposController.agregarFoto);
+  router.put('/equipo/factura/:id', upload/* uploadArchivosActivos */.QE.single('factura'), (0,fileValidation/* validateUpload */.g)('factura'), equiposController.agregarFactura);
+  router.put('/equipo/baja/:id', upload/* uploadArchivosActivos */.QE.single('baja'), (0,fileValidation/* validateUpload */.g)('baja'), equiposController.agregarBaja);
   router.delete('/equipos/:id', equiposController.eliminarActivo);
   return router;
 };
+
+/***/ },
+
+/***/ 1627
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   m: () => (/* binding */ createHealthRouter)
+/* harmony export */ });
+/* harmony import */ var express__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2674);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_db_db_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+function createHealthRouter() {
+  const router = (0,express__WEBPACK_IMPORTED_MODULE_0__.Router)();
+  router.get('/live', (req, res) => {
+    res.status(200).json({
+      status: 'UP',
+      timestamp: new Date().toISOString()
+    });
+  });
+  router.get('/ready', async (req, res) => {
+    try {
+      await _db_db_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.authenticate();
+      res.status(200).json({
+        status: 'UP',
+        checks: {
+          database: 'UP',
+          timestamp: new Date().toISOString()
+        }
+      });
+    } catch (error) {
+      res.status(503).json({
+        status: 'DOWN',
+        checks: {
+          database: 'DOWN',
+          error: error.message,
+          timestamp: new Date().toISOString()
+        }
+      });
+    }
+  });
+  return router;
+}
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -14887,8 +15182,10 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _controller_mezclas_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(7392);
 /* harmony import */ var _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9276);
 /* harmony import */ var _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(5830);
+/* harmony import */ var _middlewares_fileValidation_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(9645);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_mezclas_controller_js__WEBPACK_IMPORTED_MODULE_1__, _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_2__]);
 ([_controller_mezclas_controller_js__WEBPACK_IMPORTED_MODULE_1__, _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 
@@ -14902,10 +15199,12 @@ const createMezclasRouter = ({
   });
   const almacenController = new _controller_almacen_controller_js__WEBPACK_IMPORTED_MODULE_2__/* .AlmacenController */ .k();
 
+  // Almacenes - obtener almacenes asignados a un usuario solicitante
+  router.get('/mezclas/almacenes', almacenController.getAlmacenesByUsuario);
   // Crear solicitud
   router.post('/mezclas/registro', mezclasController.create); // crear solicitud
   // registar solicitud master
-  router.post('/mezclas/registrar', _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_3__/* .uploadFotoMezclas */ .Pv.single('imagen'), mezclasController.registrarSolicitud); // registrar mezcla por administrador
+  router.post('/mezclas/registrar', _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_3__/* .uploadFotoMezclas */ .Pv.single('imagen'), (0,_middlewares_fileValidation_js__WEBPACK_IMPORTED_MODULE_4__/* .validateUpload */ .g)('imagen'), mezclasController.registrarSolicitud); // registrar mezcla por administrador
   router.post('/mezclas/validacion', mezclasController.validacion); // confirmacion de solicitudes para mandar a almacen
   // obtener solicitud
   // router.get('/mezclas/solicitadas/:status', mezclasController.obtenerTablaMezclasEmpresa) // obtener mezclas por estatus
@@ -14915,7 +15214,7 @@ const createMezclasRouter = ({
   router.get('/mezclas/catalogo', mezclasController.catalogoSolicitudes);
   router.get('/mezclas/:id', mezclasController.obtenerTablaMezclasId); // obtener mezclas con id
   // actualizar
-  router.put('/mezclas/cerrar/:idSolicitud', _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_3__/* .uploadFotoMezclas */ .Pv.single('imagen'), mezclasController.cerrarSolicitid); // cerrar mezcla
+  router.put('/mezclas/cerrar/:idSolicitud', _middlewares_upload_js__WEBPACK_IMPORTED_MODULE_3__/* .uploadFotoMezclas */ .Pv.single('imagen'), (0,_middlewares_fileValidation_js__WEBPACK_IMPORTED_MODULE_4__/* .validateUpload */ .g)('imagen'), mezclasController.cerrarSolicitid); // cerrar mezcla
   router.patch('/mezclas/solicitudProceso/:idSolicitud', mezclasController.estadoProceso); // actualizar estado proceso
   router.patch('/mezclas/validacion/:idSolicitud', mezclasController.validaciones); // ✔
   router.patch('/mezclas/cancelar/:idSolicitud', mezclasController.cancelar); // actualizar mensaje de notificacion
@@ -14928,9 +15227,6 @@ const createMezclasRouter = ({
 
   // duplicar
   router.post('/mezclas/duplicar/:idSolicitud', mezclasController.duplicar);
-
-  // Almacenes - obtener almacenes asignados a un usuario solicitante
-  router.get('/mezclas/almacenes/:idUsuario', almacenController.getAlmacenesByUsuario);
   return router;
 };
 __webpack_async_result__();
@@ -14954,10 +15250,14 @@ var external_express_ = __webpack_require__(2674);
 ;// ./src/routes/pdf.routes.js
 
 
+function sanitizePdf(str) {
+  if (!str) return '';
+  return String(str).replace(/[\\()]/g, '\\$&').replace(/<[^>]*>/g, '').substring(0, 500);
+}
 const createPdfRouter = () => {
   const router = (0,external_express_.Router)();
   router.get('/acta-baja', (req, res) => {
-    // Extraer parámetros de la consulta
+    // Extraer parámetros de la consulta y sanitizar
     const {
       equipo,
       marca,
@@ -14968,7 +15268,17 @@ const createPdfRouter = () => {
       fechaBaja,
       lugarBaja,
       funcionBaja
-    } = req.query;
+    } = {
+      equipo: sanitizePdf(req.query.equipo),
+      marca: sanitizePdf(req.query.marca),
+      modelo: sanitizePdf(req.query.modelo),
+      noSerie: sanitizePdf(req.query.noSerie),
+      tag: sanitizePdf(req.query.tag),
+      motivo: sanitizePdf(req.query.motivo),
+      fechaBaja: sanitizePdf(req.query.fechaBaja),
+      lugarBaja: sanitizePdf(req.query.lugarBaja),
+      funcionBaja: sanitizePdf(req.query.funcionBaja)
+    };
 
     // Configurar documento PDF
     const doc = new __WEBPACK_EXTERNAL_MODULE_pdfkit_default__({
@@ -15098,7 +15408,10 @@ __webpack_require__.d(__webpack_exports__, {
 var external_express_ = __webpack_require__(2674);
 // EXTERNAL MODULE: ./src/utils/asyncHandler.js
 var asyncHandler = __webpack_require__(6466);
+// EXTERNAL MODULE: ./src/utils/logger.js + 3 modules
+var logger = __webpack_require__(3014);
 ;// ./src/controller/produccion.controller.js
+
 
 class ProduccionController {
   constructor({
@@ -15110,7 +15423,6 @@ class ProduccionController {
     const {
       user
     } = req.session;
-    const logger = req.logger;
     const {
       usuario,
       empresa,
@@ -15141,12 +15453,12 @@ class ProduccionController {
         fechaFinal
       }
     };
-    logger.info('Iniciando controlador de solicitud de reporte de mezclas', logContext);
+    logger/* default */.A.info('Iniciando controlador de solicitud de reporte de mezclas', logContext);
     const resultado = await this.produccionModel.solicitudReporte({
       empresa: user.empresa,
       rol: user.rol,
       idUsuario: user.id,
-      logger,
+      logger: logger/* default */.A,
       logContext,
       filtros: {
         usuario,
@@ -15166,7 +15478,7 @@ class ProduccionController {
         error: `${resultado.error}`
       });
     }
-    logger.info('Finalizando controlador de solicitud de reporte de mezclas', logContext);
+    logger/* default */.A.info('Finalizando controlador de solicitud de reporte de mezclas', logContext);
     res.json(resultado);
   });
   descargarEcxel = async (req, res) => {
@@ -15184,7 +15496,7 @@ class ProduccionController {
       res.setHeader('Content-Disposition', 'attachment; filename=solicitudes.xlsx');
       res.send(buffer);
     } catch (error) {
-      console.error('Error al crear la solicitud:', error);
+      logger/* default */.A.error('Error al crear la solicitud:', error);
       res.status(500).json({
         mensaje: 'Ocurrió un error al crear la solicitud'
       });
@@ -15203,20 +15515,19 @@ class ProduccionController {
     const {
       user
     } = req.session;
-    const logger = req.logger;
     const logContext = {
       operation: 'descargar reporte',
       userName: user.nombre,
       userRol: user.rol,
       userId: user.id
     };
-    logger.info('Iniciando controlador de descarga reprote', logContext);
+    logger/* default */.A.info('Iniciando controlador de descarga reprote', logContext);
     const buffer = await this.produccionModel.descargarReporte({
       datos: req.body,
       logContext,
-      logger
+      logger: logger/* default */.A
     });
-    logger.info('Finalizando controlador de descarga reprote', logContext);
+    logger/* default */.A.info('Finalizando controlador de descarga reprote', logContext);
     // Configurar las cabeceras para la descarga del archivo
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', 'attachment; filename=solicitudes.xlsx');
@@ -15226,14 +15537,13 @@ class ProduccionController {
     const {
       user
     } = req.session;
-    const logger = req.logger;
     const logContext = {
       operation: 'descargar reporte v2',
       userName: user.nombre,
       userRol: user.rol,
       userId: user.id
     };
-    logger.info('Iniciando Controlador descarga reporte', logContext);
+    logger/* default */.A.info('Iniciando Controlador descarga reporte', logContext);
     const buffer = await this.produccionModel.descargarReporteV2({
       datos: req.body
     });
@@ -15242,7 +15552,7 @@ class ProduccionController {
         error: `${buffer.error}`
       });
     }
-    logger.info('Finalizando Controlador descarga reporte', logContext);
+    logger/* default */.A.info('Finalizando Controlador descarga reporte', logContext);
 
     // Configurar las cabeceras para la descarga del archivo
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -15256,7 +15566,6 @@ class ProduccionController {
     const {
       empresa
     } = req.params;
-    const logger = req.logger;
     const logContext = {
       operation: 'Obteniendo datos reporte pendiente',
       name: user.nombre,
@@ -15266,20 +15575,20 @@ class ProduccionController {
       }
     };
     let buffer;
-    logger.info('Iniciando Controlador', logContext);
+    logger/* default */.A.info('Iniciando Controlador', logContext);
     if (empresa === 'todo') {
       buffer = await this.produccionModel.descargarReportePendientesCompleto({
-        logger,
+        logger: logger/* default */.A,
         logContext
       });
     } else {
       buffer = await this.produccionModel.descargarReportePendientes({
         empresa: empresa || user.empresa,
-        logger,
+        logger: logger/* default */.A,
         logContext
       });
     }
-    logger.info('Controldaor Finalizado', logContext);
+    logger/* default */.A.info('Controldaor Finalizado', logContext);
     // Configurar las cabeceras para la descarga del archivo
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', 'attachment; filename=solicitudes.xlsx');
@@ -15299,7 +15608,7 @@ class ProduccionController {
       }
       res.json(buffer);
     } catch (error) {
-      console.error('Error al crear la solicitud:', error);
+      logger/* default */.A.error('Error al crear la solicitud:', error);
       res.status(500).json({
         mensaje: 'Ocurrió un error al crear la solicitud'
       });
@@ -15310,7 +15619,7 @@ class ProduccionController {
       const activosFijos = await this.produccionModel.ObtenerActivosFijos();
       res.json(activosFijos);
     } catch (error) {
-      console.error('Error al crear la solicitud:', error);
+      logger/* default */.A.error('Error al crear la solicitud:', error);
       res.status(500).json({
         mensaje: 'Ocurrió un error al crear la solicitud'
       });
@@ -15328,7 +15637,7 @@ class ProduccionController {
       const activosBaja = await this.produccionModel.ObtenerActivosBaja();
       res.json(activosBaja);
     } catch (error) {
-      console.error('Error al crear la solicitud:', error);
+      logger/* default */.A.error('Error al crear la solicitud:', error);
       res.status(500).json({
         mensaje: 'Ocurrió un error al crear la solicitud'
       });
@@ -15339,7 +15648,7 @@ class ProduccionController {
       const asignacionHistorial = await this.produccionModel.ObtenerAsignacionHistorial();
       res.json(asignacionHistorial);
     } catch (error) {
-      console.error('Error al crear la solicitud:', error);
+      logger/* default */.A.error('Error al crear la solicitud:', error);
       res.status(500).json({
         mensaje: 'Ocurrió un error al crear la solicitud'
       });
@@ -15714,8 +16023,8 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _controller_pages_mezclas_page_controller_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9758);
 /* harmony import */ var _controller_pages_admin_page_controller_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(674);
 /* harmony import */ var _controller_pages_common_page_controller_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(50);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_pages_activos_page_controller_js__WEBPACK_IMPORTED_MODULE_1__, _controller_pages_mezclas_page_controller_js__WEBPACK_IMPORTED_MODULE_2__]);
-([_controller_pages_activos_page_controller_js__WEBPACK_IMPORTED_MODULE_1__, _controller_pages_mezclas_page_controller_js__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_pages_activos_page_controller_js__WEBPACK_IMPORTED_MODULE_1__, _controller_pages_mezclas_page_controller_js__WEBPACK_IMPORTED_MODULE_2__, _controller_pages_common_page_controller_js__WEBPACK_IMPORTED_MODULE_4__]);
+([_controller_pages_activos_page_controller_js__WEBPACK_IMPORTED_MODULE_1__, _controller_pages_mezclas_page_controller_js__WEBPACK_IMPORTED_MODULE_2__, _controller_pages_common_page_controller_js__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
 
 
@@ -15800,7 +16109,7 @@ __webpack_async_result__();
 
 /***/ },
 
-/***/ 6989
+/***/ 5769
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -15886,10 +16195,12 @@ const isValidBase64 = str => {
 };
 ;// external "uuid"
 
-;// external "fs/promises"
-
+// EXTERNAL MODULE: external "fs/promises"
+var promises_ = __webpack_require__(7932);
 // EXTERNAL MODULE: external "path"
 var external_path_ = __webpack_require__(2521);
+// EXTERNAL MODULE: external "url"
+var external_url_ = __webpack_require__(6887);
 // EXTERNAL MODULE: ./src/utils/logger.js + 3 modules
 var logger = __webpack_require__(3014);
 // EXTERNAL MODULE: ./src/utils/CustomError.js
@@ -15900,6 +16211,10 @@ var CustomError = __webpack_require__(2551);
 
 
 
+
+const uploads_controller_filename = (0,external_url_.fileURLToPath)("file:///C:/Users/ZARAGOZA051/Desktop/LGZ2024/src/controller/uploads.controller.js");
+const uploads_controller_dirname = (0,external_path_.dirname)(uploads_controller_filename);
+const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 class UploadsController {
   agregarImagenes = async (req, res) => {
     try {
@@ -15909,7 +16224,11 @@ class UploadsController {
 
       // Extraer extensión y datos
       const matches = image.match(/^data:image\/(.*?);base64,/);
-      const fileExtension = matches[1];
+      if (!matches) throw new CustomError/* ValidationError */.yI('Formato de imagen inválido');
+      const fileExtension = matches[1].toLowerCase();
+      if (!ALLOWED_EXTENSIONS.includes(fileExtension)) {
+        throw new CustomError/* ValidationError */.yI('Tipo de imagen no permitido');
+      }
       const base64Data = image.replace(/^data:image\/\w+;base64,/, '');
 
       // Generar nombre único
@@ -15917,7 +16236,7 @@ class UploadsController {
       const filePath = (0,external_path_.join)(process.cwd(), 'uploads', 'images', fileName);
 
       // Guardar archivo
-      await __WEBPACK_EXTERNAL_MODULE_fs_promises_f8dae9d1_writeFile__(filePath, base64Data, 'base64');
+      await (0,promises_.writeFile)(filePath, base64Data, 'base64');
       res.json({
         message: 'Imagen guardada correctamente',
         fileName,
@@ -15941,7 +16260,12 @@ class UploadsController {
         filename
       } = req.params;
       logger/* default */.A.debug('filename', filename);
-      const imagePath = (0,external_path_.join)(__dirname, '..', 'uploads', 'images', filename);
+      const safeFilename = (0,external_path_.basename)(filename);
+      const uploadsBase = (0,external_path_.resolve)(uploads_controller_dirname, '..', 'uploads', 'images');
+      const imagePath = (0,external_path_.resolve)(uploadsBase, safeFilename);
+      if (!imagePath.startsWith(uploadsBase)) {
+        throw new CustomError/* ValidationError */.yI('Ruta de imagen inválida');
+      }
       res.sendFile(imagePath, err => {
         if (err) {
           logger/* default */.A.error(`Error al enviar imagen:${err}`);
@@ -15982,9 +16306,11 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var express__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2674);
 /* harmony import */ var _controller_usuario_controller_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4657);
 /* harmony import */ var _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(936);
+/* harmony import */ var _middlewares_rateLimit_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(9250);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__]);
 var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_async_dependencies_result__[0];
+
 
 
 
@@ -16005,11 +16331,10 @@ const createUsuarioRouter = ({
   router.get('/:id', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.getOne);
   router.patch('/:id', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.update);
   router.delete('/:id', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.delete);
-  router.put('/:id', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, usuarioController.changePassword);
+  router.put('/:id', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_2__/* .authenticate */ .QF, _middlewares_rateLimit_js__WEBPACK_IMPORTED_MODULE_3__/* .passwordChangeLimiter */ .a, usuarioController.changePassword);
   // rutas de inicio de sesion
-  router.post('/login', usuarioController.login); // logear usuario
-  router.get('/verify-token', usuarioController.verifyToken); // verificar token sin autenticación
-
+  router.post('/login', _middlewares_rateLimit_js__WEBPACK_IMPORTED_MODULE_3__/* .loginLimiter */ .G1, usuarioController.login);
+  router.get('/verify-token', usuarioController.verifyToken);
   return router;
 };
 __webpack_async_result__();
@@ -17776,6 +18101,46 @@ __webpack_async_result__();
 
 /***/ },
 
+/***/ 2133
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   f: () => (/* binding */ TokenBlacklist)
+/* harmony export */ });
+/* harmony import */ var sequelize__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(8265);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_db_db_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_db_db_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const tokenBlacklistConfig = {
+  id: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true,
+    allowNull: false
+  },
+  token_hash: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.STRING(64),
+    allowNull: false,
+    unique: true
+  },
+  expires_at: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.DATE,
+    allowNull: false
+  }
+};
+const TokenBlacklist = _db_db_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.define('token_blacklist', tokenBlacklistConfig, {
+  tableName: 'token_blacklist',
+  timestamps: false
+});
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
 /***/ 4180
 (__webpack_module__, __webpack_exports__, __webpack_require__) {
 
@@ -17955,6 +18320,15 @@ const usuarioConfig = {
         msg: 'La variedad debe tener entre 0 y 50 caracteres'
       }
     }
+  },
+  failed_attempts: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.INTEGER,
+    allowNull: true,
+    defaultValue: 0
+  },
+  lockout_until: {
+    type: sequelize__WEBPACK_IMPORTED_MODULE_0__.DataTypes.DATE,
+    allowNull: true
   }
 };
 const Usuario = _db_db_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.define('usuarios', usuarioConfig, {
@@ -18048,7 +18422,7 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var swagger_ui_express__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(3158);
 /* harmony import */ var _utils_swagger_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(6210);
 /* harmony import */ var _utils_logger_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(3014);
-/* harmony import */ var _config_paths_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(1566);
+/* harmony import */ var _config_paths_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(8165);
 /* harmony import */ var _controller_pages_common_page_controller_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(50);
 /* harmony import */ var _middlewares_cors_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(1764);
 /* harmony import */ var _middlewares_validateJsonMiddleware_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(702);
@@ -18065,7 +18439,7 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _routes_produccion_routes_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(3066);
 /* harmony import */ var _routes_equipos_routes_js__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(5665);
 /* harmony import */ var _routes_empleados_routes_js__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(7573);
-/* harmony import */ var _routes_uploads_routes_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(6989);
+/* harmony import */ var _routes_uploads_routes_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(5769);
 /* harmony import */ var _routes_asignaciones_routes_js__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(3255);
 /* harmony import */ var _routes_catalogo_corporativo_routes_js__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(7227);
 /* harmony import */ var _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(1189);
@@ -18074,20 +18448,22 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony import */ var _routes_almacenes_routes_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(7116);
 /* harmony import */ var _routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(1344);
 /* harmony import */ var _routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(2210);
-/* harmony import */ var _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(2477);
-/* harmony import */ var _models_centro_models_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(7818);
-/* harmony import */ var _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(2020);
-/* harmony import */ var _models_productos_models_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(9594);
-/* harmony import */ var _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(1954);
-/* harmony import */ var _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(7069);
-/* harmony import */ var _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(1899);
-/* harmony import */ var _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(8015);
-/* harmony import */ var _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(9633);
-/* harmony import */ var _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(3724);
-/* harmony import */ var _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(1148);
-/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(9815);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__, _routes_protected_routes_js__WEBPACK_IMPORTED_MODULE_18__, _routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__, _routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__, _routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__, _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__, _routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__, _routes_almacenes_routes_js__WEBPACK_IMPORTED_MODULE_33__, _routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__, _routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_36__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_37__, _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_38__, _models_productos_models_js__WEBPACK_IMPORTED_MODULE_39__, _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_40__, _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_41__, _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_42__, _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_43__, _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_44__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_45__, _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_46__, _db_db_js__WEBPACK_IMPORTED_MODULE_47__]);
-([_middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__, _routes_protected_routes_js__WEBPACK_IMPORTED_MODULE_18__, _routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__, _routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__, _routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__, _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__, _routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__, _routes_almacenes_routes_js__WEBPACK_IMPORTED_MODULE_33__, _routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__, _routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_36__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_37__, _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_38__, _models_productos_models_js__WEBPACK_IMPORTED_MODULE_39__, _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_40__, _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_41__, _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_42__, _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_43__, _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_44__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_45__, _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_46__, _db_db_js__WEBPACK_IMPORTED_MODULE_47__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _routes_health_routes_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(1627);
+/* harmony import */ var csrf_csrf__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(8205);
+/* harmony import */ var _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(2477);
+/* harmony import */ var _models_centro_models_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(7818);
+/* harmony import */ var _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(2020);
+/* harmony import */ var _models_productos_models_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(9594);
+/* harmony import */ var _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(1954);
+/* harmony import */ var _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(7069);
+/* harmony import */ var _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(1899);
+/* harmony import */ var _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(8015);
+/* harmony import */ var _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(9633);
+/* harmony import */ var _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(3724);
+/* harmony import */ var _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(1148);
+/* harmony import */ var _db_db_js__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(9815);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_controller_pages_common_page_controller_js__WEBPACK_IMPORTED_MODULE_11__, _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__, _routes_protected_routes_js__WEBPACK_IMPORTED_MODULE_18__, _routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__, _routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__, _routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__, _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__, _routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__, _routes_almacenes_routes_js__WEBPACK_IMPORTED_MODULE_33__, _routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__, _routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__, _routes_health_routes_js__WEBPACK_IMPORTED_MODULE_36__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_38__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_39__, _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_40__, _models_productos_models_js__WEBPACK_IMPORTED_MODULE_41__, _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_42__, _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_43__, _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_44__, _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_45__, _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_46__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_47__, _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_48__, _db_db_js__WEBPACK_IMPORTED_MODULE_49__]);
+([_controller_pages_common_page_controller_js__WEBPACK_IMPORTED_MODULE_11__, _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__, _routes_protected_routes_js__WEBPACK_IMPORTED_MODULE_18__, _routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__, _routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__, _routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__, _routes_dashboard_routes_js__WEBPACK_IMPORTED_MODULE_30__, _routes_push_routes_js__WEBPACK_IMPORTED_MODULE_32__, _routes_almacenes_routes_js__WEBPACK_IMPORTED_MODULE_33__, _routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__, _routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__, _routes_health_routes_js__WEBPACK_IMPORTED_MODULE_36__, _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_38__, _models_centro_models_js__WEBPACK_IMPORTED_MODULE_39__, _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_40__, _models_productos_models_js__WEBPACK_IMPORTED_MODULE_41__, _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_42__, _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_43__, _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_44__, _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_45__, _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_46__, _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_47__, _models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_48__, _db_db_js__WEBPACK_IMPORTED_MODULE_49__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
 
 
@@ -18134,6 +18510,8 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_mid
 
 
 
+
+
 // Models
 
 
@@ -18167,6 +18545,16 @@ const startServer = async options => {
   app.set('views', _config_paths_js__WEBPACK_IMPORTED_MODULE_10__/* .paths */ .f.views);
   app.set('view engine', 'ejs');
   app.set('trust proxy', 1);
+
+  // Redirect HTTP→HTTPS en producción
+  if (MODE !== 'development') {
+    app.use((req, res, next) => {
+      if (req.headers['x-forwarded-proto'] !== 'https') {
+        return res.redirect(301, `https://${req.headers.host}${req.url}`);
+      }
+      next();
+    });
+  }
 
   // Middlewares
   if (MODE === 'development') {
@@ -18234,7 +18622,9 @@ const startServer = async options => {
       preload: true
     },
     noSniff: true,
-    frameguard: false,
+    frameguard: {
+      action: 'sameorigin'
+    },
     hidePoweredBy: true,
     referrerPolicy: {
       policy: 'strict-origin-when-cross-origin'
@@ -18252,20 +18642,55 @@ const startServer = async options => {
 
   // Configurar middleware para cookies y validar JSON en los request
   app.use((0,cookie_parser__WEBPACK_IMPORTED_MODULE_4__["default"])());
+
+  // CSRF Protection (producción)
+  const {
+    generateCsrfToken,
+    doubleCsrfProtection
+  } = (0,csrf_csrf__WEBPACK_IMPORTED_MODULE_37__.doubleCsrf)({
+    getSecret: () => process.env.CSRF_SECRET || crypto__WEBPACK_IMPORTED_MODULE_5__["default"].randomBytes(32).toString('hex'),
+    getSessionIdentifier: req => req.ip || req.connection.remoteAddress || 'unknown',
+    cookieName: 'csrf-token',
+    cookieOptions: {
+      httpOnly: true,
+      sameSite: 'strict',
+      secure: MODE !== 'development',
+      path: '/'
+    },
+    size: 64,
+    getTokenFromRequest: req => req.headers['x-csrf-token']
+  });
+  if (MODE !== 'development') {
+    app.use(doubleCsrfProtection);
+  }
+
+  // Exponer generateToken en res.locals para las vistas
+  app.use((req, res, next) => {
+    try {
+      res.locals.csrfToken = generateCsrfToken(req, res);
+    } catch (err) {
+      console.warn('CSRF token fallback usado:', err.message);
+      res.locals.csrfToken = crypto__WEBPACK_IMPORTED_MODULE_5__["default"].randomBytes(32).toString('hex');
+    }
+    next();
+  });
   app.use(_middlewares_validateJsonMiddleware_js__WEBPACK_IMPORTED_MODULE_13__/* .validateJSON */ .B);
   app.use((0,_middlewares_cors_js__WEBPACK_IMPORTED_MODULE_12__/* .corsMiddleware */ .C)());
   app.disable('x-powered-by');
   app.use(body_parser__WEBPACK_IMPORTED_MODULE_3__["default"].json({
-    limit: '50mb'
+    limit: '10mb'
   }));
   app.use(body_parser__WEBPACK_IMPORTED_MODULE_3__["default"].urlencoded({
-    limit: '50mb',
+    limit: '10mb',
     extended: true
   }));
   if (MODE !== 'development') {
     _utils_logger_js__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A.info('🔒 limite de peticiones por IP Activado'); // eslint-disable-line no-console
-    app.use(_middlewares_rateLimit_js__WEBPACK_IMPORTED_MODULE_15__/* .apiLimiter */ .N); // Limitar el número de peticiones por IP
+    app.use(_middlewares_rateLimit_js__WEBPACK_IMPORTED_MODULE_15__/* .apiLimiter */ .Nu); // Limitar el número de peticiones por IP
   }
+
+  // Health check endpoints (público)
+  app.use('/health', (0,_routes_health_routes_js__WEBPACK_IMPORTED_MODULE_36__/* .createHealthRouter */ .m)());
 
   // Validar que la documentación está disponible solo en desarrollo
   if (MODE === 'development') {
@@ -18278,34 +18703,34 @@ const startServer = async options => {
   app.use('/api/usuarios-ranchos', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_usuario_ranchos_routes_js__WEBPACK_IMPORTED_MODULE_34__/* .createUsuarioRanchosRouter */ .w)());
   app.use('/api/usuarios-permisos', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_usuario_permisos_routes_js__WEBPACK_IMPORTED_MODULE_35__/* .createUsuarioPermisosRouter */ .A)());
   app.use('/api/usuario/', (0,_routes_usuario_routes_js__WEBPACK_IMPORTED_MODULE_19__/* .createUsuarioRouter */ .G)({
-    usuarioModel: _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_36__/* .UsuarioModel */ .S
+    usuarioModel: _models_usuario_models_js__WEBPACK_IMPORTED_MODULE_38__/* .UsuarioModel */ .S
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_centro_routes_js__WEBPACK_IMPORTED_MODULE_20__/* .createCentroCosteRouter */ .V)({
-    centroModel: _models_centro_models_js__WEBPACK_IMPORTED_MODULE_37__/* .CentroCosteModel */ .V
+    centroModel: _models_centro_models_js__WEBPACK_IMPORTED_MODULE_39__/* .CentroCosteModel */ .V
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_mezclas_routes_js__WEBPACK_IMPORTED_MODULE_21__/* .createMezclasRouter */ .F)({
-    mezclaModel: _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_38__/* .MezclaModel */ .w
+    mezclaModel: _models_mezclas_models_js__WEBPACK_IMPORTED_MODULE_40__/* .MezclaModel */ .w
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_productos_routes_js__WEBPACK_IMPORTED_MODULE_22__/* .createProductosRouter */ .t)({
-    productosModel: _models_productos_models_js__WEBPACK_IMPORTED_MODULE_39__/* .ProductosModel */ .t
+    productosModel: _models_productos_models_js__WEBPACK_IMPORTED_MODULE_41__/* .ProductosModel */ .t
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_productosSolicitud_routes_js__WEBPACK_IMPORTED_MODULE_23__/* .createProductosSolicitudRouter */ .H)({
-    productossModel: _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_40__/* .ProductosSolicitudModel */ .V
+    productossModel: _models_productosSolicitud_models_js__WEBPACK_IMPORTED_MODULE_42__/* .ProductosSolicitudModel */ .V
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_produccion_routes_js__WEBPACK_IMPORTED_MODULE_24__/* .createProduccionRouter */ .I)({
-    produccionModel: _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_41__/* .ProduccionModel */ .Y
+    produccionModel: _models_produccion_models_js__WEBPACK_IMPORTED_MODULE_43__/* .ProduccionModel */ .Y
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_equipos_routes_js__WEBPACK_IMPORTED_MODULE_25__/* .createEquiposRouter */ .O)({
-    equiposModel: _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_42__/* .EquiposModel */ .G
+    equiposModel: _models_equipos_models_js__WEBPACK_IMPORTED_MODULE_44__/* .EquiposModel */ .G
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_empleados_routes_js__WEBPACK_IMPORTED_MODULE_26__/* .createEmpleadosRouter */ .m)({
-    empleadosModel: _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_43__/* .EmpleadosModel */ .m
+    empleadosModel: _models_empleados_models_js__WEBPACK_IMPORTED_MODULE_45__/* .EmpleadosModel */ .m
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_asignaciones_routes_js__WEBPACK_IMPORTED_MODULE_28__/* .createAsignacionesRouter */ .U)({
-    asignacionesModel: _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_44__/* .AsignacionesModel */ .a
+    asignacionesModel: _models_asignaciones_models_js__WEBPACK_IMPORTED_MODULE_46__/* .AsignacionesModel */ .a
   }));
   app.use('/api/', _middlewares_authMiddleware_js__WEBPACK_IMPORTED_MODULE_16__/* .authenticate */ .QF, (0,_routes_catalogo_corporativo_routes_js__WEBPACK_IMPORTED_MODULE_29__/* .createCatalogoRouter */ .U)({
-    catalogoModel: _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_45__/* .CatalogoModel */ .W
+    catalogoModel: _models_catalogo_corporativo_models_js__WEBPACK_IMPORTED_MODULE_47__/* .CatalogoModel */ .W
   }));
 
   // Modulo Dashboard
@@ -18334,18 +18759,19 @@ const startServer = async options => {
   app.use(_middlewares_error500Middleware_js__WEBPACK_IMPORTED_MODULE_14__/* .errorHandler */ .r);
   try {
     // Verificar conexión a la base de datos antes de iniciar
-    await _db_db_js__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.authenticate({
+    await _db_db_js__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A.authenticate({
       retry: {
         max: 3,
         timeout: 10000
       }
     });
     // asociaciones antes de sincronizar
-    (0,_models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_46__/* .setupAssociations */ .i)();
-    await _db_db_js__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.sync();
+    (0,_models_modelAssociations_js__WEBPACK_IMPORTED_MODULE_48__/* .setupAssociations */ .i)();
+    await _db_db_js__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A.sync();
     _utils_logger_js__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A.info('📦 Base de datos conectada y sincronizada');
     // Iniciamos el servidor en el puerto especificado
-    app.listen(PORT, () => _utils_logger_js__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A.info(`🚀 Servidor corriendo en puerto ${PORT}`));
+    const server = app.listen(PORT, () => _utils_logger_js__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A.info(`🚀 Servidor corriendo en puerto ${PORT}`));
+    return server;
   } catch (error) {
     _utils_logger_js__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A.error('❌ Error al iniciar:', {
       error: {
@@ -19279,9 +19705,10 @@ __webpack_async_result__();
 /* harmony export */   eo: () => (/* binding */ CustomError),
 /* harmony export */   fK: () => (/* binding */ ConflictError),
 /* harmony export */   m_: () => (/* binding */ NotFoundError),
+/* harmony export */   qQ: () => (/* binding */ ForbiddenError),
 /* harmony export */   yI: () => (/* binding */ ValidationError)
 /* harmony export */ });
-/* unused harmony exports BadRequestError, UnauthorizedError, ForbiddenError, RateLimitError, BusinessError, InternalServerError, NotImplementedError, ServiceUnavailableError, TimeoutError */
+/* unused harmony exports BadRequestError, UnauthorizedError, RateLimitError, BusinessError, InternalServerError, NotImplementedError, ServiceUnavailableError, TimeoutError */
 /**
  * Clase base para errores personalizados
  * Extiende Error y proporciona estructura estándar para todos los errores de la aplicación
@@ -19979,6 +20406,22 @@ class NotificationDebugger {
       }
     }
   }
+}
+
+/***/ },
+
+/***/ 9948
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   b: () => (/* binding */ sanitizeFields)
+/* harmony export */ });
+function sanitizeFields(data, allowedFields) {
+  const filtered = {};
+  for (const field of allowedFields) {
+    if (data[field] !== undefined) filtered[field] = data[field];
+  }
+  return filtered;
 }
 
 /***/ },

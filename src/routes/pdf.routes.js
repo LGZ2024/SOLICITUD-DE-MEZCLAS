@@ -1,11 +1,19 @@
 import { Router } from 'express'
 import PDFDocument from 'pdfkit'
 
+function sanitizePdf (str) {
+  if (!str) return ''
+  return String(str)
+    .replace(/[\\()]/g, '\\$&')
+    .replace(/<[^>]*>/g, '')
+    .substring(0, 500)
+}
+
 export const createPdfRouter = () => {
   const router = Router()
 
   router.get('/acta-baja', (req, res) => {
-    // Extraer parámetros de la consulta
+    // Extraer parámetros de la consulta y sanitizar
     const {
       equipo,
       marca,
@@ -16,7 +24,17 @@ export const createPdfRouter = () => {
       fechaBaja,
       lugarBaja,
       funcionBaja
-    } = req.query
+    } = {
+      equipo: sanitizePdf(req.query.equipo),
+      marca: sanitizePdf(req.query.marca),
+      modelo: sanitizePdf(req.query.modelo),
+      noSerie: sanitizePdf(req.query.noSerie),
+      tag: sanitizePdf(req.query.tag),
+      motivo: sanitizePdf(req.query.motivo),
+      fechaBaja: sanitizePdf(req.query.fechaBaja),
+      lugarBaja: sanitizePdf(req.query.lugarBaja),
+      funcionBaja: sanitizePdf(req.query.funcionBaja)
+    }
 
     // Configurar documento PDF
     const doc = new PDFDocument({ size: 'A4', margin: 40 })

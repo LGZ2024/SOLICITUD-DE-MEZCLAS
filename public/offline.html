@@ -6,7 +6,7 @@
     <title>Sin Conexión - Solicitudes Almacen</title>
     <style>
         body {
-            font-family: 'Nunito', sans-serif;
+            font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             margin: 0;
             background: url(/images/paise2.webp) no-repeat center top;
             background-size: cover;
@@ -21,10 +21,16 @@
         .offline-container {
             background: white;
             padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
             max-width: 90%;
             width: 400px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .offline-icon {
@@ -35,27 +41,65 @@
 
         h1 {
             color: #333;
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .status-text {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .status-text.online {
+            color: #28a745;
         }
 
         p {
             color: #666;
             line-height: 1.5;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
         }
 
         .retry-button {
             background-color: #0d6efd;
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
+            padding: 12px 24px;
+            border-radius: 8px;
             cursor: pointer;
             margin-top: 1rem;
             font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+            width: 100%;
         }
 
         .retry-button:hover {
             background-color: #0b5ed7;
+            transform: translateY(-1px);
+        }
+
+        .retry-button:active {
+            transform: translateY(0);
+        }
+
+        .retry-button .countdown {
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .checking-text {
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
         }
     </style>
 </head>
@@ -65,10 +109,60 @@
         <img src="/images/LogoTransp.webp" alt="Logo" class="offline-icon">
         <h1>Sin conexión</h1>
         <p>No se puede acceder a la aplicación en este momento porque no hay conexión a Internet.</p>
-        <button class="retry-button" onclick="window.location.reload()">
-            Reintentar
+        <button class="retry-button" id="retryBtn">
+            Reintentar en <span class="countdown" id="countdown">10</span>s
         </button>
+        <div class="checking-text" id="checkingText">Verificando conexión...</div>
     </div>
+
+    <script>
+        let countdown = 10
+        const countdownEl = document.getElementById('countdown')
+        const retryBtn = document.getElementById('retryBtn')
+        const checkingText = document.getElementById('checkingText')
+        let interval
+
+        function startCountdown() {
+            countdown = 10
+            if (interval) clearInterval(interval)
+            interval = setInterval(function () {
+                countdown--
+                if (countdown <= 0) {
+                    clearInterval(interval)
+                    window.location.reload()
+                    return
+                }
+                countdownEl.textContent = countdown
+            }, 1000)
+        }
+
+        function checkConnection() {
+            if (navigator.onLine) {
+                clearInterval(interval)
+                checkingText.textContent = '¡Conexión restaurada! Redirigiendo...'
+                checkingText.className = 'checking-text online'
+                setTimeout(function () {
+                    window.location.replace('/')
+                }, 500)
+            }
+        }
+
+        retryBtn.addEventListener('click', function () {
+            window.location.reload()
+        })
+
+        window.addEventListener('online', function () {
+            clearInterval(interval)
+            checkingText.textContent = '¡Conexión restaurada! Redirigiendo...'
+            checkingText.className = 'checking-text online'
+            setTimeout(function () {
+                window.location.replace('/')
+            }, 500)
+        })
+
+        startCountdown()
+        setInterval(checkConnection, 2000)
+    </script>
 </body>
 
 </html>

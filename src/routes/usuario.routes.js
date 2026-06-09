@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { UsuarioController } from '../controller/usuario.controller.js'
 import { authenticate } from '../middlewares/authMiddleware.js'
-import { loginLimiter } from '../middlewares/rateLimit.js'
+import { loginLimiter, passwordChangeLimiter } from '../middlewares/rateLimit.js'
 
 export const createUsuarioRouter = ({ usuarioModel }) => {
   const router = Router()
@@ -17,7 +17,7 @@ export const createUsuarioRouter = ({ usuarioModel }) => {
   router.get('/:id', authenticate, usuarioController.getOne)
   router.patch('/:id', authenticate, usuarioController.update)
   router.delete('/:id', authenticate, usuarioController.delete)
-  router.put('/:id', authenticate, usuarioController.changePassword)
+  router.put('/:id', authenticate, passwordChangeLimiter, usuarioController.changePassword)
   // rutas de inicio de sesion
   router.post('/login', loginLimiter, usuarioController.login)
   router.get('/verify-token', usuarioController.verifyToken)

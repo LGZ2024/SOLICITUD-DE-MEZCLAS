@@ -28,6 +28,7 @@ import {
 } from '../utils/CustomError.js'
 
 import { Op } from 'sequelize'
+import { sanitizeFields } from '../utils/sanitizeFields.js'
 import sequelize from '../db/db.js'
 export class MezclaModel {
   // Métodos auxiliares de validación
@@ -4161,10 +4162,13 @@ export class MezclaModel {
           })
         }
 
-        // Actualizar la solicitud base
-        await solicitud.update({
-          ...data
-        }, { transaction })
+        // Actualizar la solicitud base (whitelist de campos)
+        const allowedFields = [
+          'descripcion', 'cantidad', 'presentacion', 'metodoAplicacion', 'folio',
+          'notaMezcla', 'observaciones', 'temporada', 'idTipoAplicacion', 'idAplicacion',
+          'convencional', 'intervalo', 'ranchoDestino', 'idCentroCoste', 'variedad'
+        ]
+        await solicitud.update(sanitizeFields(data, allowedFields), { transaction })
 
         logger.logOperation('UPDATE_SOLICITUD', 'completed', {
           ...logContext,

@@ -3,17 +3,17 @@ import { AlmacenModel } from '../models/almacen.models.js'
 
 export class AlmacenController {
   getAlmacenesByUsuario = asyncHandler(async (req, res) => {
-    const { idUsuario } = req.params
+    const { user } = req.session
     const logger = req.logger
 
     const logContext = {
       operation: 'GET_ALMACENES_BY_USUARIO',
-      idUsuario
+      userId: user?.id
     }
 
     logger.info('Obteniendo almacenes por usuario', logContext)
 
-    const almacenes = await AlmacenModel.getAlmacenesByUsuario(parseInt(idUsuario))
+    const almacenes = await AlmacenModel.getAlmacenesByUsuario(parseInt(user?.id))
 
     return res.json({
       message: 'Almacenes obtenidos correctamente',

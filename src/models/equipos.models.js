@@ -6,6 +6,7 @@ import path from 'path'
 // utils
 import { DatabaseError, CustomError, NotFoundError, ValidationError } from '../utils/CustomError.js'
 import { DbHelper } from '../utils/dbHelper.js'
+import { sanitizeFields } from '../utils/sanitizeFields.js'
 export class EquiposModel {
   // uso
   static async getAllDisponible () {
@@ -103,8 +104,9 @@ export class EquiposModel {
       // verificamos que no exista el equipo
       const equipo = await Equipos.findOne({ where: { no_economico: data.no_economico } })
       if (equipo) return { error: 'Equipo ya existe' }
-      // creamos el equipo
-      await Equipos.create({ ...data })
+      // creamos el equipo (whitelist de campos)
+      const allowedFields = ['no_economico', 'equipo', 'marca', 'modelo', 'serie', 'descripcion', 'estado']
+      await Equipos.create(sanitizeFields(data, allowedFields))
       return { message: `Activo registrado exitosamente ${data.no_economico}` }
     } catch (e) {
       logger.error('Error al crear activo', {
@@ -127,8 +129,9 @@ export class EquiposModel {
       // verificamos que no exista el usuario
         const equipo = await Equipos.findByPk(id)
         if (!equipo) throw new NotFoundError('Equipo no encontrado')
-        // actualizamos el equipo
-        await equipo.update({ ...data }, { transaction })
+        // actualizamos el equipo (whitelist de campos)
+        const allowedFields = ['equipo', 'marca', 'modelo', 'serie', 'descripcion', 'estado']
+        await equipo.update(sanitizeFields(data, allowedFields), { transaction })
         return { message: `Activo actualizado exitosamente ${id}` }
       } catch (e) {
         logger.error('Error al crear activo', {

@@ -112,6 +112,9 @@ export const enviarCorreo = async (params) => {
     usuario = {},
     data = {}
   } = params
+  // Definir constantes de desarrollo
+  const DEV_EMAIL = 'zaragoza051@lgfrutas.com.mx'
+  const PRODUCTION_MODE = 'production'
 
   // Validar datos requeridos según el tipo
   validateEmailData(type, params)
@@ -127,8 +130,8 @@ export const enviarCorreo = async (params) => {
       from: '"Grupo LG" <mezclas.rancho@portalrancho.com.mx>',
       subject: `Actualización de Solicitud - ${solicitudId}`,
       html: `<body style="font-family: Arial, sans-serif;line-height: 1.6;color: #333;max-width: 600px;margin: 0 auto;padding: 20px;">
-            <div style="background-color: #4CAF50;color: white;text-align: center;padding: 20px;">
-                <h1>Grupo LG</h1>
+             <div style="background-color: #4CAF50;color: white;text-align: center;padding: 20px;">
+                 <h1>Grupo LG</h1>
             </div>
             <div style="background-color: #f9f9f9;border-radius: 5px;padding: 20px;margin-top: 20px;">
                 <h2>Actualización de Solicitud</h2>
@@ -140,10 +143,10 @@ export const enviarCorreo = async (params) => {
                 <h4>Detalles de la Solicitud:</h4>
                 ${getAdditionalDetails(status)}
       
-              <a href="https://mezclas.portalrancho.com.mx/protected/${status}" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Ver Detalles de la Solicitud</a>
+               <a href="https://mezclas.portalrancho.com.mx/protected/${status}" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Ver Detalles de la Solicitud</a>
       
-              <p>Si tiene alguna pregunta o necesita más información, por favor contacte a nuestro equipo de soporte.</p>
-              <p>Atentamente,<br>El equipo de Grupo LG</p>
+               <p>Si tiene alguna pregunta o necesita más información, por favor contacte a nuestro equipo de soporte.</p>
+               <p>Atentamente,<br>El equipo de Grupo LG</p>
           </div>
       </body>`
     },
@@ -163,7 +166,7 @@ export const enviarCorreo = async (params) => {
                 <li>Nombre de usuario:<b>${email}</b></li>
                 <li>Contraseña temporal:<b>${password}</b></li>
             </ul>
-            <a href="https://mezclas.portalrancho.com.mx/" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Iniciar Sesión</a>
+             <a href="https://mezclas.portalrancho.com.mx/" style="display: inline-block;background-color:#4CAF50;color:white;padding: 10px 20px;text-decoration: none;border-radius: 5px;margin-top: 20px;">Iniciar Sesión</a>
             <p>Si tienes alguna pregunta o necesitas ayuda, no dudes en contactar a nuestro equipo de soporte.</p>
             <p>¡Gracias por unirte a nosotros!</p>
             <p>Atentamente,<br>El equipo de Grupo LG</p>
@@ -582,8 +585,8 @@ export const enviarCorreo = async (params) => {
           </div>
 
           <div style="background-color: #FFFFFF; padding: 15px; border-left: 4px solid #2196F3; margin: 20px 0; overflow-x: auto;">
-            <!-- El contenido HTML de la tabla se inyecta aquí -->
-            ${data.htmlContent}
+             <!-- El contenido HTML de la tabla se inyecta aquí -->
+             ${data.htmlContent}
           </div>
 
           <p style="color: #666; font-size: 0.9em; margin-top: 20px;">
@@ -606,12 +609,16 @@ export const enviarCorreo = async (params) => {
     logger.debug('Enviando correo con los siguientes datos:', {
       MODE: envs.MODE,
       type,
-      to: usuario?.email
+      to: envs.MODE !== PRODUCTION_MODE
+        ? DEV_EMAIL
+        : email
     })
     // Configurar el mensaje
     const message = {
       ...template,
-      to: usuario?.email
+      to: envs.MODE !== PRODUCTION_MODE
+        ? DEV_EMAIL
+        : email
     }
 
     const result = await sendMail(message)

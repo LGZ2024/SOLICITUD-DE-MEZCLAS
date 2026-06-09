@@ -1,12 +1,14 @@
 import { v4 as uuidv4 } from 'uuid'
 import { writeFile } from 'fs/promises'
-import { join, dirname, basename } from 'path'
+import { join, dirname, basename, resolve } from 'path'
 import { fileURLToPath } from 'url'
 import logger from '../utils/logger.js'
 import { ValidationError, NotFoundError, DatabaseError, CustomError } from '../utils/CustomError.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
+
+const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp']
 
 export class UploadsController {
   agregarImagenes = async (req, res) => {
@@ -15,7 +17,11 @@ export class UploadsController {
 
       // Extraer extensión y datos
       const matches = image.match(/^data:image\/(.*?);base64,/)
-      const fileExtension = matches[1]
+      if (!matches) throw new ValidationError('Formato de imagen inválido')
+      const fileExtension = matches[1].toLowerCase()
+      if (!ALLOWED_EXTENSIONS.includes(fileExtension)) {
+        throw new ValidationError('Tipo de imagen no permitido')
+      }
       const base64Data = image.replace(/^data:image\/\w+;base64,/, '')
 
       // Generar nombre único
@@ -47,7 +53,11 @@ export class UploadsController {
       const { filename } = req.params
       logger.debug('filename', filename)
       const safeFilename = basename(filename)
-      const imagePath = join(__dirname, '..', 'uploads', 'images', safeFilename)
+      const uploadsBase = resolve(__dirname, '..', 'uploads', 'images')
+      const imagePath = resolve(uploadsBase, safeFilename)
+      if (!imagePath.startsWith(uploadsBase)) {
+        throw new ValidationError('Ruta de imagen inválida')
+      }
       res.sendFile(imagePath, (err) => {
         if (err) {
           logger.error(`Error al enviar imagen:${err}`)

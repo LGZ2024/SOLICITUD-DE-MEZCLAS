@@ -1,12 +1,15 @@
 import { mostrarMensaje } from '../app/mensajes.js'
-/* global Notification */
+
 class PWAManager {
   constructor () {
     this.deferredPrompt = null
     this.installButton = null
+    this.notificationTimeout = 0
     this.setupEventListeners()
     this.initializeServiceWorker()
     this.setupUIHooks()
+    this.registerMessageListener()
+    this.checkCurrentState()
   }
 
   hasPushOptIn () {
@@ -23,7 +26,7 @@ class PWAManager {
       if (!this.installButton) return
 
       this.installButton.addEventListener('click', () => this.installPWA())
-      this.installButton.style.display = this.deferredPrompt ? 'block' : 'none'
+      this.installButton.style.display = this.deferredPrompt ? 'flex' : 'none'
     }
 
     document.addEventListener('pwa-ui-ready', bindInstallButton)
@@ -60,8 +63,23 @@ class PWAManager {
       }
 
       await this.initPushNotifications(readyRegistration)
+
+      this.handleRenewPushParam()
     } catch (error) {
       console.error('❌ Error al registrar Service Worker:', error)
+    }
+  }
+
+  handleRenewPushParam () {
+    const urlParams = new URLSearchParams(window.location.search)
+    if (urlParams.get('renew-push') === 'true') {
+      console.log('[PWA] Renovación de push solicitada por URL')
+      if (this.hasPushOptIn() && Notification.permission === 'granted') {
+        navigator.serviceWorker.ready.then(registration => {
+          this.subscribeUser(registration)
+        })
+      }
+      window.history.replaceState({}, document.title, window.location.pathname)
     }
   }
 
@@ -248,6 +266,7 @@ class PWAManager {
 
       installingWorker.onstatechange = () => {
         if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+          this.ensureUpdateStyles()
           this.showUpdateNotification()
         }
       }
@@ -270,15 +289,30 @@ class PWAManager {
     window.addEventListener('online', () => this.updateOnlineStatus(true))
     window.addEventListener('offline', () => this.updateOnlineStatus(false))
 
+    // Verificar suscripción al re-activar la app (desde background)
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && this.hasPushOptIn()) {
+        this.checkExistingSubscription()
+      }
+    })
+
+    window.addEventListener('focus', () => {
+      if (this.hasPushOptIn()) {
+        this.checkExistingSubscription()
+      }
+    })
+
     // El botón de instalación puede existir después (pwa-ui.js). Se enlaza en setupUIHooks().
   }
 
   handleBeforeInstallPrompt (event) {
     event.preventDefault()
     this.deferredPrompt = event
-    if (this.installButton) {
-      this.installButton.style.display = 'block'
-    }
+    if (!this.installButton) return
+    try {
+      if (localStorage.getItem('pwa_install_dismissed') === 'true') return
+    } catch (e) { }
+    this.installButton.style.display = 'flex'
   }
 
   async installPWA () {
@@ -325,13 +359,194 @@ class PWAManager {
     }, 3000)
   }
 
-  showUpdateNotification () {
-    console.log('🔄 Nueva actualización detectada en app.js')
-    if (window.serviceWorkerUpdater) {
-      // Usar la UI centralizada de sw-updates.js
-      window.serviceWorkerUpdater.showUpdateNotification()
-    } else {
-      console.log('🔄 Update notification requested but serviceWorkerUpdater not available')
+  showUpdateNotification (version) {
+    if (!navigator.serviceWorker.controller) {
+      console.log('[PWA] Ignorando notificación de actualización: no hay controller previo')
+      return
+    }
+
+    const isLoginPage = window.location.pathname === '/' ||
+      window.location.pathname === '/login' ||
+      window.location.pathname === '/logout'
+
+    if (isLoginPage) {
+      console.log('[PWA] Ignorando notificación de actualización: estamos en login')
+      return
+    }
+
+    const existing = document.querySelector('.update-notification')
+    if (existing) existing.remove()
+
+    const notification = this.createNotificationElement(version)
+    document.body.appendChild(notification)
+    this.setupNotificationListeners(notification)
+
+    window.dispatchEvent(new CustomEvent('sw-update-visible'))
+
+    if (this.notificationTimeout > 0) {
+      setTimeout(() => {
+        if (notification.parentNode) notification.remove()
+      }, this.notificationTimeout)
+    }
+  }
+
+  ensureUpdateStyles () {
+    if (document.getElementById('sw-update-banner-styles')) return
+    const style = document.createElement('style')
+    style.id = 'sw-update-banner-styles'
+    style.textContent = `
+      .update-notification {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+        width: calc(100% - 20px); margin: 0 auto; max-width: 980px;
+        box-sizing: border-box; background: #e7f1ff; border: 1px solid #b6d4fe;
+        color: #084298; padding: 10px 12px; border-radius: 10px;
+      }
+      .update-notification .sw-update-content {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      }
+      .update-notification p { margin: 0; font-weight: 700; font-size: 14px; line-height: 1.2; }
+      .update-notification .sw-update-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+      .update-notification .btn-primary, .update-notification .btn-secondary {
+        appearance: none; border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      }
+      .update-notification .btn-primary { background: #0d6efd; color: #fff; }
+      .update-notification .btn-secondary { background: #6c757d; color: #fff; }
+      @media (max-width: 640px) {
+        .update-notification { width: calc(100% - 20px); border-radius: 12px; }
+        .update-notification .sw-update-content { flex-direction: column; align-items: stretch; }
+        .update-notification .sw-update-buttons { width: 100%; }
+        .update-notification .btn-primary, .update-notification .btn-secondary { width: 100%; text-align: center; }
+      }
+    `.trim()
+    document.head.appendChild(style)
+  }
+
+  getTopOffset () {
+    try {
+      const header = document.querySelector('header') || document.querySelector('.navbar.fixed-top')
+      if (header && header.offsetHeight) return header.offsetHeight + 10
+    } catch { }
+    return 10
+  }
+
+  createNotificationElement (version) {
+    const el = document.createElement('div')
+    el.className = 'update-notification'
+    const versionText = version ? ` (${version})` : ''
+    el.innerHTML = `
+      <div class="sw-update-content">
+        <p>¡Nueva versión disponible!${versionText}</p>
+        <div class="sw-update-buttons">
+          <button id="updateNow" class="btn-primary">Actualizar ahora</button>
+          <button id="updateLater" class="btn-secondary">Más tarde</button>
+        </div>
+      </div>`
+    return el
+  }
+
+  setupNotificationListeners (notification) {
+    const updateNowBtn = notification.querySelector('#updateNow')
+    const updateLaterBtn = notification.querySelector('#updateLater')
+
+    updateNowBtn?.addEventListener('click', () => {
+      this.performUpdate()
+      notification.remove()
+    })
+
+    updateLaterBtn?.addEventListener('click', () => {
+      notification.remove()
+    })
+  }
+
+  async performUpdate () {
+    try {
+      const registration = await navigator.serviceWorker.getRegistration()
+      const worker = registration.waiting || registration.installing || registration.active
+
+      if (worker) {
+        this.showLoadingState()
+        worker.postMessage({ type: 'SKIP_WAITING' })
+
+        await new Promise(resolve => {
+          let settled = false
+          const done = () => {
+            if (settled) return
+            settled = true
+            resolve()
+          }
+          navigator.serviceWorker.addEventListener('controllerchange', done, { once: true })
+          setTimeout(done, 3000)
+        })
+
+        window.location.reload()
+      } else {
+        window.location.reload()
+      }
+    } catch (error) {
+      console.error('[PWA] Error durante la actualización:', error)
+      this.showErrorMessage()
+    }
+  }
+
+  showLoadingState () {
+    const spinnerContainer = document.getElementsByClassName('spinner-container')
+    if (spinnerContainer[0]) {
+      spinnerContainer[0].innerHTML = ''
+      const loader = document.createElement('div')
+      loader.className = 'update-loader'
+      loader.innerHTML = '<p>Actualizando...</p>'
+      spinnerContainer[0].appendChild(loader)
+    }
+    const spinner = document.getElementById('spinner')
+    if (spinner) spinner.style.display = 'flex'
+  }
+
+  showErrorMessage () {
+    const spinner = document.getElementById('spinner')
+    if (spinner) spinner.style.display = 'none'
+    const errorMsg = document.createElement('div')
+    errorMsg.className = 'update-error'
+    errorMsg.innerHTML = '<p>Error al actualizar. Por favor, recarga la página.</p>'
+    document.body.appendChild(errorMsg)
+    setTimeout(() => errorMsg.remove(), 3000)
+  }
+
+  registerMessageListener () {
+    if (!navigator.serviceWorker) return
+
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      if (event.data.type === 'UPDATE_AVAILABLE') {
+        this.ensureUpdateStyles()
+        this.showUpdateNotification(event.data.version)
+      }
+    })
+  }
+
+  async checkCurrentState () {
+    try {
+      const registration = await navigator.serviceWorker.getRegistration()
+      if (registration && registration.waiting) {
+        console.log('[PWA] Detectado worker en estado waiting al cargar')
+        this.ensureUpdateStyles()
+        this.showUpdateNotification()
+      }
+    } catch (error) {
+      console.warn('[PWA] Error al verificar estado inicial del SW:', error)
+    }
+  }
+
+  async checkExistingSubscription () {
+    try {
+      const registration = await navigator.serviceWorker.ready
+      const subscription = await registration.pushManager.getSubscription()
+      if (!subscription) {
+        console.log('[PWA] No hay suscripción activa al re-activar la app')
+        if (Notification.permission === 'granted' && this.hasPushOptIn()) {
+          await this.subscribeUser(registration)
+        }
+      }
+    } catch (error) {
+      console.warn('[PWA] Error al verificar suscripción existente:', error)
     }
   }
 
@@ -359,6 +574,7 @@ window.sharePwa = () => pwaManager.sharePwa()
 window.enablePushNotifications = async () => {
   try {
     window.localStorage.setItem('push_opt_in', 'true')
+    window.localStorage.removeItem('push_banner_dismissed')
   } catch { }
 
   if (!('serviceWorker' in navigator)) return

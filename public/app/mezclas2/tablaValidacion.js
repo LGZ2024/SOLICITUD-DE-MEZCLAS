@@ -74,7 +74,7 @@ const iniciarValidacion = async () => {
               <button 
                 type="button" 
                 class="btn btn-primary mostrar-solicitud" 
-                data-row='${JSON.stringify(row)}'>
+                data-row='${JSON.stringify(row).replace(/'/g, '&apos;')}'>
                 Mostrar Solicitud
               </button>`
           }
@@ -146,28 +146,140 @@ const configurarFomulario = () => {
   })
 }
 
+const selectOptionByText = (select, text) => {
+  if (!select) return false
+  const opt = Array.from(select.options).find(o => o.text === text)
+  if (opt) {
+    select.value = opt.value
+    return true
+  }
+  return false
+}
+
 const establecerValoresSolicitud = async ({ data }) => {
   const userRaw = localStorage.getItem('user')
   const usuario = userRaw ? JSON.parse(userRaw) : null
+
+  // --- Valores básicos ---
   document.getElementById('idSolicit').value = data.id
   document.getElementById('id').value = data.id
   document.getElementById('idUsuarioSolicita').value = usuario.id
   document.getElementById('solicita').value = data.usuario
-  document.getElementById('ranchoDestino').value = data.ranchoDestino
   document.getElementById('empresa').value = data.empresa
-  document.getElementById('centroCoste').value = data.centroCoste
-  document.getElementById('variedad').value = data.variedad
   document.getElementById('FolioReceta').value = data.FolioReceta
-  document.getElementById('temporada').value = data.temporada
   document.getElementById('cantidad').value = data.cantidad
+  document.getElementById('descripcion').value = data.descripcion || 'No Aplica'
+
+  // --- Rancho Destino ---
+  const ranchoSelect = document.getElementById('ranchoDestino')
+  selectOptionByText(ranchoSelect, data.ranchoDestino)
+  const ranchoId = ranchoSelect.value || ''
+
+  // --- Centro de Coste (poblar vía API) ---
+  const centroCosteSelect = document.getElementById('centroCoste')
+  centroCosteSelect.innerHTML = '<option value="">Cargando centros de coste...</option>'
+
+  if (ranchoId) {
+    try {
+      const res = await fetch(`/api/centros_coste/${ranchoId}/cc`)
+      if (res.ok) {
+        const dataCC = await res.json()
+        centroCosteSelect.innerHTML = ''
+        centroCosteSelect.append(new Option('Selecciona Centro de Coste', ''))
+        dataCC.forEach(doc => {
+          centroCosteSelect.append(new Option(doc.centroCoste, doc.id))
+        })
+        selectOptionByText(centroCosteSelect, data.centroCoste)
+      }
+    } catch (e) {
+      console.error('Error cargando centros de coste:', e)
+    }
+  }
+  if (!centroCosteSelect.value) {
+    centroCosteSelect.innerHTML = ''
+    centroCosteSelect.append(new Option(data.centroCoste || 'Centro no encontrado', data.centroCoste || ''))
+    centroCosteSelect.value = data.centroCoste || ''
+  }
+
+  // --- Variedad (poblar vía API) ---
+  const variedadSelect = document.getElementById('variedad')
+  variedadSelect.innerHTML = '<option value="">Cargando variedades...</option>'
+
+  const centroCosteVal = centroCosteSelect.value
+  if (centroCosteVal) {
+    try {
+      const res = await fetch(`/api/centros_coste/${centroCosteVal}/variedades`)
+      if (res.ok) {
+        const dataVar = await res.json()
+        variedadSelect.innerHTML = ''
+        variedadSelect.append(new Option('Seleccione una variedad', ''))
+        if (dataVar.length) {
+          const variedades = dataVar[0].variedad
+          const porcentajes = dataVar[0].porcentajes
+          variedadSelect.dataset.variedad = variedades
+          variedadSelect.dataset.porcentajes = porcentajes
+          variedades.split(',').forEach(el => {
+            variedadSelect.append(new Option(el, el))
+          })
+          variedadSelect.append(new Option('Todas las variedades', 'todo'))
+          selectOptionByText(variedadSelect, data.variedad)
+        }
+      }
+    } catch (e) {
+      console.error('Error cargando variedades:', e)
+    }
+  }
+  if (!variedadSelect.value) {
+    variedadSelect.innerHTML = ''
+    variedadSelect.append(new Option(data.variedad || 'Variedad no encontrada', data.variedad || ''))
+    variedadSelect.value = data.variedad || ''
+  }
+
+  // --- Temporada, Presentación, Método ---
+  document.getElementById('temporada').value = data.temporada
   document.getElementById('presentacion').value = data.prensetacion
   document.getElementById('metodoAplicacion').value = data.metodoAplicacion
-  document.getElementById('descripcion').value = data.descripcion || 'No Aplica'
-  // Ocultar campo fecha solicitud
+
+  // --- Aplicación ---
+  const aplicacionSelect = document.getElementById('aplicacion')
+  if (data.aplicacion) {
+    aplicacionSelect.innerHTML = ''
+    aplicacionSelect.append(new Option(data.aplicacion.aplicacion, data.aplicacion.id, true, true))
+  } else {
+    aplicacionSelect.innerHTML = ''
+    aplicacionSelect.append(new Option('No aplica', '', true, true))
+  }
+
+  // --- Tipo de Aplicación ---
+  const tipoAplicacionSelect = document.getElementById('tipoAplicacion')
+  if (data.tipoAplicacion) {
+    tipoAplicacionSelect.innerHTML = ''
+    tipoAplicacionSelect.append(new Option(data.tipoAplicacion.nombre, data.tipoAplicacion.id, true, true))
+  } else {
+    tipoAplicacionSelect.innerHTML = ''
+    tipoAplicacionSelect.append(new Option('No aplica', '', true, true))
+  }
+
+  // --- Deshabilitar TODOS los campos editables ---
+  const disableFields = [
+    'temporada', 'metodoAplicacion', 'presentacion', 'aplicacion', 'tipoAplicacion',
+    'ranchoDestino', 'centroCoste', 'variedad', 'convencional'
+  ]
+  disableFields.forEach(id => {
+    const el = document.getElementById(id)
+    if (el) el.disabled = true
+  })
+  ;['FolioReceta', 'cantidad', 'descripcion', 'intervalo', 'fecha_de_aplicacion'].forEach(id => {
+    const el = document.getElementById(id)
+    if (el) el.readOnly = true
+  })
+
+  // Ocultar secciones no relevantes
   document.getElementById('campoFechaSolicitud').style.display = 'none'
   document.getElementById('campoFechaAplicacion').style.display = 'none'
+  document.getElementById('rowInformacion').style.display = 'none'
 
-  // modificamos clase  de idSolicit
+  // Ajustar columnas
   document.getElementById('campoIdSolicit').classList.remove('col-md-4')
   document.getElementById('campoIdSolicit').classList.add('col-md-6')
   document.getElementById('campoSolicita').classList.remove('col-md-4')
@@ -177,42 +289,11 @@ const establecerValoresSolicitud = async ({ data }) => {
   document.getElementById('divFolioReceta').classList.remove('col-md-4')
   document.getElementById('divFolioReceta').classList.add('col-md-6')
 
-  // desactivar campos
-  document.getElementById('temporada').disabled = true
-  document.getElementById('metodoAplicacion').disabled = true
-  document.getElementById('presentacion').disabled = true
-
-  document.getElementById('rowInformacion').style.display = 'none'
-  // Limpiar y agregar opción de aplicación
-  const aplicacionSelect = document.getElementById('aplicacion')
-
-  if (data.aplicacion) {
-    const option = new Option(data.aplicacion.aplicacion, data.aplicacion.id, true, true)
-    aplicacionSelect.add(option)
-    aplicacionSelect.disabled = true
-  } else {
-    aplicacionSelect.add(new Option('No aplica', '', true, true))
-    aplicacionSelect.disabled = true
-  }
-
-  // Limpiar y agregar opción de tipo de aplicación
-  const tipoAplicacionSelect = document.getElementById('tipoAplicacion')
-
-  if (data.tipoAplicacion) {
-    const option = new Option(data.tipoAplicacion.nombre, data.tipoAplicacion.id, true, true)
-    tipoAplicacionSelect.add(option)
-    tipoAplicacionSelect.disabled = true
-  } else {
-    tipoAplicacionSelect.add(new Option('No aplica', '', true, true))
-    tipoAplicacionSelect.disabled = true
-  }
-
-  // Configurar botones dinámicos del modal
-  const rol = document.getElementById('rol').value
+  // --- Botones dinámicos ---
+  const rol = usuario.rol ? usuario.rol.toLowerCase() : ''
   const modalButtons = []
 
   if (['solicita', 'solicita2', 'adminMezclador'].includes(rol)) {
-    // Botón Programar (siempre disponible en esta vista)
     modalButtons.push({
       id: 'btnProgramar',
       text: 'Programar',
@@ -220,8 +301,6 @@ const establecerValoresSolicitud = async ({ data }) => {
       class: 'btn-info',
       style: 'margin-left: .5rem;'
     })
-
-    // Botón Confirmar Solicitud (solo para adminMezclador)
     modalButtons.push({
       id: 'btnConfirmacionSolicitud',
       text: 'Confirmar Solicitud',
@@ -229,8 +308,6 @@ const establecerValoresSolicitud = async ({ data }) => {
       class: 'btn-primary',
       style: 'margin-left: .5rem;'
     })
-
-    // editar
     modalButtons.push({
       id: 'btnEditar',
       text: 'Editar',
@@ -238,8 +315,6 @@ const establecerValoresSolicitud = async ({ data }) => {
       class: 'btn-warning',
       style: 'margin-left: .5rem;'
     })
-
-    // boton guardar cambios
     modalButtons.push({
       id: 'btnGuardarEdicion',
       text: 'Guardar Cambios',
@@ -247,8 +322,6 @@ const establecerValoresSolicitud = async ({ data }) => {
       class: 'btn-primary',
       style: 'margin-left: .5rem; display: none;'
     })
-
-    // Botón Cancelar Solicitud (solo para adminMezclador)
     modalButtons.push({
       id: 'btnCancelar',
       text: 'Cancelar',
@@ -258,7 +331,6 @@ const establecerValoresSolicitud = async ({ data }) => {
     })
   }
 
-  // Mostrar productos de la receta
   iniciarProductosReceta(data.id)
   await verProductosReceta({
     eliminarUltimaColumna: true,
@@ -270,15 +342,16 @@ const establecerValoresSolicitud = async ({ data }) => {
 }
 
 // Cargar almacenes del usuario solicitante en el select indicado
-const cargarAlmacenesUsuario = async (idUsuario, selectId = 'almacen_validacion') => {
+const cargarAlmacenesUsuario = async (options = {}) => {
   try {
+    const selectId = options.selectId || 'almacen_validacion'
     const select = document.getElementById(selectId)
     if (!select) return
 
     select.innerHTML = '<option value="">Cargando almacenes...</option>'
     select.disabled = true
 
-    const response = await fetch(`/api/mezclas/almacenes/${idUsuario}`)
+    const response = await fetch('/api/mezclas/almacenes')
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`)
     }

@@ -69,13 +69,30 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label class="form-label fw-bold" for="ranchoDestino">Rancho Destino</label>
+                                <% if(typeof ranchos !=='undefined' && ranchos.length>0){ %> 
+                                    <select name="ranchoDestino" id="ranchoDestino" class="formulario__input">
+                                        <option value="" disabled>Seleciona rancho</option>
+                                        <% ranchos.forEach(function(rancho) { %>
+                                        <option value="<%= rancho.id %>">
+                                           <%= rancho.rancho %>
+                                        </option>
+                                        <% }); %>
+                                    </select>
+                                    <% } else { %>
                                 <input type="text" class="form-control form-control-sm" id="ranchoDestino" readonly>
+                                <% } %>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label class="form-label fw-bold" for="centroCoste">Centro de Coste</label>
+                                <% if(typeof ranchos !=='undefined' && ranchos.length>0){ %> 
+                                    <select name="centroCoste" id="centroCoste" class="formulario__input">
+                                        <option value="" disabled selected>Seleciona Centro de Coste</option>
+                                    </select>
+                                    <% } else { %>
                                 <input type="text" class="form-control form-control-sm" id="centroCoste" readonly>
+                                <% } %>
                             </div>
                         </div>
                     </div>
@@ -85,7 +102,13 @@
                         <div class="col-md-4" id="campoVariedad">
                             <div class="form-group">
                                 <label class="form-label fw-bold" for="variedad">Variedad</label>
+                                    <% if(typeof ranchos !=='undefined' && ranchos.length>0){ %> 
+                                    <select name="variedad" id="variedad" class="formulario__input">
+                                        <option value="" disabled selected>Seleciona Variedad</option>
+                                    </select>
+                                    <% } else { %>
                                 <input type="text" class="form-control form-control-sm" id="variedad" readonly>
+                                <% } %>
                             </div>
                         </div>
                         <div class="col-md-4" id="campoFechaAplicacion">

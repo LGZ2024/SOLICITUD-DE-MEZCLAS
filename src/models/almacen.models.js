@@ -5,6 +5,8 @@ import { Usuario } from '../schema/usuarios.js'
 import { Empresas } from '../schema/empresas.js'
 import logger from '../utils/logger.js'
 import { NotFoundError, DatabaseError } from '../utils/CustomError.js'
+import { DbHelper } from '../utils/dbHelper.js'
+import { sanitizeFields } from '../utils/sanitizeFields.js'
 import { Op } from 'sequelize'
 
 export class AlmacenModel {
@@ -226,45 +228,36 @@ export class AlmacenModel {
   }
 
   static async createAlmacen (data) {
-    try {
-      const almacen = await Almacen.create(data)
+    return await DbHelper.withTransaction(async (transaction) => {
+      const allowedFields = ['nombre', 'id_empresa', 'ubicacion']
+      const almacen = await Almacen.create(sanitizeFields(data, allowedFields), { transaction })
       return almacen
-    } catch (error) {
-      logger.error('Error al crear almacen', { error: error.message })
-      throw new DatabaseError('Error al crear almacen', { originalError: error.message })
-    }
+    })
   }
 
   static async updateAlmacen (id, data) {
-    try {
-      const almacen = await Almacen.findByPk(id)
+    return await DbHelper.withTransaction(async (transaction) => {
+      const almacen = await Almacen.findByPk(id, { transaction })
       if (!almacen) {
         throw new NotFoundError(`Almacen ${id} no encontrado`)
       }
-      await almacen.update(data)
+      const allowedFields = ['nombre', 'id_empresa', 'ubicacion']
+      await almacen.update(sanitizeFields(data, allowedFields), { transaction })
       return almacen
-    } catch (error) {
-      if (error instanceof NotFoundError) throw error
-      logger.error('Error al actualizar almacen', { error: error.message })
-      throw new DatabaseError('Error al actualizar almacen', { originalError: error.message })
-    }
+    })
   }
 
   static async deleteAlmacen (id) {
-    try {
-      const almacen = await Almacen.findByPk(id)
+    return await DbHelper.withTransaction(async (transaction) => {
+      const almacen = await Almacen.findByPk(id, { transaction })
       if (!almacen) {
         throw new NotFoundError(`Almacen ${id} no encontrado`)
       }
-      await AlmacenUsuario.destroy({ where: { id_almacen: id } })
-      await SolicitanteAlmacen.destroy({ where: { id_almacen: id } })
-      await almacen.destroy()
+      await AlmacenUsuario.destroy({ where: { id_almacen: id }, transaction })
+      await SolicitanteAlmacen.destroy({ where: { id_almacen: id }, transaction })
+      await almacen.destroy({ transaction })
       return true
-    } catch (error) {
-      if (error instanceof NotFoundError) throw error
-      logger.error('Error al eliminar almacen', { error: error.message })
-      throw new DatabaseError('Error al eliminar almacen', { originalError: error.message })
-    }
+    })
   }
 
   // obtener almacen por id_almacenista

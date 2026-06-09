@@ -20,7 +20,7 @@ export const apiLimiter = rateLimit({
 
 export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 20,
+  max: 5,
   message: {
     error: 'Demasiados intentos de inicio de sesión, intente más tarde'
   },
@@ -34,4 +34,21 @@ export const loginLimiter = rateLimit({
     res.status(429).json(options.message)
   },
   skipSuccessfulRequests: true
+})
+
+export const passwordChangeLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: {
+    error: 'Demasiados intentos de cambio de contraseña, intente más tarde'
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (req, res, next, options) => {
+    logger.warn('Límite de cambio de contraseña excedido', {
+      ip: req.ip,
+      path: req.path
+    })
+    res.status(429).json(options.message)
+  }
 })

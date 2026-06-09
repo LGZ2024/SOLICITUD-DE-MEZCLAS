@@ -6,6 +6,7 @@ import { Equipos } from '../schema/equipos.js'
 import { DbHelper } from '../utils/dbHelper.js'
 import fs from 'fs'
 
+import { sanitizeFields } from '../utils/sanitizeFields.js'
 import { DatabaseError, CustomError, ValidationError, NotFoundError } from '../utils/CustomError.js'
 import logger from '../utils/logger.js'
 export class AsignacionesModel {
@@ -60,8 +61,9 @@ export class AsignacionesModel {
             throw new ValidationError('El equipo no está disponible para asignación')
           }
           const relativePath = responsiva ? `/uploads/responsivas_activos/${responsiva.filename}` : null
-          // Crear asignación
-          const asignacion = await Asignaciones.create({ ...data, responsiva: relativePath }, { transaction })
+          // Crear asignación (whitelist de campos)
+          const allowedFields = ['id_empleado', 'id_equipo', 'fecha_asignacion', 'ubicacion', 'observaciones']
+          const asignacion = await Asignaciones.create({ ...sanitizeFields(data, allowedFields), responsiva: relativePath }, { transaction })
           // Actualizar estado del equipo usando el ID
           await Equipos.update(
             { status: 'asignado' },

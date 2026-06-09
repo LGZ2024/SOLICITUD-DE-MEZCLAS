@@ -5,7 +5,7 @@
   <%- include("./templates/head-pwa") %>
     <!-- Estilos y scripts específicos para login -->
     <script src="/js/auth-check.js" nonce="<%= nonce %>"></script>
-    <script src="/js/push-enhancer.js" nonce="<%= nonce %>"></script>
+
     <script src="/js/localhost-permission-helper.js" nonce="<%= nonce %>"></script>
     <title>Login Mezclas</title>
     <link rel="icon" type="image/webp" href="/images/LogoTransp.webp">
@@ -31,6 +31,7 @@
     body {
       background-attachment: scroll;
     }
+
     body::before {
       content: "";
       position: fixed;
@@ -192,7 +193,6 @@
       if (window.sessionManager) {
         window.sessionManager.onLogin();
       }
-
       // guadarmos user en local
       localStorage.setItem('user', JSON.stringify(data.user));
 

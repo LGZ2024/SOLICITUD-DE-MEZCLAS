@@ -2,6 +2,7 @@ import { startServer } from './server/server.mjs'
 import { envs } from './config/env.mjs'
 import logger from './utils/logger.js'
 import deployConfig from '../deploy.config.mjs'
+import sequelize from './db/db.js'
 
 import { SchedulerService } from './services/scheduler.service.js'
 
@@ -22,11 +23,34 @@ async function bootstrap () {
       port: envs.PORT
     })
 
-    await startServer({
+    const server = await startServer({
       PORT: envs.PORT,
       MODE: envs.MODE,
       config
     })
+
+    function gracefulShutdown (signal) {
+      logger.info(`Recibida señal ${signal}, iniciando shutdown graceful...`)
+      if (server) {
+        server.close(() => {
+          logger.info('Servidor HTTP cerrado')
+          sequelize.close().then(() => {
+            logger.info('Conexión DB cerrada')
+            process.exit(0)
+          }).catch(err => {
+            logger.error('Error cerrando DB', { error: err.message })
+            process.exit(1)
+          })
+        })
+        setTimeout(() => {
+          logger.error('Shutdown forzado por timeout')
+          process.exit(1)
+        }, 10000)
+      }
+    }
+
+    process.on('SIGTERM', () => gracefulShutdown('SIGTERM'))
+    process.on('SIGINT', () => gracefulShutdown('SIGINT'))
 
     logger.info('✅ Servidor iniciado correctamente', {
       port: envs.PORT,
@@ -49,6 +73,7 @@ process.on('unhandledRejection', (reason, promise) => {
     reason,
     promise
   })
+  process.exit(1)
 })
 
 process.on('uncaughtException', (error) => {

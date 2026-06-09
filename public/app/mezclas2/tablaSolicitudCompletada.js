@@ -133,7 +133,7 @@ const verCompletadas = async () => {
               <button 
                 type="button" 
                 class="btn btn-primary mostrar-solicitud" 
-                data-row='${JSON.stringify(row)}'>
+                data-row='${JSON.stringify(row).replace(/'/g, '&apos;')}'>
                 Mostrar Solicitud
               </button>`
           }

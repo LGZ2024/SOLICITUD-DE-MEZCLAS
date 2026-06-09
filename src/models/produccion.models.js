@@ -31,21 +31,27 @@ export class ProduccionModel {
   }
 
   static async ObtenerGastoUsuario ({ tipo }) {
-    // comprobar que el objeto tipo tenga alguno de los siguientes datos Usuario,temporada, empresa entre otros antes de proceder a la consulta
-    const permitidos = ['usuario', 'temporada', 'empresa', 'centroCoste', 'rancho', 'variedad']
-    const valido = permitidos.includes(tipo)
+    const columnMap = {
+      usuario: 'usuario',
+      temporada: 'temporada',
+      empresa: 'empresa',
+      centroCoste: 'centroCoste',
+      rancho: 'rancho',
+      variedad: 'variedad'
+    }
+    const column = columnMap[tipo]
+    if (!column) {
+      throw new ValidationError('Tipo de filtro inválido')
+    }
     try {
-      if (valido) {
-        const data = await sequelize.query(
-          `SELECT ${tipo} , SUM(precio_cantidad) AS precio_cantidad FROM vista_solicitudes GROUP BY ${tipo}`
-        )
-        // Verifica si hay duplicados
-        const uniqueData = Array.from(new Map(data.map(item => [valido, item])).values())
-        // Si llegamos aquí, la ejecución fue exitosa
-        return uniqueData
-      }
+      const [data] = await sequelize.query(
+        'SELECT ??, SUM(precio_cantidad) AS precio_cantidad FROM vista_solicitudes GROUP BY ??',
+        { replacements: [column, column] }
+      )
+      // Eliminar duplicados por si acaso
+      const uniqueData = Array.from(new Map(data.map(item => [item[column], item])).values())
+      return uniqueData
     } catch (error) {
-      // Manejo de errores
       logger.error('Error al procesar producto:', error)
       return {
         status: 'error',

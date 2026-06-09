@@ -28,6 +28,19 @@ const STATIC_ASSETS = [
   '/offline.html'
 ]
 
+function isCacheableResponse (response) {
+  if (!response) return false
+  if (response.type === 'opaque') return true
+  const contentType = (response.headers.get('content-type') || '').toLowerCase()
+  return contentType.startsWith('text/html') ||
+    contentType.startsWith('image/') ||
+    contentType.includes('javascript') ||
+    contentType.includes('css') ||
+    contentType.includes('font') ||
+    contentType === 'application/json' ||
+    (response.status === 200)
+}
+
 // Función para notificar actualización
 async function notifyClientsOfUpdate () {
   // Solo notificar si ya hay un Service Worker controlando la página (es una actualización real)
@@ -47,6 +60,7 @@ async function notifyClientsOfUpdate () {
 }
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting()
   event.waitUntil(
     caches.open(STATIC_CACHE)
       .then(cache => {
@@ -75,9 +89,10 @@ self.addEventListener('activate', (event) => {
     Promise.all([
       // Limpieza de cachés antiguos
       caches.keys().then(cacheNames => {
+        const currentCaches = [STATIC_CACHE, RUNTIME_CACHE]
         return Promise.all(
           cacheNames
-            .filter(cacheName => cacheName.startsWith(`${CACHE_PREFIX}-`) && cacheName !== STATIC_CACHE && cacheName !== RUNTIME_CACHE)
+            .filter(cacheName => cacheName.startsWith(`${CACHE_PREFIX}-`) && !currentCaches.includes(cacheName))
             .map(cacheName => caches.delete(cacheName))
         )
       }),
@@ -108,8 +123,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const copy = response.clone()
-          caches.open(RUNTIME_CACHE).then(cache => cache.put(event.request, copy)).catch(() => { })
+          if (isCacheableResponse(response)) {
+            const copy = response.clone()
+            caches.open(RUNTIME_CACHE).then(cache => cache.put(event.request, copy)).catch(() => { })
+          }
           return response
         })
         .catch(async () => {
@@ -135,7 +152,7 @@ self.addEventListener('fetch', (event) => {
 
         try {
           const response = await fetch(event.request)
-          if (response && (response.status === 200 || response.type === 'opaque')) {
+          if (isCacheableResponse(response)) {
             const copy = response.clone()
             caches.open(RUNTIME_CACHE).then(cache => cache.put(event.request, copy)).catch(() => { })
           }
@@ -149,7 +166,7 @@ self.addEventListener('fetch', (event) => {
       if (cached) {
         fetch(event.request)
           .then((response) => {
-            if (response && (response.status === 200 || response.type === 'opaque')) {
+            if (isCacheableResponse(response)) {
               caches.open(RUNTIME_CACHE).then(cache => cache.put(event.request, response.clone())).catch(() => { })
             }
           })
@@ -159,7 +176,7 @@ self.addEventListener('fetch', (event) => {
 
       try {
         const response = await fetch(event.request)
-        if (response && (response.status === 200 || response.type === 'opaque' || response.type === 'basic')) {
+        if (isCacheableResponse(response)) {
           caches.open(RUNTIME_CACHE).then(cache => cache.put(event.request, response.clone())).catch(() => { })
         }
         return response
@@ -194,6 +211,19 @@ self.addEventListener('message', (event) => {
       case 'ACTIVATE_NOW':
         // Forzar activación inmediata
         self.skipWaiting()
+        break
+
+      case 'CLEAR_RUNTIME_CACHE':
+        caches.open(RUNTIME_CACHE).then(cache => {
+          cache.keys().then(keys => Promise.all(keys.map(k => cache.delete(k))))
+        })
+        event.ports[0]?.postMessage({ type: 'RUNTIME_CACHE_CLEARED' })
+        break
+
+      case 'CLEAR_ALL_CACHES':
+        caches.delete(STATIC_CACHE)
+        caches.delete(RUNTIME_CACHE)
+        event.ports[0]?.postMessage({ type: 'ALL_CACHES_CLEARED' })
         break
 
       default:

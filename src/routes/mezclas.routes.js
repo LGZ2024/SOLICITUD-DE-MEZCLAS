@@ -2,17 +2,21 @@ import { Router } from 'express'
 import { MezclasController } from '../controller/mezclas.controller.js'
 import { AlmacenController } from '../controller/almacen.controller.js'
 import { uploadFotoMezclas } from '../middlewares/upload.js'
+import { validateUpload } from '../middlewares/fileValidation.js'
 
 export const createMezclasRouter = ({ mezclaModel }) => {
   const router = Router()
   const mezclasController = new MezclasController({ mezclaModel })
   const almacenController = new AlmacenController()
 
+  // Almacenes - obtener almacenes asignados a un usuario solicitante
+  router.get('/mezclas/almacenes', almacenController.getAlmacenesByUsuario)
   // Crear solicitud
   router.post('/mezclas/registro', mezclasController.create) // crear solicitud
   // registar solicitud master
   router.post('/mezclas/registrar',
     uploadFotoMezclas.single('imagen'),
+    validateUpload('imagen'),
     mezclasController.registrarSolicitud) // registrar mezcla por administrador
   router.post('/mezclas/validacion', mezclasController.validacion) // confirmacion de solicitudes para mandar a almacen
   // obtener solicitud
@@ -26,6 +30,7 @@ export const createMezclasRouter = ({ mezclaModel }) => {
   router.put(
     '/mezclas/cerrar/:idSolicitud',
     uploadFotoMezclas.single('imagen'),
+    validateUpload('imagen'),
     mezclasController.cerrarSolicitid) // cerrar mezcla
   router.patch('/mezclas/solicitudProceso/:idSolicitud', mezclasController.estadoProceso) // actualizar estado proceso
   router.patch('/mezclas/validacion/:idSolicitud', mezclasController.validaciones) // ✔
@@ -39,9 +44,6 @@ export const createMezclasRouter = ({ mezclaModel }) => {
 
   // duplicar
   router.post('/mezclas/duplicar/:idSolicitud', mezclasController.duplicar)
-
-  // Almacenes - obtener almacenes asignados a un usuario solicitante
-  router.get('/mezclas/almacenes/:idUsuario', almacenController.getAlmacenesByUsuario)
 
   return router
 }

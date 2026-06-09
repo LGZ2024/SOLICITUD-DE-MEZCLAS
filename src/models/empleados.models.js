@@ -2,6 +2,7 @@ import { Empleados } from '../schema/empleados.js'
 import { Op } from 'sequelize' // Agregar esta importación
 import { DatabaseError, CustomError, NotFoundError, ValidationError } from '../utils/CustomError.js'
 import { DbHelper } from '../utils/dbHelper.js'
+import { sanitizeFields } from '../utils/sanitizeFields.js'
 export class EmpleadosModel {
   // uso
   static async getAllEmpleados () {
@@ -73,8 +74,9 @@ export class EmpleadosModel {
           throw new ValidationError('Ya existe un empleado con ese número de empleado')
         }
 
-        // Crear el nuevo empleado
-        const nuevoEmpleado = await Empleados.create(data, { transaction })
+        // Crear el nuevo empleado (whitelist de campos)
+        const allowedFields = ['empleado_id', 'nombre', 'apellido_paterno', 'apellido_materno', 'departamento', 'puesto', 'estado']
+        const nuevoEmpleado = await Empleados.create(sanitizeFields(data, allowedFields), { transaction })
 
         return { message: 'Usuario agregado correctamente', id: nuevoEmpleado.id }
       } catch (error) {
@@ -107,9 +109,9 @@ export class EmpleadosModel {
         }
 
         // Actualizar los campos proporcionados
-        if (data.nombre) empleado.nombre = data.nombreE
-        if (data.apellido_paterno) empleado.apellido_paterno = data.apellido_paternoE
-        if (data.apellido_materno) empleado.apellido_materno = data.apellido_maternoE
+        if (data.nombre) empleado.nombre = data.nombre
+        if (data.apellido_paterno) empleado.apellido_paterno = data.apellido_paterno
+        if (data.apellido_materno) empleado.apellido_materno = data.apellido_materno
         if (data.departamento) empleado.departamento = data.departamento
         if (data.estado) empleado.estado = data.estado
 

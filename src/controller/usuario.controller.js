@@ -1,6 +1,6 @@
 import { enviarCorreo } from '../config/smtp.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { ValidationError } from '../utils/CustomError.js'
+import { ValidationError, ForbiddenError } from '../utils/CustomError.js'
 import jwt from 'jsonwebtoken'
 import { envs } from '../config/env.mjs'
 
@@ -21,14 +21,7 @@ export class UsuarioController {
       const decoded = jwt.verify(token, envs.SECRET_JWT_KEY)
 
       if (decoded && decoded.id) {
-        return res.json({
-          valid: true,
-          user: {
-            id: decoded.id,
-            nombre: decoded.nombre,
-            rol: decoded.rol
-          }
-        })
+        return res.json({ valid: true })
       }
 
       res.json({ valid: false, message: 'Token inválido' })
@@ -41,6 +34,14 @@ export class UsuarioController {
     const { id } = req.params
     const logger = req.logger
     const { user } = req.session
+
+    if (user.rol !== 'master' && user.rol !== 'admin') {
+      throw new ForbiddenError('No tienes permiso para eliminar usuarios')
+    }
+    if (user.id === parseInt(id)) {
+      throw new ValidationError('No puedes eliminarte a ti mismo')
+    }
+
     const logContext = {
       operation: 'ELIMINAR USUARIO',
       nombre: user.nombre,
@@ -82,12 +83,18 @@ export class UsuarioController {
   create = asyncHandler(async (req, res) => {
     const result = await this.usuarioModel.create({ data: req.body })
 
-    await enviarCorreo({ email: req.body.email, subject: 'Bienvenido Nuevo Usuario', password: req.body.password })// si se creo con exito el usuario enviamos correo con la contraseña
+    await enviarCorreo({ email: req.body.email, subject: 'Bienvenido Nuevo Usuario' })
     return res.json({ message: result.message })
   })
 
   update = asyncHandler(async (req, res) => {
     const { id } = req.params
+    const { user } = req.session
+
+    if (user.rol !== 'master' && user.rol !== 'admin' && user.id !== parseInt(id)) {
+      throw new ForbiddenError('No tienes permiso para actualizar este usuario')
+    }
+
     const result = await this.usuarioModel.update({ id, data: req.body })
 
     return res.json({ message: result.message })
@@ -104,18 +111,13 @@ export class UsuarioController {
       logger.info('LOGIN started', logContext)
       const result = await this.usuarioModel.login({ user, password, logContext, logger })
 
-      // Determinar configuración de cookies según el entorno
-      const isLocalhost = req.hostname === 'localhost' || req.hostname === '127.0.0.1'
-
       return res
         .cookie('access_token', result.token, {
-          httpOnly: true, // la cookie solo se puede acceder en el servidor
-          secure: !isLocalhost, // HTTPS en producción y túneles, no en localhost
-          sameSite: 'lax',
-          maxAge: 60 * 60 * 24 * 30 * 1000, // 30 días en milisegundos
-          expires: new Date(Date.now() + 60 * 60 * 24 * 30 * 1000), // 30 días como fecha explícita
-          path: '/', // disponible en todo el sitio
-          domain: undefined // no especificar dominio para que funcione en cualquier dominio
+          httpOnly: true,
+          secure: true,
+          sameSite: 'strict',
+          maxAge: 24 * 60 * 60 * 1000,
+          path: '/'
         })
         .send({ message: result.message, rol: result.rol, user: result.user })
     } catch (error) {
@@ -158,9 +160,9 @@ export class UsuarioController {
   })
 
   // obtener una empresa
-  getOne = async (req, res) => {
+  getOne = asyncHandler(async (req, res) => {
     const { id } = req.params
     const usuario = await this.usuarioModel.getOne({ id })
     return res.json(usuario)
-  }
+  })
 }

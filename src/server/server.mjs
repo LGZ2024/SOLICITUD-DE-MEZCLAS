@@ -44,6 +44,8 @@ import { createPushRouter } from '../routes/push.routes.js'
 import { createAlmacenesRouter } from '../routes/almacenes.routes.js'
 import { createUsuarioRanchosRouter } from '../routes/usuario_ranchos.routes.js'
 import { createUsuarioPermisosRouter } from '../routes/usuario_permisos.routes.js'
+import { createHealthRouter } from '../routes/health.routes.js'
+import { doubleCsrf } from 'csrf-csrf'
 
 // Models
 import { UsuarioModel } from '../models/usuario.models.js'
@@ -77,6 +79,16 @@ export const startServer = async (options) => {
   app.set('views', paths.views)
   app.set('view engine', 'ejs')
   app.set('trust proxy', 1)
+
+  // Redirect HTTP→HTTPS en producción
+  if (MODE !== 'development') {
+    app.use((req, res, next) => {
+      if (req.headers['x-forwarded-proto'] !== 'https') {
+        return res.redirect(301, `https://${req.headers.host}${req.url}`)
+      }
+      next()
+    })
+  }
 
   // Middlewares
   if (MODE === 'development') {
@@ -187,7 +199,7 @@ export const startServer = async (options) => {
         },
 
     noSniff: true,
-    frameguard: false,
+    frameguard: { action: 'sameorigin' },
     hidePoweredBy: true,
     referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
 
@@ -205,6 +217,40 @@ export const startServer = async (options) => {
 
   // Configurar middleware para cookies y validar JSON en los request
   app.use(cookieParser())
+
+  // CSRF Protection (producción)
+  const {
+    generateCsrfToken,
+    doubleCsrfProtection
+  } = doubleCsrf({
+    getSecret: () => process.env.CSRF_SECRET || crypto.randomBytes(32).toString('hex'),
+    getSessionIdentifier: (req) => req.ip || req.connection.remoteAddress || 'unknown',
+    cookieName: 'csrf-token',
+    cookieOptions: {
+      httpOnly: true,
+      sameSite: 'strict',
+      secure: MODE !== 'development',
+      path: '/'
+    },
+    size: 64,
+    getTokenFromRequest: (req) => req.headers['x-csrf-token']
+  })
+
+  if (MODE !== 'development') {
+    app.use(doubleCsrfProtection)
+  }
+
+  // Exponer generateToken en res.locals para las vistas
+  app.use((req, res, next) => {
+    try {
+      res.locals.csrfToken = generateCsrfToken(req, res)
+    } catch (err) {
+      console.warn('CSRF token fallback usado:', err.message)
+      res.locals.csrfToken = crypto.randomBytes(32).toString('hex')
+    }
+    next()
+  })
+
   app.use(validateJSON)
   app.use(corsMiddleware())
   app.disable('x-powered-by')
@@ -219,6 +265,9 @@ export const startServer = async (options) => {
     loggerWiston.info('🔒 limite de peticiones por IP Activado') // eslint-disable-line no-console
     app.use(apiLimiter) // Limitar el número de peticiones por IP
   }
+
+  // Health check endpoints (público)
+  app.use('/health', createHealthRouter())
 
   // Validar que la documentación está disponible solo en desarrollo
   if (MODE === 'development') {
@@ -279,7 +328,8 @@ export const startServer = async (options) => {
     await sequelize.sync()
     loggerWiston.info('📦 Base de datos conectada y sincronizada')
     // Iniciamos el servidor en el puerto especificado
-    app.listen(PORT, () => loggerWiston.info(`🚀 Servidor corriendo en puerto ${PORT}`))
+    const server = app.listen(PORT, () => loggerWiston.info(`🚀 Servidor corriendo en puerto ${PORT}`))
+    return server
   } catch (error) {
     loggerWiston.error('❌ Error al iniciar:', {
       error: {

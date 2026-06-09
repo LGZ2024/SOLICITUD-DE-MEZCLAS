@@ -1556,6 +1556,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (tipoAplicacion) tipoAplicacion.disabled = false
       const aplicacion = document.getElementById('aplicacion')
       if (aplicacion) aplicacion.disabled = false
+      const ranchoDestino = document.getElementById('ranchoDestino')
+      if (ranchoDestino) ranchoDestino.disabled = false
+      const centroCoste = document.getElementById('centroCoste')
+      if (centroCoste) centroCoste.disabled = false
+      const variedad = document.getElementById('variedad')
+      if (variedad) variedad.disabled = false
 
       // Campos que deben quedar habilitados durante la edición
       const fechaAplicacion = getElement('fecha_de_aplicacion')
@@ -1571,6 +1577,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (intervalo) intervalo.readOnly = false
       const convencional = document.getElementById('convencional')
       if (convencional) convencional.disabled = false
+      const descripcion = document.getElementById('descripcion')
+      if (descripcion) descripcion.readOnly = false
       // asegurar que los selects estén habilitados (ya se hizo arriba, repetimos por seguridad)
       if (metodo) metodo.disabled = false
       if (tempora) tempora.disabled = false
@@ -1783,11 +1791,9 @@ document.addEventListener('DOMContentLoaded', () => {
           return
         }
         // Cargar almacenes del usuario solicitante
-        const userRaw = localStorage.getItem('user')
-        const usuario = userRaw ? JSON.parse(userRaw) : null
-        if (usuario && usuario.id) {
-          await cargarAlmacenesUsuario(usuario.id)
-        }
+
+        await cargarAlmacenesUsuario({ selectId: 'almacen_validacion' })
+
         $('#modalFechaAplicacion').modal('show')
         $('#modalInformacion').modal('hide')
       } catch (error) {
@@ -2262,12 +2268,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('fecha_aplicacion_programar').value = fechaFormateada
       }
 
-      // Cargar almacenes del usuario solicitante
-      const userRaw = localStorage.getItem('user')
-      const usuario = userRaw ? JSON.parse(userRaw) : null
-      if (usuario && usuario.id) {
-        await cargarAlmacenesUsuario(usuario.id, 'almacen_programar')
-      }
+      await cargarAlmacenesUsuario({ selectId: 'almacen_programar' })
     },
     async handleGuardarProgramacion (event) {
       event.preventDefault()
@@ -2350,7 +2351,10 @@ document.addEventListener('DOMContentLoaded', () => {
           idAplicacion: document.getElementById('aplicacion').value,
           descripcion: document.getElementById('descripcion').value || '',
           convencional: document.getElementById('convencional').checked ? 0 : 1,
-          intervalo: document.getElementById('intervalo').value || 0
+          intervalo: document.getElementById('intervalo').value || 0,
+          ranchoDestino: document.getElementById('ranchoDestino').value,
+          idCentroCoste: document.getElementById('centroCoste').value,
+          variedad: document.getElementById('variedad').value
         }
         // Enviar datos al servidor
         const respuesta = await fetchApi(url, 'PATCH', datos)
@@ -2397,6 +2401,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const folio = document.getElementById('FolioReceta')
             const intervalo = document.getElementById('intervalo')
             const convencional = document.getElementById('convencional')
+            const descripcion = document.getElementById('descripcion')
 
             if (folio) folio.readOnly = true
             if (intervalo) intervalo.readOnly = true
@@ -2408,7 +2413,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (metodoElem) metodoElem.disabled = true
             if (tipoAplicElem) tipoAplicElem.disabled = true
             if (aplicacionElem) aplicacionElem.disabled = true
-
+            if (descripcion) descripcion.readOnly = true
+            const ranchoDestino = document.getElementById('ranchoDestino')
+            if (ranchoDestino) ranchoDestino.disabled = true
+            const centroCoste = document.getElementById('centroCoste')
+            if (centroCoste) centroCoste.disabled = true
+            const variedad = document.getElementById('variedad')
+            if (variedad) variedad.disabled = true
             // mostarr botones
             const btnEnviarEstado = document.getElementById('btnEnviarEstado')
             if (btnEnviarEstado) btnEnviarEstado.style.display = 'block'
@@ -2478,6 +2489,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Delegación de eventos para botones del modal (dinámicos)
   $(document).on('click', '#btnEditar', handlers.handleEditarSolicitud)
+  // Cascada rancho → centroCoste en el modal
+  $(document).on('change', '#ranchoDestino', handlers.handleRanchoChange)
   $(document).on('click', '#agregarProductoReceta', handlers.handleAgregarProductoReceta)
   $(document).on('click', '#btnCancelar', handlers.handleBtnCancelar)
   $(document).on('click', '#btnCancelarAdmin', handlers.handleCancelarAdmin)

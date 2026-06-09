@@ -2,6 +2,7 @@ import { Centrocoste } from '../schema/centro.js'
 import logger from '../utils/logger.js'
 import { ValidationError, DatabaseError, CustomError, NotFoundError } from '../utils/CustomError.js'
 import { DbHelper } from '../utils/dbHelper.js'
+import { sanitizeFields } from '../utils/sanitizeFields.js'
 import { Op } from 'sequelize'
 
 export class CentroCosteModel {
@@ -205,8 +206,9 @@ export class CentroCosteModel {
       // verificamos que no exista el usuario
         const usuario = await Centrocoste.findOne({ where: { centroCoste: data.centroCoste } })
         if (usuario) throw ValidationError('Centro de coste ya Registrado')
-        // creamos el usuario
-        await Centrocoste.create({ ...data }, { transaction })
+        // creamos centro de coste (whitelist de campos)
+        const allowedFields = ['centroCoste', 'cultivo', 'empresa', 'rancho', 'variedad', 'porcentajes']
+        await Centrocoste.create(sanitizeFields(data, allowedFields), { transaction })
         return { message: `Centro de coste registrado exitosamente ${data.nombre}` }
       } catch (error) {
         logger.logError(error, {

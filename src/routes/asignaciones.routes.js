@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { AsignacionesController } from '../controller/asignaciones.controller.js'
 import { uploadResponsiva } from '../middlewares/upload.js'
+import { validateUpload } from '../middlewares/fileValidation.js'
 
 export const createAsignacionesRouter = ({ asignacionesModel }) => {
   const router = Router()
@@ -11,6 +12,7 @@ export const createAsignacionesRouter = ({ asignacionesModel }) => {
   router.post(
     '/asignaciones',
     uploadResponsiva.single('responsiva'),
+    validateUpload('responsiva'),
     asignacionesController.agregarAsignacion)
 
   router.put('/asignaciones/:id', asignacionesController.editarAsignacion)
@@ -18,6 +20,7 @@ export const createAsignacionesRouter = ({ asignacionesModel }) => {
   router.put(
     '/asignaciones/responsiva/:id',
     uploadResponsiva.single('responsiva'),
+    validateUpload('responsiva'),
     asignacionesController.editarResponsiva)
 
   return router

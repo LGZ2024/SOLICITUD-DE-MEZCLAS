@@ -340,27 +340,30 @@ export class ProductosSolicitudModel {
   }
 
   static async procesarEstadosProductos ({ data, noExistencia, transaction }) {
-    let ultimaReceta = null
-
     try {
-      const estadosPromesas = data.estados.map(async (estado) => {
+      const idsRecetas = data.estados.map(e => e.id_receta)
+      const recetas = await SolicitudProductos.findAll({
+        where: { id_receta: idsRecetas },
+        transaction
+      })
+      const recetaMap = Object.fromEntries(recetas.map(r => [r.id_receta, r]))
+
+      for (const estado of data.estados) {
         if (!estado.existe) {
           noExistencia.push({ id_receta: estado.id_receta })
         }
-
-        const receta = await SolicitudProductos.findByPk(estado.id_receta, { transaction })
-
+        const receta = recetaMap[estado.id_receta]
         if (!receta) {
           throw new Error(`Producto ${estado.id_receta} no encontrado`)
         }
-
         receta.status = estado.existe
-        await receta.save({ transaction })
-        ultimaReceta = receta
-      })
+      }
 
-      await Promise.all(estadosPromesas)
-      return ultimaReceta
+      for (const receta of Object.values(recetaMap)) {
+        await receta.save({ transaction })
+      }
+
+      return recetas[recetas.length - 1] || null
     } catch (error) {
       logger.error(error)
       if (error instanceof CustomError) throw error

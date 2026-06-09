@@ -79,13 +79,10 @@ export class MezclasPageController {
     if (!ranchos || ranchos.length === 0) {
       ranchos = await UsuarioRanchoModel.getRanchosByUsuario(user.id)
       if (!ranchos || ranchos.length === 0) {
-        ranchos = user.ranchos ? user.ranchos.split(',') : []
-      } else {
-        ranchos = ranchos.map(r => r.rancho)
+        ranchos = user.ranchos ? user.ranchos.split(',').map(r => ({ id: null, rancho: r.trim() })) : []
       }
-    } else {
-      ranchos = ranchos.map(r => r.rancho)
     }
+    ranchos = ranchos.filter((r, index, self) => index === self.findIndex((t) => t.rancho === r.rancho))
     if (!user) return res.status(403).render('errorPage', { codeError: '403', errorMsg: 'Acceso no utorizado' })
     res.render('pages/mezclas/validacion', { rol: user.rol, nombre: user.nombre, presentacion, temporada, tipoAplicaciones, metodo, aplicacion, ranchos })
   }

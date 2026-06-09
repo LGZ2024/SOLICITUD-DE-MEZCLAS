@@ -220,7 +220,11 @@ export class MezclasController {
       userId: user.id,
       userRole: user.rol,
       id_solocitud: idSolicitud,
-      requestBody: req.body
+      requestBody: {
+        status: req.body.status,
+        tipo: req.body.tipo,
+        totalProductos: req.body.productos?.length
+      }
     }
 
     // Validación inicial
@@ -615,7 +619,10 @@ export class MezclasController {
       userRole: user.rol,
       username: user.nombre,
       solicitudId: idSolicitud,
-      requestBody: req.body
+      requestBody: {
+        status: req.body.status,
+        tipo: req.body.tipo
+      }
     }
 
     logger.info('CONFIRM_MEZCLA started', logContext)

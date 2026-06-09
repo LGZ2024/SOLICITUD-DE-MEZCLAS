@@ -6,6 +6,7 @@ import { envs } from '../config/env.mjs'
 import { NotFoundError, ValidationError, DatabaseError, CustomError } from '../utils/CustomError.js'
 import logger from '../utils/logger.js'
 import { DbHelper } from '../utils/dbHelper.js'
+import { sanitizeFields } from '../utils/sanitizeFields.js'
 /**
 Los operadores de Sequelize (Op) son necesarios para realizar consultas complejas. Algunos operadores comunes son:
 Op.eq: Igual
@@ -331,46 +332,42 @@ export class UsuarioModel {
 
   // crear usuario
   static async create ({ data }) {
-    try {
+    return await DbHelper.withTransaction(async (transaction) => {
       // Verificar si se proporcionaron los parámetros requeridos
       if (!data.usuario || !data.email || !data.password || !data.rol || !data.empresa) {
         throw new ValidationError('Datos requeridos no proporcionados')
       }
       // verificamos que no exista el usuario
-      const usuario = await Usuario.findOne({ where: { usuario: data.usuario, email: data.email } })
+      const usuario = await Usuario.findOne({ where: { usuario: data.usuario, email: data.email }, transaction })
       if (usuario) throw new ValidationError('El usuario o email ya existe')
       // creamos el usuario
-      const newUser = await Usuario.create({ ...data })
+      const allowedFields = ['nombre', 'usuario', 'email', 'password', 'empresa', 'ranchos', 'variedad']
+      const newUser = await Usuario.create(sanitizeFields(data, allowedFields), { transaction })
       return { message: `usuario registrado exitosamente ${data.nombre}`, user: newUser }
-    } catch (e) {
-      if (e instanceof CustomError) throw e
-      throw new DatabaseError('Error al crear usuario')
-    }
+    })
   }
 
   // para actualizar datos de usuario
   static async update ({ id, data }) {
-    try {
+    return await DbHelper.withTransaction(async (transaction) => {
       // Verificar si se proporcionaron los parámetros requeridos
       if (!id || !data.nombre || !data.email || !data.password || !data.rol || !data.empresa) {
         throw new ValidationError('Datos requeridos no proporcionados')
       }
       // verificamos si existe alguna empresa con el id proporcionado
-      const usuario = await Usuario.findByPk(id)
+      const usuario = await Usuario.findByPk(id, { transaction })
       if (!usuario) return { error: 'usuario no encontrado' }
-      // Actualiza solo los campos que se han proporcionado
-      if (data.nombre) usuario.nombre = data.nombre
-      if (data.email) usuario.email = data.email
-      if (data.rol) usuario.rol = data.rol
-      if (data.empresa) usuario.empresa = data.empresa
+      // Actualiza solo los campos permitidos (sin rol)
+      const allowedFields = ['nombre', 'email', 'empresa']
+      const safeData = sanitizeFields(data, allowedFields)
+      if (safeData.nombre) usuario.nombre = safeData.nombre
+      if (safeData.email) usuario.email = safeData.email
+      if (safeData.empresa) usuario.empresa = safeData.empresa
 
-      await usuario.save()
+      await usuario.save({ transaction })
 
       return { message: 'usuario actualizada correctamente', rol: data.rol }
-    } catch (e) {
-      if (e instanceof CustomError) throw e
-      throw new DatabaseError('Error al actualizar usuario')
-    }
+    })
   }
 
   // funcion login
@@ -383,10 +380,30 @@ export class UsuarioModel {
         }
 
         const usuario = await Usuario.findOne({ where: { usuario: user } })
-        if (!usuario) throw new NotFoundError('Usuario no encontrado')
 
-        const isValidPassword = await bcrypt.compare(password, usuario.password)
-        if (!isValidPassword) throw new ValidationError('Contraseña incorrecta')
+        // Check account lockout
+        if (usuario && usuario.lockout_until && new Date(usuario.lockout_until) > new Date()) {
+          const remainingMs = new Date(usuario.lockout_until) - new Date()
+          const remainingMin = Math.ceil(remainingMs / 60000)
+          throw new ValidationError(`Cuenta bloqueada. Intente de nuevo en ${remainingMin} minutos`)
+        }
+
+        const isValidPassword = usuario ? await bcrypt.compare(password, usuario.password) : false
+
+        if (!usuario || !isValidPassword) {
+          if (usuario) {
+            const attempts = (usuario.failed_attempts || 0) + 1
+            const updateData = { failed_attempts: attempts }
+            if (attempts >= 5) {
+              updateData.lockout_until = new Date(Date.now() + 15 * 60 * 1000)
+            }
+            await Usuario.update(updateData, { where: { id: usuario.id } })
+          }
+          throw new ValidationError('Credenciales inválidas')
+        }
+
+        // Login exitoso — resetear contadores
+        await Usuario.update({ failed_attempts: 0, lockout_until: null }, { where: { id: usuario.id } })
 
         // creamos jwt
         const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, rol: usuario.rol, empresa: usuario.empresa, ranchos: usuario.ranchos, cultivo: usuario.variedad }, envs.SECRET_JWT_KEY, { expiresIn: '24h' })

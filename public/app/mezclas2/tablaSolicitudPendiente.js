@@ -106,7 +106,7 @@ const verPendiente = async () => {
               <button 
                 type="button" 
                 class="btn btn-primary mostrar-solicitud touch-target" 
-                data-row='${JSON.stringify(row)}'>
+                data-row='${JSON.stringify(row).replace(/'/g, '&apos;')}'>
                 Mostrar Solicitud
               </button>
             </div>`
