@@ -3,7 +3,6 @@ import { envs } from './config/env.mjs'
 import logger from './utils/logger.js'
 import deployConfig from '../deploy.config.mjs'
 import sequelize from './db/db.js'
-
 import { SchedulerService } from './services/scheduler.service.js'
 
 const env = process.env.NODE_ENV || 'development'
@@ -14,6 +13,8 @@ const config = {
 
 async function bootstrap () {
   try {
+    // Ejecutar migraciones antes de iniciar el servidor
+
     // Iniciar Scheduler
     SchedulerService.init()
 
@@ -52,6 +53,21 @@ async function bootstrap () {
     process.on('SIGTERM', () => gracefulShutdown('SIGTERM'))
     process.on('SIGINT', () => gracefulShutdown('SIGINT'))
 
+    process.on('unhandledRejection', (reason) => {
+      logger.error('Unhandled Rejection', { reason })
+      gracefulShutdown('UNHANDLED_REJECTION')
+    })
+
+    process.on('uncaughtException', (error) => {
+      logger.error('Uncaught Exception', {
+        error: {
+          message: error.message,
+          stack: error.stack
+        }
+      })
+      gracefulShutdown('UNCAUGHT_EXCEPTION')
+    })
+
     logger.info('✅ Servidor iniciado correctamente', {
       port: envs.PORT,
       mode: envs.MODE
@@ -66,24 +82,5 @@ async function bootstrap () {
     process.exit(1)
   }
 }
-
-// Manejo de errores no capturados
-process.on('unhandledRejection', (reason, promise) => {
-  logger.error('Unhandled Rejection', {
-    reason,
-    promise
-  })
-  process.exit(1)
-})
-
-process.on('uncaughtException', (error) => {
-  logger.error('Uncaught Exception', {
-    error: {
-      message: error.message,
-      stack: error.stack
-    }
-  })
-  process.exit(1)
-})
 
 bootstrap()

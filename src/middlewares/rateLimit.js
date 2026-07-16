@@ -5,7 +5,11 @@ export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 200,
   message: {
-    error: 'Demasiadas peticiones, por favor intente más tarde'
+    success: false,
+    error: {
+      code: 'RATE_LIMIT_EXCEEDED',
+      message: 'Demasiadas peticiones, por favor intente más tarde'
+    }
   },
   standardHeaders: true,
   legacyHeaders: false,
@@ -22,7 +26,11 @@ export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
   message: {
-    error: 'Demasiados intentos de inicio de sesión, intente más tarde'
+    success: false,
+    error: {
+      code: 'RATE_LIMIT_EXCEEDED',
+      message: 'Demasiados intentos de inicio de sesión, intente más tarde'
+    }
   },
   standardHeaders: true,
   legacyHeaders: false,
@@ -40,7 +48,11 @@ export const passwordChangeLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
   message: {
-    error: 'Demasiados intentos de cambio de contraseña, intente más tarde'
+    success: false,
+    error: {
+      code: 'RATE_LIMIT_EXCEEDED',
+      message: 'Demasiados intentos de cambio de contraseña, intente más tarde'
+    }
   },
   standardHeaders: true,
   legacyHeaders: false,

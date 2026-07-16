@@ -45,7 +45,7 @@ export const createProtetedRouter = () => {
   // graficas
   router.get('/grafica/:tipo', commonController.graficas)
   // cerrar sesion
-  router.get('/cerrarSesion', commonController.logout) // logear usuario
+  router.post('/cerrarSesion', commonController.logout)
 
   return router
 }

@@ -425,8 +425,7 @@ export class ProductosSolicitudModel {
 
   static async obtenerDatosUsuarioSolicitante (idSolicitud) {
     try {
-      const usuarios = await Solicitud.findAll({
-        where: { id: idSolicitud },
+      const solicitud = await Solicitud.findByPk(idSolicitud, {
         include: [{
           model: Usuario,
           attributes: ['id', 'nombre', 'email']
@@ -434,15 +433,15 @@ export class ProductosSolicitudModel {
         attributes: ['folio', 'idUsuarioSolicita']
       })
       // Verificar si se encontraron resultados
-      if (usuarios.length === 0) {
+      if (!solicitud) {
         throw new NotFoundError('No se encontraron usuarios para los criterios especificados')
       }
 
-      return usuarios.map(item => ({
-        nombre: item.usuario?.nombre || 'No se encontró Nombre',
-        email: item.usuario?.email || 'No se encontró Correo',
-        idUsuarioSolicita: item.idUsuarioSolicita
-      }))
+      return [{
+        nombre: solicitud.usuario?.nombre || 'No se encontró Nombre',
+        email: solicitud.usuario?.email || 'No se encontró Correo',
+        idUsuarioSolicita: solicitud.idUsuarioSolicita
+      }]
     } catch (error) {
       logger.error(error)
       if (error instanceof CustomError) throw error

@@ -1,6 +1,8 @@
-import { ProduccionModel } from '../models/produccion.models.js'
-
 export class DashboardController {
+  constructor ({ produccionModel }) {
+    this.produccionModel = produccionModel
+  }
+
   getData = async (req, res) => {
     const { user } = req.session
     const logger = req.logger
@@ -16,9 +18,9 @@ export class DashboardController {
       let rawData = []
 
       if (tipo === 'solicitudes') {
-        rawData = await ProduccionModel.ObtenerSolicitudes({ logger, logContext })
+        rawData = await this.produccionModel.ObtenerSolicitudes({ logger, logContext })
       } else if (tipo === 'activos') {
-        rawData = await ProduccionModel.ObtenerActivosFijosGraficas({ logger, logContext })
+        rawData = await this.produccionModel.ObtenerActivosFijosGraficas({ logger, logContext })
       } else {
         return res.status(400).json({ success: false, message: 'Tipo de gráfica no válido' })
       }

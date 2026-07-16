@@ -38,7 +38,7 @@ export class CentroController {
     logger.info('Iniciando controlador', logContext)
     const centroCoste = await this.centroModel.delete({ id, logContext, logger })
     logger.info('Finalizando controlador', logContext)
-    res.json(centroCoste)
+    res.status(201).json(centroCoste)
   })
 
   // extraer
@@ -47,7 +47,6 @@ export class CentroController {
     const { user } = req.session
     const logger = req.logger // Logger con correlación
 
-    let centroCoste
     const logContext = {
       operation: 'GET_CENTROS_POR_RANCHO',
       userName: user.nombre,
@@ -57,10 +56,10 @@ export class CentroController {
     }
     const cultivos = await UsuarioPermisoModel.getCultivosByUsuarioRancho(user.id, rancho)
     if (cultivos.length === 0) {
-      centroCoste = []
+      return res.json([])
     }
 
-    centroCoste = await this.centroModel.getCentrosPorRancho({ rancho: cultivos.rancho, cultivos: cultivos.cultivos })
+    const centroCoste = await this.centroModel.getCentrosPorRancho({ rancho: cultivos.rancho, cultivos: cultivos.cultivos })
 
     logger.info('Operación finalizada para obtener centros de coste por rancho', logContext, centroCoste)
     res.json(centroCoste)

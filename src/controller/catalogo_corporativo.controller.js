@@ -12,7 +12,7 @@ export class CatalogoController {
     logger.info('Iniciando controlador', logContext)
     const empresa = await this.catalogoModel.agregarEmpresa(req.body)
     logger.info('Finalizando controlador', logContext)
-    res.json(empresa)
+    res.status(201).json(empresa)
   })
 
   actualizarEmpresa = asyncHandler(async (req, res) => {
@@ -43,7 +43,7 @@ export class CatalogoController {
     logger.info('Iniciando controlador', logContext)
     const departamento = await this.catalogoModel.agregarDepartamento(req.body)
     logger.info('Finalizando controlador', logContext)
-    res.json(departamento)
+    res.status(201).json(departamento)
   })
 
   actualizarDepartamento = asyncHandler(async (req, res) => {
@@ -74,7 +74,7 @@ export class CatalogoController {
     logger.info('Iniciando controlador', logContext)
     const rancho = await this.catalogoModel.agregarRancho(req.body)
     logger.info('Finalizando controlador', logContext)
-    res.json(rancho)
+    res.status(201).json(rancho)
   })
 
   actualizarRancho = asyncHandler(async (req, res) => {
@@ -105,7 +105,7 @@ export class CatalogoController {
     logger.info('Iniciando controlador', logContext)
     const temporada = await this.catalogoModel.agregarTemporada(req.body)
     logger.info('Finalizando controlador', logContext)
-    res.json(temporada)
+    res.status(201).json(temporada)
   })
 
   actualizarTemporada = asyncHandler(async (req, res) => {
@@ -136,7 +136,7 @@ export class CatalogoController {
     logger.info('Iniciando controlador', logContext)
     const tipoAplicacion = await this.catalogoModel.agregarTipoAplicacion(req.body)
     logger.info('Finalizando controlador', logContext)
-    res.json(tipoAplicacion)
+    res.status(201).json(tipoAplicacion)
   })
 
   actualizarTipoAplicacion = asyncHandler(async (req, res) => {
@@ -157,7 +157,7 @@ export class CatalogoController {
     logger.info('Iniciando controlador', logContext)
     const aplicacion = await this.catalogoModel.agregarAplicacion(req.body)
     logger.info('Finalizando controlador', logContext)
-    res.json(aplicacion)
+    res.status(201).json(aplicacion)
   })
 
   actualizarAplicacion = asyncHandler(async (req, res) => {
@@ -191,7 +191,7 @@ export class CatalogoController {
     }
     const rol = await this.catalogoModel.agregarRol(data)
     logger.info('Finalizando controlador', logContext)
-    res.json(rol)
+    res.status(201).json(rol)
   })
 
   // ...

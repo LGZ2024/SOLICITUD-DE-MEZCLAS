@@ -278,7 +278,7 @@ const quitarUsuarioRancho = () => {
 
     if (result.isConfirmed) {
       try {
-        const respuesta = await fetchApi('/api/usuarios-ranchos/quitar', 'POST', { idUsuario, idRancho })
+        const respuesta = await fetchApi(`/api/usuarios-ranchos/${idUsuario}/${idRancho}`, 'DELETE')
         if (respuesta.ok) {
           await showMessage(respuesta)
           iniciarAsignaciones()

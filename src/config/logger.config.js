@@ -3,7 +3,7 @@ export const loggerConfig = {
   levels: {
     development: 'debug',
     test: 'info',
-    production: 'warn'
+    production: 'info'
   },
   levelColors: {
     error: 'red',

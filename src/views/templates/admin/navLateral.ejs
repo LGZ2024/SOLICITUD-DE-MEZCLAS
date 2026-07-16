@@ -61,7 +61,7 @@
                   </li>
                   <% } %>
                     <li class="nav-item">
-                      <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false"
+                      <a class="nav-link" data-bs-toggle="collapse" href="#auth" aria-expanded="false"
                         aria-controls="auth">
                         <span class="icon-bg"><i class="mdi mdi-book menu-icon"></i></span>
                         <span class="menu-title">Estado de Solicitudes</span>
@@ -111,7 +111,7 @@
                     </li>
                     <li class="nav-item sidebar-user-actions">
                       <div class="sidebar-user-menu">
-                        <a href="/protected/cerrarSesion" class="nav-link"><i class="mdi mdi-logout menu-icon"></i>
+                        <a href="#" onclick="event.preventDefault();window.sessionManager?.logout()" class="nav-link"><i class="mdi mdi-logout menu-icon"></i>
                           <span class="menu-title">Cerrar Sesion</span></a>
                       </div>
                     </li>

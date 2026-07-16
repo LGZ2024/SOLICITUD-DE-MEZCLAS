@@ -1,15 +1,13 @@
-import { enviarCorreo } from '../config/smtp.js'
-import { UsuarioModel } from '../models/usuario.models.js'
-import { AlmacenModel } from '../models/almacen.models.js'
-
 // Utilidades
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { NotificationService } from '../services/notification.service.js'
-import { PushService } from '../services/push.service.js'
 import { ValidationError } from '../utils/CustomError.js'
+import { ADMIN_RANCHO_EMPRESA, RANCHOS_CONFIRMACION } from '../config/ranchRules.js'
 export class MezclasController {
-  constructor ({ mezclaModel }) {
+  constructor ({ mezclaModel, usuarioModel, almacenModel }) {
     this.mezclaModel = mezclaModel
+    this.usuarioModel = usuarioModel
+    this.almacenModel = almacenModel
   }
 
   // crear solicitudes
@@ -28,39 +26,24 @@ export class MezclasController {
         imagen: req.file ? req.file.filename : null
       }
     }
-    try {
-      // Inicio de operación
-      logger.info('Iniciando creación de mezcla', logContext)
+    // Inicio de operación
+    logger.info('Iniciando creación de mezcla', logContext)
 
-      // Validación de datos
-      this.#validarDatosCreacion(req.body)
-      // pasamos los datos de la solicitud al modelo
-      const result = await this.mezclaModel.create({
-        data: req.body,
-        imagen: req.file, // Pasar el archivo al modelo
-        idUsuario: user.id,
-        rol: user.rol,
-        logContext,
-        logger
-      })
+    // Validación de datos manejada por middleware Joi en la ruta
+    // pasamos los datos de la solicitud al modelo
+    const result = await this.mezclaModel.create({
+      data: req.body,
+      imagen: req.file, // Pasar el archivo al modelo
+      idUsuario: user.id,
+      rol: user.rol,
+      logContext,
+      logger
+    })
 
-      return res.json({
-        message: result.message,
-        idSolicitud: result.idSolicitud
-      })
-    } catch (error) {
-      // Log detallado del error
-      logger.error('Error al crear mezcla', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
-    }
+    return res.status(201).json({
+      message: result.message,
+      idSolicitud: result.idSolicitud
+    })
   })
 
   // eliminar solicitud
@@ -76,32 +59,19 @@ export class MezclasController {
       userRole: user.rol,
       solicitudId: id
     }
-    try {
-      logger.info('Eliminando solicitud', logContext)
+    logger.info('Eliminando solicitud', logContext)
 
-      const result = await this.mezclaModel.delete({
-        id,
-        logContext,
-        logger
-      })
-      logger.info('Solicitud eliminada exitosamente', logContext)
+    const result = await this.mezclaModel.delete({
+      id,
+      logContext,
+      logger
+    })
+    logger.info('Solicitud eliminada exitosamente', logContext)
 
-      return res.json({
-        message: result.message,
-        idSolicitud: result.idSolicitud
-      })
-    } catch (error) {
-      logger.error('Error al eliminar solicitud', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
-    }
+    return res.json({
+      message: result.message,
+      idSolicitud: result.idSolicitud
+    })
   })
 
   // update solicitud
@@ -118,33 +88,20 @@ export class MezclasController {
       solicitudId: id,
       data: { ...req.body }
     }
-    try {
-      logger.info('Actualizando solicitud', logContext)
+    logger.info('Actualizando solicitud', logContext)
 
-      const result = await this.mezclaModel.update({
-        idSolicitud: id,
-        data: req.body,
-        logContext,
-        logger
-      })
-      logger.info('Solicitud actualizada exitosamente', logContext)
+    const result = await this.mezclaModel.update({
+      idSolicitud: id,
+      data: req.body,
+      logContext,
+      logger
+    })
+    logger.info('Solicitud actualizada exitosamente', logContext)
 
-      return res.json({
-        message: result.message,
-        idSolicitud: result.idSolicitud
-      })
-    } catch (error) {
-      logger.error('Error al actualizar solicitud', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
-    }
+    return res.json({
+      message: result.message,
+      idSolicitud: result.idSolicitud
+    })
   })
 
   // registrar solicitudes completadas
@@ -162,49 +119,34 @@ export class MezclasController {
         imagen: archivo.filename
       }
     }
-    try {
-      // Inicio de operación
-      logger.info('Iniciando registro de mezcla', logContext)
+    // Inicio de operación
+    logger.info('Iniciando registro de mezcla', logContext)
 
-      // Validación de datos
-      this.#validarDatosRegistro(req.body, archivo.filename)
-      // Convertir productos a JSON si es una cadena
-      if (typeof req.body.productos === 'string') {
-        req.body.productos = JSON.parse(req.body.productos)
-      }
-      const result = await this.mezclaModel.registrarSolicitud({
-        data: req.body,
-        idUsuario: user.id,
-        imagen: archivo.filename,
-        rol: user.rol,
-        logContext,
-        logger
-      })
-
-      // Log de finalización
-      logger.info('Mezcla creada exitosamente', {
-        ...logContext,
-        solicitudId: result.idSolicitud,
-        duration: Date.now() - new Date(logContext.timestamp).getTime()
-      })
-
-      return res.status(201).json({
-        message: result.message,
-        idSolicitud: result.idSolicitud
-      })
-    } catch (error) {
-      // Log detallado del error
-      logger.error('Error al crear mezcla', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
+    // Validación de datos manejada por middleware Joi en la ruta
+    // Convertir productos a JSON si es una cadena
+    if (typeof req.body.productos === 'string') {
+      req.body.productos = JSON.parse(req.body.productos)
     }
+    const result = await this.mezclaModel.registrarSolicitud({
+      data: req.body,
+      idUsuario: user.id,
+      imagen: archivo.filename,
+      rol: user.rol,
+      logContext,
+      logger
+    })
+
+    // Log de finalización
+    logger.info('Mezcla creada exitosamente', {
+      ...logContext,
+      solicitudId: result.idSolicitud,
+      duration: Date.now() - new Date(logContext.timestamp).getTime()
+    })
+
+    return res.status(201).json({
+      message: result.message,
+      idSolicitud: result.idSolicitud
+    })
   })
 
   //
@@ -230,8 +172,6 @@ export class MezclasController {
     // Validación inicial
     this.#validarRolYPermisos(user, 'UPDATE_MEZCLAS')
 
-    this.#validarDatosActualizacionEstado(req.body)
-
     logger.info('Iniciando actualización de estado', logContext)
 
     // Actualizar estado
@@ -249,7 +189,7 @@ export class MezclasController {
     })
 
     // Obtener información del solicitante
-    const solicitante = await UsuarioModel.getOneId({
+    const solicitante = await this.usuarioModel.getOneId({
       id: result.idUsuarioSolicita
     })
 
@@ -260,31 +200,16 @@ export class MezclasController {
     // Enviar notificación
     logger.debug('Enviando notificación por correo', {
       ...logContext,
-      solicitante: {
-        id: solicitante.id,
-        email: solicitante.email
-      }
+      solicitanteId: result.idUsuarioSolicita
     })
 
-    await enviarCorreo({
-      type: 'status',
-      email: solicitante.email,
-      nombre: solicitante.nombre,
+    NotificationService.notifyStatusChange({
+      solicitanteId: result.idUsuarioSolicita,
       solicitudId: idSolicitud,
       status: req.body.status,
       usuario: user,
-      data: {
-        observaciones: req.body.observaciones,
-        fecha: new Date().toISOString()
-      }
-    })
-
-    // ── Push al solicitante en paralelo ──
-    PushService.enviarPush({
-      userIds: result.idUsuarioSolicita,
-      type: 'status',
-      data: { solicitudId: idSolicitud, status: req.body.status }
-    }).catch(err => logger.error('[Push] Error en estadoProceso:', { error: err.message }))
+      data: { observaciones: req.body.observaciones }
+    }).catch(err => logger.error('[Notification] Error en estadoProceso:', { error: err.message }))
 
     logger.info('Estado actualizado exitosamente', {
       ...logContext,
@@ -325,19 +250,12 @@ export class MezclasController {
       logger
     })
 
-    const solicitante = await UsuarioModel.getOneId({ id: result.idUsuarioSolicita })
-
     logger.debug('Notificación enviada', {
-      solicitante: {
-        id: solicitante.id,
-        email: solicitante.email
-      }
+      solicitanteId: result.idUsuarioSolicita
     })
 
-    await enviarCorreo({
-      type: 'status',
-      email: solicitante.email,
-      nombre: solicitante.nombre,
+    NotificationService.notifyStatusChange({
+      solicitanteId: result.idUsuarioSolicita,
       solicitudId: result.id,
       status: result.status,
       usuario: user,
@@ -346,14 +264,7 @@ export class MezclasController {
         descripcion: result.descripcion || req.body.descripcion,
         folio: result.folio || req.body.folio
       }
-    })
-
-    // ── Push al solicitante en paralelo ──
-    PushService.enviarPush({
-      userIds: result.idUsuarioSolicita,
-      type: 'status',
-      data: { solicitudId: result.id, status: result.status }
-    }).catch(err => logger.error('[Push] Error en cerrarSolicitud:', { error: err.message }))
+    }).catch(err => logger.error('[Notification] Error en cerrarSolicitud:', { error: err.message }))
 
     logger.info('Operación cerrar solicitud exitosa', {
       ...logContext,
@@ -448,7 +359,7 @@ export class MezclasController {
       where.idUsuarioSolicita = user.id
       where.status = status
     } else if (user.rol === 'mezclador') {
-      const almacenes = await AlmacenModel.getAlmacenByAlmacenista(user.id)
+      const almacenes = await this.almacenModel.getAlmacenByAlmacenista(user.id)
       where.status = status
       where.idAlmacen = almacenes.id_almacen
     } else if (user.rol === 'adminMezclador') {
@@ -491,32 +402,20 @@ export class MezclasController {
       mezclasId: id
     }
 
-    try {
-      logger.info('Obtener mesclas por id', 'started', logContext)
+    logger.info('Obtener mesclas por id', 'started', logContext)
 
-      const result = await this.mezclaModel.obtenerTablaMezclasId({
-        id,
-        usuario: user.nombre,
-        logContext,
-        logger
-      })
+    const result = await this.mezclaModel.obtenerTablaMezclasId({
+      id,
+      usuario: user.nombre,
+      logContext,
+      logger
+    })
 
-      logger.info('Obtener mesclas por id', 'completed', {
-        duration: Date.now() - new Date(logContext.timestamp).getTime()
-      })
+    logger.info('Obtener mesclas por id', 'completed', {
+      duration: Date.now() - new Date(logContext.timestamp).getTime()
+    })
 
-      return res.json(result.data)
-    } catch (error) {
-      logger.error('Error al obtener mezclas', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack
-        }
-      })
-      throw error
-    }
+    return res.json(result.data)
   })
 
   //
@@ -537,13 +436,13 @@ export class MezclasController {
     let result = []
     const status = 'Confirmacion'
 
-    if (user.rol === 'adminMezclador' && user.empresa === 'Bioagricultura') {
+    if (user.rol === 'adminMezclador' && user.empresa === ADMIN_RANCHO_EMPRESA.Atemajac) {
       logger.info('GET_TABLAS_CONFIRMAR fetching_bioagricultura', logContext)
 
       const [res2, res1] = await Promise.all([
         this.mezclaModel.obtenerTablaMezclasRancho({
           status,
-          ranchoDestino: 'Atemajac',
+          ranchoDestino: RANCHOS_CONFIRMACION[0],
           logContext,
           logger
         }),
@@ -557,13 +456,13 @@ export class MezclasController {
 
       if (Array.isArray(res2)) result = result.concat(res2)
       if (Array.isArray(res1)) result = result.concat(res1)
-    } else if (user.rol === 'adminMezclador' && user.empresa === 'Lugar Agricola') {
+    } else if (user.rol === 'adminMezclador' && user.empresa === ADMIN_RANCHO_EMPRESA['Seccion 7 Fresas']) {
       logger.info('GET_TABLAS_CONFIRMAR fetching_lugar_agricola', logContext)
 
       const [res2] = await Promise.all([
         this.mezclaModel.obtenerTablaMezclasRancho({
           status,
-          ranchoDestino: 'Seccion 7 Fresas',
+          ranchoDestino: RANCHOS_CONFIRMACION[1],
           logContext,
           logger
         }),
@@ -611,7 +510,7 @@ export class MezclasController {
   mezclaConfirmar = asyncHandler(async (req, res) => {
     const { user } = req.session
     const idSolicitud = req.params.idSolicitud
-    const logger = req.logger // Logger with correlation
+    const logger = req.logger
 
     const logContext = {
       operation: 'CONFIRM_MEZCLA',
@@ -634,6 +533,22 @@ export class MezclasController {
       logContext,
       logger
     })
+
+    if (response.idUsuarioValida) {
+      NotificationService.notifyReevaluacion({
+        mezcladorId: response.idUsuarioValida,
+        solicitudId: response.solicitudId,
+        usuario: user,
+        data: {
+          folio: response.folio,
+          cantidad: response.cantidad,
+          presentacion: response.presentacion,
+          metodoAplicacion: response.metodoAplicacion,
+          motivo: response.motivo,
+          comentario: response.comentario
+        }
+      }).catch(err => logger.error('[Notification] Error en reevaluacion:', { error: err.message }))
+    }
 
     logger.info('CONFIRM_MEZCLA completed', logContext)
 
@@ -674,7 +589,7 @@ export class MezclasController {
   validacion = asyncHandler(async (req, res) => {
     const { user } = req.session
     const data = req.body
-    const logger = req.logger // Logger with correlation
+    const logger = req.logger
 
     const logContext = {
       operation: 'Confirmacion de mezcla',
@@ -693,6 +608,40 @@ export class MezclasController {
       logContext,
       logger
     })
+
+    // Notificar fuera de la transacción
+    for (const r of result.resultados || []) {
+      const notif = r.notificaciones
+      if (!notif) continue
+
+      try {
+        let mezcladores = []
+        if (notif.idAlmacen) {
+          mezcladores = await this.almacenModel.getUsuariosByAlmacen(notif.idAlmacen)
+        } else {
+          const targets = await NotificationService.determinarDestinatarios({
+            rancho: notif.ranchoDestino,
+            empresa: notif.empresa,
+            user
+          })
+          mezcladores = targets
+        }
+
+        const solicitante = await this.usuarioModel.getOneId({ id: notif.idUsuarioSolicita })
+        if (mezcladores?.length && solicitante) {
+          await NotificationService.enviarCorreoNotificacion({
+            ress: mezcladores,
+            solicitud: r.idSolicitud,
+            user,
+            requestData: notif,
+            logger,
+            logContext
+          })
+        }
+      } catch (err) {
+        logger.error('[Notificacion] Error en validacion:', { error: err.message, solicitudId: r.idSolicitud })
+      }
+    }
 
     logger.info('VALIDATE_MEZCLA Finish')
     return res.json(result)
@@ -752,7 +701,7 @@ export class MezclasController {
     const { user } = req.session
     const { idSolicitud } = req.params
     const data = req.body
-    const logger = req.logger // Logger with correlation
+    const logger = req.logger
 
     const logContext = {
       operation: 'CANCEL_MEZCLA',
@@ -772,6 +721,15 @@ export class MezclasController {
       logger,
       rol: user.rol
     })
+
+    if (user.rol !== 'solicita' && result.idUsuarioSolicita) {
+      NotificationService.notifyCancelacion({
+        solicitanteId: result.idUsuarioSolicita,
+        solicitudId: result.solicitudId,
+        usuario: user,
+        data: { motivo: result.motivo, ranchoDestino: result.ranchoDestino }
+      }).catch(err => logger.error('[Notification] Error en cancelacion:', { error: err.message }))
+    }
 
     logger.info('CANCEL_MEZCLA COMPLETADO', { ...logContext })
 
@@ -1006,7 +964,7 @@ export class MezclasController {
       })
     }
 
-    if (user.ranchos === 'Atemajac') {
+    if (RANCHOS_CONFIRMACION.includes(user.ranchos)) {
       const [mezclasRancho, mezclasEmpresa] = await Promise.all([
         this.mezclaModel.obtenerTablaMezclasRancho({
           status,
@@ -1046,96 +1004,6 @@ export class MezclasController {
   #combinarYFiltrarResultados = (arrays) => {
     const resultados = arrays.flat()
     return resultados.length > 0 ? this.#eliminarDuplicados(resultados) : []
-  }
-
-  #validarDatosCreacion (data) {
-    const errores = []
-
-    if (data.tipo === 'Mezcla') {
-      if (!data.cantidad || data.cantidad <= 0) errores.push('La cantidad es requerida y debe ser mayor a 0')
-      if (!data.centroCoste) errores.push('El centro de coste es requerido')
-      if (!data.empresaPertece) errores.push('La empresa es requerida')
-      if (!data.folio) { if (!data.empresaPertece) errores.push('La empresa es requerida') }
-      if (!data.metodoAplicacion) errores.push('El metodo de aplicación es requerido')
-      if (!data.presentacion) errores.push('La presentación es requerida')
-      if (!data.rancho) errores.push('El rancho es requerido')
-      if (!data.temporada) errores.push('La temporada es requerida')
-      if (!data.variedad) errores.push('La variedad es requerida')
-      if (data.productos.length === 0) errores.push('Debe seleccionar al menos un producto')
-      if (!data.idTipoAplicacion) errores.push('El tipo de aplicación es requerido')
-      if (!data.idAplicacion) errores.push('La aplicación es requerida')
-    } else if (data.tipo === 'Fertilizantes') {
-      if (!data.rancho) errores.push('El rancho es requerido')
-      if (!data.empresaPertece) errores.push('La empresa es requerida')
-      if (!data.centroCoste) errores.push('El centro de coste es requerido')
-      if (!data.variedad) errores.push('La variedad es requerida')
-      if (!data.temporada) errores.push('La temporada es requerida')
-      if (data.productos.length === 0) errores.push('Debe seleccionar al menos un producto')
-      if (!data.idTipoAplicacion) errores.push('El tipo de aplicación es requerido')
-      if (!data.idAplicacion) errores.push('La aplicación es requerida')
-    }
-    if (errores.length > 0) {
-      throw new ValidationError(`Datos inválidos: ${errores.join(', ')}`, { details: errores })
-    }
-  }
-
-  #validarDatosRegistro (data, archivo) {
-    const errores = []
-    if (data.tipo === 'Mezcla') {
-      if (!data.cantidad || data.cantidad <= 0) errores.push('La cantidad es requerida y debe ser mayor a 0')
-      if (!data.centroCoste) errores.push('El centro de coste es requerido')
-      if (!data.empresaPertece) errores.push('La empresa es requerida')
-      if (!data.folio) errores.push('El folio es requerido')
-      if (!data.metodoAplicacion) errores.push('El metodo de aplicación es requerido')
-      if (!data.presentacion) errores.push('La presentación es requerida')
-      if (!data.rancho) errores.push('El rancho es requerido')
-      if (!data.temporada) errores.push('La temporada es requerida')
-      if (!data.variedad) errores.push('La variedad es requerida')
-      if (data.productos.length === 0) errores.push('Debe seleccionar al menos un producto')
-      if (!data.TipoAplicacion) errores.push('El tipo de aplicación es requerido')
-      if (!data.aplicacion) errores.push('La aplicación es requerida')
-      if (!data.fechaAplicacion) errores.push('La fecha de aplicación es requerida')
-      if (!data.fechaEntrega) errores.push('La fecha de entrega es requerida')
-      if (!data.fecha_de_solicitud) errores.push('La fecha de solicitud es requerida')
-      if (!archivo) errores.push('La foto de entrega es requerida')
-      if (!data.listaDeUsuarios) errores.push('El solicitante es requerido')
-    } else if (data.tipo === 'Fertilizantes') {
-      if (!data.rancho) errores.push('El rancho es requerido')
-      if (!data.empresaPertece) errores.push('La empresa es requerida')
-      if (!data.centroCoste) errores.push('El centro de coste es requerido')
-      if (!data.variedad) errores.push('La variedad es requerida')
-      if (!data.temporada) errores.push('La temporada es requerida')
-      if (data.productos.length === 0) errores.push('Debe seleccionar al menos un producto')
-      if (!data.TipoAplicacion) errores.push('El tipo de aplicación es requerido')
-      if (!data.aplicacion) errores.push('La aplicación es requerida')
-      if (!data.fechaAplicacion) errores.push('La fecha de aplicación es requerida')
-      if (!data.fechaEntrega) errores.push('La fecha de entrega es requerida')
-      if (!data.fecha_de_solicitud) errores.push('La fecha de solicitud es requerida')
-      if (!archivo) errores.push('La foto de entrega es requerida')
-      if (!data.listaDeUsuarios) errores.push('El solicitante es requerido')
-    }
-    if (errores.length > 0) {
-      throw new ValidationError(`Datos inválidos: ${errores.join(', ')}`, { details: errores })
-    }
-  }
-
-  #validarDatosActualizacionEstado (data) {
-    const errores = []
-    const estadosPermitidos = ['Pendiente', 'Proceso', 'Completado', 'Cancelado']
-
-    if (!data.status) {
-      errores.push('El estado es requerido')
-    } else if (!estadosPermitidos.includes(data.status)) {
-      errores.push('Estado no válido')
-    }
-
-    if (!data.observaciones && ['Cancelado', 'Completado'].includes(data.status)) {
-      errores.push('Las observaciones son requeridas para este estado')
-    }
-
-    if (errores.length > 0) {
-      throw new ValidationError('Datos inválidos para actualización', { details: errores })
-    }
   }
 
   // Helper adicional para validar roles y permisos

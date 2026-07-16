@@ -190,7 +190,7 @@ const verActivos = async () => {
 
           // ✅ Sin onclick — usamos data-* para el evento
           return `<span 
-            data-toggle="tooltip" 
+            data-bs-toggle="tooltip" 
             title="${tooltip}"
             data-estado="${data.trim().toLowerCase()}"
             data-row='${JSON.stringify(row).replace(/'/g, '&apos;')}'>
@@ -219,7 +219,7 @@ const verActivos = async () => {
           }
 
           // Inicializar tooltips
-          $(cell).find('[data-toggle="tooltip"]').tooltip()
+          $(cell).find('[data-bs-toggle="tooltip"]').tooltip()
         }
       },
       {

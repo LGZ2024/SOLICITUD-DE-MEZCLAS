@@ -71,6 +71,16 @@ class SessionManager {
     this.clearSession()
     console.log('[SessionManager] Sesión cerrada')
   }
+
+  async logout () {
+    this.onLogout()
+    try {
+      await fetch('/protected/cerrarSesion', { method: 'POST' })
+    } catch {
+      // El servidor puede responder con redirect; ignorar error
+    }
+    window.location.href = '/'
+  }
 }
 
 // Crear instancia global

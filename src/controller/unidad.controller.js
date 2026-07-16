@@ -14,25 +14,11 @@ export class UnidadController {
       userRole: user.rol,
       requestBody: req.body
     }
-    try {
-      logger.info('Iniciando Controlador Agregar Unidad', logContext)
-      this.#validarDatosCreacion(req.body)
-      const response = await this.unidadModel.crearUnidad({ data: req.body, logger, logContext })
-      logger.info('Finalizando Controlador Agregar Unidad', logContext)
-      res.json(response)
-    } catch (error) {
-      // Log detallado del error
-      logger.error('Error al crear mezcla', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
-    }
+    logger.info('Iniciando Controlador Agregar Unidad', logContext)
+    this.#validarDatosCreacion(req.body)
+    const response = await this.unidadModel.crearUnidad({ data: req.body, logger, logContext })
+    logger.info('Finalizando Controlador Agregar Unidad', logContext)
+    res.status(201).json(response)
   })
 
   obtenerUnidades = asyncHandler(async (req, res) => {
@@ -44,24 +30,10 @@ export class UnidadController {
       userRole: user.rol,
       requestBody: req.body
     }
-    try {
-      logger.info('Iniciando Controlador Obtener Unidades', logContext)
-      const response = await this.unidadModel.obtenerUnidades({ logger, logContext })
-      logger.info('Finalizando Controlador Obtener Unidades', logContext)
-      res.json(response)
-    } catch (error) {
-      // Log detallado del error
-      logger.error('Error al crear mezcla', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
-    }
+    logger.info('Iniciando Controlador Obtener Unidades', logContext)
+    const response = await this.unidadModel.obtenerUnidades({ logger, logContext })
+    logger.info('Finalizando Controlador Obtener Unidades', logContext)
+    res.json(response)
   })
 
   obtenerUnidadesCombustibles = asyncHandler(async (req, res) => {
@@ -73,24 +45,10 @@ export class UnidadController {
       userRole: user.rol,
       requestBody: req.body
     }
-    try {
-      logger.info('Iniciando Controlador Obtener Unidades', logContext)
-      const response = await this.unidadModel.obtenerUnidadesCombustibles({ logger, logContext })
-      logger.info('Finalizando Controlador Obtener Unidades', logContext)
-      res.json(response)
-    } catch (error) {
-      // Log detallado del error
-      logger.error('Error al crear mezcla', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
-    }
+    logger.info('Iniciando Controlador Obtener Unidades', logContext)
+    const response = await this.unidadModel.obtenerUnidadesCombustibles({ logger, logContext })
+    logger.info('Finalizando Controlador Obtener Unidades', logContext)
+    res.json(response)
   })
 
   obtenerUnidad = asyncHandler(async (req, res) => {
@@ -103,24 +61,10 @@ export class UnidadController {
       userRole: user.rol,
       idSolicitud: id
     }
-    try {
-      logger.info('Iniciando Controlador Obtener Unidad', logContext)
-      const response = await this.unidadModel.obtenerUnidad({ id, logger, logContext })
-      logger.info('Finalizando Controlador Obtener Unidad', logContext)
-      res.json(response)
-    } catch (error) {
-      // Log detallado del error
-      logger.error('Error al crear mezcla', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
-    }
+    logger.info('Iniciando Controlador Obtener Unidad', logContext)
+    const response = await this.unidadModel.obtenerUnidad({ id, logger, logContext })
+    logger.info('Finalizando Controlador Obtener Unidad', logContext)
+    res.json(response)
   })
 
   #validarDatosCreacion (data) {

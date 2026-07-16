@@ -9,22 +9,35 @@ import logger from '../utils/logger.js'
 import { UsuarioModel } from '../models/usuario.models.js'
 import { AlmacenModel } from '../models/almacen.models.js'
 import { envs } from '../config/env.mjs'
+import { RANCHOS_CONFIRMACION } from '../config/ranchRules.js'
 import { ReporteFertilizacionService } from './reporte_fertilizacion.service.js'
 import { Ranchos } from '../schema/ranchos.js'
 
 export class SchedulerService {
+  static _isRunning = false
+
   static init () {
     const cronJob = envs.CRON_JOB_VALIDACIONES_PROGRAMADAS || '*/5 * * * *'
     logger.info('✅ Scheduler Service inicializado correctamente')
     logger.info(`⏰ Cron job configurado para ejecutarse cada ${cronJob === '*/5 * * * *' ? '5 minutos' : cronJob === '*/15 * * * *' ? '15 minutos' : cronJob === '* * * * *' ? '1 minuto' : cronJob}`)
 
-    // Ejecutar cada 5 minutos (*/5 = cada 5, */15 = cada 15, * = cada 1)
     cron.schedule(cronJob, async () => {
-      logger.info('🔄 Ejecutando verificación de validaciones programadas...')
-      // Ejecutar en background para no bloquear el event loop
-      setImmediate(async () => {
-        await this.procesarValidacionesProgramadas()
-      })
+      if (SchedulerService._isRunning) {
+        logger.warn('⚠️ Cron anterior aún ejecutándose — saltando este ciclo')
+        return
+      }
+      SchedulerService._isRunning = true
+      const timeout = setTimeout(() => {
+        SchedulerService._isRunning = false
+        logger.error('⚠️ Scheduler timeout liberado después de 30 minutos')
+      }, 30 * 60 * 1000)
+      try {
+        logger.info('🔄 Ejecutando verificación de validaciones programadas...')
+        await SchedulerService.procesarValidacionesProgramadas()
+      } finally {
+        clearTimeout(timeout)
+        SchedulerService._isRunning = false
+      }
     }, {
       scheduled: true,
       timezone: 'America/Mexico_City'
@@ -33,17 +46,13 @@ export class SchedulerService {
 
   static async generarYEnviarReportesMensuales () {
     try {
-      // Obtener el mes anterior (ya que el reporte se corre el día 1 del mes siguiente)
       const hoy = new Date()
       const mesAnterior = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1)
-      const mes = mesAnterior.getMonth() + 1 // 1-12
+      const mes = mesAnterior.getMonth() + 1
       const anio = mesAnterior.getFullYear()
 
       logger.info(`Generando reportes para Mes: ${mes}, Año: ${anio}`)
 
-      // Obtener lista de ranchos activos (lo ideal es consultarlo de BD, pero usaré una lista quemada o consulta simple)
-      // Importaremos el modelo de Ranchos si es necesario, por ahora simulo consulta o uso modelo
-      // TODO: Importar RanchosModel
       const ranchos = await Ranchos.findAll({ where: { status: 1 } })
 
       for (const rancho of ranchos) {
@@ -51,18 +60,15 @@ export class SchedulerService {
           logger.info(`Procesando rancho: ${rancho.rancho} (ID: ${rancho.id})`)
           const htmlReport = await ReporteFertilizacionService.generarReporteMensual(rancho.id, mes, anio)
 
-          // Si no hay datos (retorna mensaje simple), tal vez no queramos enviar correo o sí para informar
           if (htmlReport.includes('No se encontraron registros')) {
             logger.info(`Sin datos para rancho ${rancho.rancho}, omitiendo envío.`)
             continue
           }
 
-          // Determinar destinatarios (usando lógica similar a notificaciones)
-          // Para reportes mensuales, enviamos a Admin y Mezcladores de ese rancho
           const destinatarios = await NotificationService.determinarDestinatarios({
             rancho: rancho.rancho,
-            empresa: rancho.nombre_empresa, // Necesitamos confirmar si tenemos este dato
-            user: { rol: 'system' } // Usuario sistema
+            empresa: rancho.nombre_empresa,
+            user: { rol: 'system' }
           })
 
           if (destinatarios && destinatarios.length > 0) {
@@ -90,30 +96,32 @@ export class SchedulerService {
       const now = new Date()
       logger.info(`🔍 Buscando solicitudes programadas hasta: ${now.toLocaleString('es-MX')}`)
 
-      // Buscar solicitudes pendientes de validar y que su fecha programada ya pasó
       const solicitudes = await Solicitud.findAll({
         where: {
           fechaProgramadaValidacion: {
-            [Op.lte]: now, // Fecha programada menor o igual a ahora
-            [Op.ne]: null // Que no sea nula
+            [Op.lte]: now,
+            [Op.ne]: null
           },
           status: 'Validacion'
         },
-        limit: 50 // Limitar para no sobrecargar
+        limit: 10
       })
 
       if (solicitudes.length > 0) {
         logger.info(`✅ Encontradas ${solicitudes.length} solicitud(es) para validación automática`)
+        logger.info('⚡ Procesando en lotes de 3 (concurrencia máxima)')
 
-        // Procesar en paralelo con límite de concurrencia
-        const promises = solicitudes.map(solicitud =>
-          this.validarSolicitud(solicitud).catch(error => {
-            logger.error(`❌ Error validando solicitud ${solicitud.id}:`, error.message)
-            return null
-          })
-        )
-
-        await Promise.allSettled(promises)
+        for (let i = 0; i < solicitudes.length; i += 3) {
+          const batch = solicitudes.slice(i, i + 3)
+          await Promise.allSettled(
+            batch.map(s =>
+              SchedulerService.validarSolicitud(s).catch(error => {
+                logger.error(`❌ Error validando solicitud ${s.id}:`, error.message)
+                return null
+              })
+            )
+          )
+        }
 
         const duration = Date.now() - startTime
         logger.info(`✅ Procesamiento completado: ${solicitudes.length} solicitud(es) validadas en ${duration}ms`)
@@ -133,16 +141,17 @@ export class SchedulerService {
   static async validarSolicitud (solicitud) {
     const startTime = Date.now()
     try {
+      const idUsuarioSolicita = solicitud.idUsuarioSolicita
+      const userSolicita = await UsuarioModel.getOneId({ id: idUsuarioSolicita })
+
+      if (!userSolicita) {
+        logger.warn(`⚠️ No se encontró usuario solicitante para solicitud ${solicitud.id}`)
+        return
+      }
+
       logger.info(`🔄 Validando automáticamente solicitud ID: ${solicitud.id}`)
 
-      if (solicitud.ranchoDestino === 'Atemajac' || solicitud.ranchoDestino === 'Seccion 7 Fresas') {
-        const idUsuarioSolicita = solicitud.idUsuarioSolicita
-        const userSolicita = await UsuarioModel.getOneId({ id: idUsuarioSolicita })
-
-        if (!userSolicita) {
-          logger.warn(`⚠️  No se encontró usuario solicitante para solicitud ${solicitud.id}`)
-          return
-        }
+      if (RANCHOS_CONFIRMACION.includes(solicitud.ranchoDestino)) {
         if (userSolicita.rol === 'adminMezclador') {
           await solicitud.update({ status: 'Pendiente' })
         } else {
@@ -154,59 +163,44 @@ export class SchedulerService {
 
       logger.info(`✅ Solicitud ${solicitud.id} marcada como validada en BD`)
 
-      // Obtener usuario solicita y enviar notificación en background
-      setImmediate(async () => {
-        try {
-          const idUsuarioSolicita = solicitud.idUsuarioSolicita
-          const userSolicita = await UsuarioModel.getOneId({ id: idUsuarioSolicita })
+      // Notificar (inline, con try/catch propio)
+      try {
+        logger.info(`📧 Determinando destinatarios para solicitud ${solicitud.id}...`)
 
-          if (!userSolicita) {
-            logger.warn(`⚠️  No se encontró usuario solicitante para solicitud ${solicitud.id}`)
-            return
-          }
+        let destinatarios = []
 
-          // Determinar destinatarios
-          logger.info(`📧 Determinando destinatarios para solicitud ${solicitud.id}...`)
-
-          let destinatarios = []
-
-          if (solicitud.idAlmacen) {
-            // Nuevo flujo: usar usuarios del almacen
-            destinatarios = await AlmacenModel.getUsuariosByAlmacen(solicitud.idAlmacen)
-            logger.info(`📦 Usando almacen ${solicitud.idAlmacen}: ${destinatarios.length} destinatario(s)`)
-          } else {
-            // Fallback: logica anterior por empresa/rancho
-            destinatarios = await NotificationService.determinarDestinatarios({
-              rancho: solicitud.ranchoDestino,
-              empresa: solicitud.empresa,
-              user: userSolicita
-            })
-          }
-
-          logger.info(`📧 ${destinatarios.length} destinatario(s) encontrado(s)`)
-
-          // Enviar notificaciones
-          await NotificationService.enviarCorreoNotificacion({
-            ress: destinatarios,
-            solicitud: solicitud.id,
-            user: userSolicita,
-            requestData: solicitud.toJSON(),
-            logger
+        if (solicitud.idAlmacen) {
+          destinatarios = await AlmacenModel.getUsuariosByAlmacen(solicitud.idAlmacen)
+          logger.info(`📦 Usando almacen ${solicitud.idAlmacen}: ${destinatarios.length} destinatario(s)`)
+        } else {
+          destinatarios = await NotificationService.determinarDestinatarios({
+            rancho: solicitud.ranchoDestino,
+            empresa: solicitud.empresa,
+            user: userSolicita
           })
-
-          // enviar notificacion push a solicitante
-          await PushService.enviarPush({
-            userIds: userSolicita.id,
-            type: 'envioConfirmacion',
-            data: {
-              solicitudId: solicitud.id
-            }
-          })
-          logger.info(`✅ Solicitud ${solicitud.id} validada y notificada exitosamente`)
-        } catch (error) {
-          logger.error(`❌ Error en notificación para solicitud ${solicitud.id}:`, error.message)
         }
-      })
+
+        logger.info(`📧 ${destinatarios.length} destinatario(s) encontrado(s)`)
+
+        await NotificationService.enviarCorreoNotificacion({
+          ress: destinatarios,
+          solicitud: solicitud.id,
+          user: userSolicita,
+          requestData: solicitud.toJSON(),
+          logger
+        })
+
+        await PushService.enviarPush({
+          userIds: userSolicita.id,
+          type: 'envioConfirmacion',
+          data: {
+            solicitudId: solicitud.id
+          }
+        })
+        logger.info(`✅ Solicitud ${solicitud.id} validada y notificada exitosamente`)
+      } catch (error) {
+        logger.error(`❌ Error en notificación para solicitud ${solicitud.id}:`, error.message)
+      }
 
       const duration = Date.now() - startTime
       logger.info(`✅ Solicitud ${solicitud.id} validada en ${duration}ms`)

@@ -115,7 +115,7 @@ class Logger {
     const formats = this.createLogFormat()
     const logger = winston.createLogger({
       levels: loggerConfig.logLevels,
-      level: envs.MODE === 'development' ? 'debug' : 'info',
+      level: loggerConfig.levels[envs.MODE] || 'info',
       format: formats.file,
       transports: this.createTransports(),
       exitOnError: false

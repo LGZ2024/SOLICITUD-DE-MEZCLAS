@@ -183,7 +183,7 @@ const quitarPermiso = () => {
 
     if (result.isConfirmed) {
       try {
-        const respuesta = await fetchApi('/api/usuarios-permisos/quitar', 'POST', { idUsuario, idRancho, cultivo })
+        const respuesta = await fetchApi(`/api/usuarios-permisos/${idUsuario}/${idRancho}/${encodeURIComponent(cultivo)}`, 'DELETE')
         if (respuesta.ok) {
           await showMessage(respuesta)
           iniciarPermisos()

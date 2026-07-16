@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         } else if (e.key === 'Escape') {
           // Escape: cerrar modal si es posible
-          const closeButton = container.querySelector('[data-dismiss="modal"], .btn-close')
+          const closeButton = container.querySelector('[data-bs-dismiss="modal"], .btn-close')
           if (closeButton) {
             closeButton.click()
           }
@@ -1047,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.append('id', id)
 
       try {
-        const respuesta = await fetchApiDoc(`/api/equipo/${id}`, 'PUT', formData)
+        const respuesta = await fetchApiDoc(`/api/equipo/${id}`, 'PATCH', formData)
         await respuestaFetch({ respuesta, formularios: elementos.formFoto, modal: 'miModalEquipo', button: submitBtn || elementos.btnRegistrar })
         if (elementos.tablaActivos) {
           actualizarUI(async () => {
@@ -1118,7 +1118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        const respuesta = await fetchApiDoc(`/api/equipo/baja/${id}`, 'PUT', formData)
+        const respuesta = await fetchApiDoc(`/api/equipo/baja/${id}`, 'PATCH', formData)
         await respuestaFetch({ respuesta, formularios: elementos.formBajaActivoDoc, modal: 'miModalEquipo', button: submitBtn || elementos.btnRegistrar })
         if (elementos.tablaActivosBaja) {
           actualizarUI(async () => {
@@ -1211,7 +1211,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.append('id', id)
 
       try {
-        const respuesta = await fetchApiDoc(`/api/equipo/factura/${id}`, 'PUT', formData)
+        const respuesta = await fetchApiDoc(`/api/equipo/factura/${id}`, 'PATCH', formData)
         await respuestaFetch({ respuesta, formularios: elementos.formFactura, modal: 'miModalFactura', button: submitBtn || elementos.btnRegistrar })
         if (elementos.tablaActivos) {
           actualizarUI(async () => {
@@ -1260,7 +1260,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const data = {
             estado: formData.get('estadoE')
           }
-          const respuesta = await fetchApi(`/api/equipo/estado/${formData.get('idEquipo')}`, 'PUT', data)
+          const respuesta = await fetchApi(`/api/equipo/estado/${formData.get('idEquipo')}`, 'PATCH', data)
           await respuestaFetch({ respuesta, formularios: elementos.formEditarActivo, modal: 'editarEquipo', button: submitBtn || elementos.btnRegistrar })
           if (elementos.tablaActivos) {
             actualizarUI(async () => {
@@ -1285,7 +1285,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ns: formData.get('snE'),
             tag: formData.get('tagE')
           }
-          const respuesta = await fetchApi(`/api/equipos/editar/${formData.get('idEquipo')}`, 'PUT', data)
+          const respuesta = await fetchApi(`/api/equipos/editar/${formData.get('idEquipo')}`, 'PATCH', data)
           await respuestaFetch({ respuesta, formularios: elementos.formEditarActivo, modal: 'editarEquipo', button: submitBtn || elementos.btnRegistrar })
           if (elementos.tablaActivos) {
             actualizarUI(async () => {
@@ -1301,7 +1301,7 @@ document.addEventListener('DOMContentLoaded', () => {
             estado: formData.get('estadoE'),
             motivo: formData.get('motivoB') ? formData.get('motivoB') : 'Mantenimiento'
           }
-          const respuesta = await fetchApi(`/api/equipo/estado/${formData.get('idEquipo')}`, 'PUT', data)
+          const respuesta = await fetchApi(`/api/equipo/estado/${formData.get('idEquipo')}`, 'PATCH', data)
           await respuestaFetch({ respuesta, formularios: elementos.formEditarActivo, modal: 'editarEquipo', button: submitBtn || elementos.btnRegistrar })
           if (elementos.tablaActivos) {
             actualizarUI(async () => {
@@ -1362,7 +1362,7 @@ document.addEventListener('DOMContentLoaded', () => {
         motivo
       }
       try {
-        const respuesta = await fetchApi(`/api/equipo/estado/${idEquipo}`, 'PUT', datos)
+        const respuesta = await fetchApi(`/api/equipo/estado/${idEquipo}`, 'PATCH', datos)
         const res = await respuestaFetch({ respuesta, formularios: elementos.formBajaActivo, modal: 'modalBaja', button: submitBtn || elementos.btnRegistrar })
         if (elementos.tablaActivos) {
           actualizarUI(async () => {
@@ -1507,7 +1507,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        const respuesta = await fetchApi(`/api/asignaciones/${datos.asignacion_id}`, 'PUT', datos)
+        const respuesta = await fetchApi(`/api/asignaciones/${datos.asignacion_id}`, 'PATCH', datos)
         await respuestaFetch({ respuesta, formularios: elementos.formEditarAsignacion, modal: 'editarAsignacion', button: submitBtn || elementos.btnRegistrar })
         if (elementos.tablaAsignaciones) {
           actualizarUI(async () => {
@@ -1634,7 +1634,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        const respuesta = await fetchApiDoc(`/api/asignaciones/responsiva/${asignacion}`, 'PUT', formData)
+        const respuesta = await fetchApiDoc(`/api/asignaciones/responsiva/${asignacion}`, 'PATCH', formData)
         await respuestaFetch({ respuesta, formularios: elementos.formEditarResponsiva, button: submitBtn || elementos.btnRegistrar })
         if (elementos.tablaAsignaciones) {
           actualizarUI(async () => {

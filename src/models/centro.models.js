@@ -41,6 +41,7 @@ export class CentroCosteModel {
     let centros
     const logContext = {
       operation: 'GET_CENTROS_POR_RANCHO_Modelo',
+      correlationId: logger.generateCorrelationId(),
       rancho,
       cultivos
     }
@@ -182,7 +183,7 @@ export class CentroCosteModel {
     return await DbHelper.withTransaction(async (transaction) => {
       try {
         const usuario = await Centrocoste.findByPk(id)
-        if (!usuario) throw ValidationError('No se encontro centro de coste')
+        if (!usuario) throw new ValidationError('No se encontro centro de coste')
 
         await usuario.destroy({ transaction })
         return { message: `Centro de coste eliminada correctamente con id ${id}` }
@@ -205,7 +206,7 @@ export class CentroCosteModel {
       try {
       // verificamos que no exista el usuario
         const usuario = await Centrocoste.findOne({ where: { centroCoste: data.centroCoste } })
-        if (usuario) throw ValidationError('Centro de coste ya Registrado')
+        if (usuario) throw new ValidationError('Centro de coste ya Registrado')
         // creamos centro de coste (whitelist de campos)
         const allowedFields = ['centroCoste', 'cultivo', 'empresa', 'rancho', 'variedad', 'porcentajes']
         await Centrocoste.create(sanitizeFields(data, allowedFields), { transaction })

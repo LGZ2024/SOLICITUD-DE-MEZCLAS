@@ -20,8 +20,8 @@ const getConnectionConfig = () => {
     },
     pool: {
       max: isProduction ? 10 : 5,
-      min: 0,
-      acquire: isProduction ? 180000 : 60000,
+      min: isProduction ? 2 : 1,
+      acquire: 30000,
       idle: isProduction ? 60000 : 20000
     },
     dialectOptions: {
@@ -39,7 +39,10 @@ const getConnectionConfig = () => {
   return config
 }
 
-const initializeConnection = async () => {
+const MAX_RETRIES = 5
+const RETRY_DELAY = 5000
+
+const initializeConnection = async (retryCount = 0) => {
   try {
     const config = getConnectionConfig()
     const sequelize = new Sequelize(config)
@@ -52,8 +55,16 @@ const initializeConnection = async () => {
     logger.error('❌ Error conectando a la base de datos:', {
       message: error.message,
       code: error.original?.code,
-      sqlMessage: error.original?.sqlMessage
+      sqlMessage: error.original?.sqlMessage,
+      attempt: retryCount + 1
     })
+
+    if (retryCount < MAX_RETRIES) {
+      logger.info(`Reintentando conexión en ${RETRY_DELAY / 1000} segundos... (Intento ${retryCount + 1} de ${MAX_RETRIES})`)
+      await new Promise(resolve => setTimeout(resolve, RETRY_DELAY))
+      return initializeConnection(retryCount + 1)
+    }
+
     throw error
   }
 }

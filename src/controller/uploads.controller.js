@@ -3,7 +3,7 @@ import { writeFile } from 'fs/promises'
 import { join, dirname, basename, resolve } from 'path'
 import { fileURLToPath } from 'url'
 import logger from '../utils/logger.js'
-import { ValidationError, NotFoundError, DatabaseError, CustomError } from '../utils/CustomError.js'
+import { ValidationError, DatabaseError, CustomError } from '../utils/CustomError.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -47,7 +47,7 @@ export class UploadsController {
       // Verificar si el usuario está autenticado (el middleware ya lo hace, pero por seguridad extra)
       if (!user) {
         logger.error('Usuario no autenticado')
-        throw new ValidationError('Usuario no autenticado')()
+        throw new ValidationError('Usuario no autenticado')
       }
 
       const { filename } = req.params
@@ -61,7 +61,9 @@ export class UploadsController {
       res.sendFile(imagePath, (err) => {
         if (err) {
           logger.error(`Error al enviar imagen:${err}`)
-          throw new NotFoundError('Imagen no encontrada')
+          if (!res.headersSent) {
+            res.status(404).json({ error: 'NOT_FOUND', message: 'Imagen no encontrada' })
+          }
         }
       })
     } catch (error) {

@@ -12,6 +12,64 @@ function sanitizePdf (str) {
 export const createPdfRouter = () => {
   const router = Router()
 
+  /**
+   * @openapi
+   * /pdf/acta-baja:
+   *   get:
+   *     tags: [PDF]
+   *     summary: Generar acta de baja de activo en PDF
+   *     security:
+   *       - bearerAuth: []
+   *     parameters:
+   *       - in: query
+   *         name: equipo
+   *         schema:
+   *           type: string
+   *         description: Nombre del equipo
+   *       - in: query
+   *         name: marca
+   *         schema:
+   *           type: string
+   *       - in: query
+   *         name: modelo
+   *         schema:
+   *           type: string
+   *       - in: query
+   *         name: noSerie
+   *         schema:
+   *           type: string
+   *       - in: query
+   *         name: tag
+   *         schema:
+   *           type: string
+   *       - in: query
+   *         name: motivo
+   *         schema:
+   *           type: string
+   *       - in: query
+   *         name: fechaBaja
+   *         schema:
+   *           type: string
+   *           format: date
+   *       - in: query
+   *         name: lugarBaja
+   *         schema:
+   *           type: string
+   *       - in: query
+   *         name: funcionBaja
+   *         schema:
+   *           type: string
+   *     responses:
+   *       200:
+   *         description: PDF generado exitosamente
+   *         content:
+   *           application/pdf:
+   *             schema:
+   *               type: string
+   *               format: binary
+   *       401:
+   *         $ref: '#/components/responses/UnauthorizedError'
+   */
   router.get('/acta-baja', (req, res) => {
     // Extraer parámetros de la consulta y sanitizar
     const {

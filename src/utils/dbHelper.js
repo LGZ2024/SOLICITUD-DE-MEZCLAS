@@ -1,33 +1,12 @@
-import sequelize from '../db/db.js'
-import logger from './logger.js'
+import { withTransaction, withDatabaseQuery } from '../utils/transactionUtils.js'
 
 export class DbHelper {
   static async executeQuery (callback) {
-    try {
-      const result = await callback(sequelize)
-      return result
-    } catch (error) {
-      logger.error('Error ejecutando consulta:', {
-        error: error.message,
-        stack: error.stack
-      })
-      throw error
-    }
+    return withDatabaseQuery(callback)
   }
 
   static async withTransaction (callback) {
-    const transaction = await sequelize.transaction()
-    try {
-      const result = await callback(transaction)
-      await transaction.commit()
-      return result
-    } catch (error) {
-      await transaction.rollback()
-      logger.error('Error en transacción:', {
-        error: error.message
-      })
-      throw error
-    }
+    return withTransaction(callback)
   }
 }
 

@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { Op } from 'sequelize'
 import { envs } from '../config/env.mjs'
+import { RANCHO_EXCLUIDO } from '../config/ranchRules.js'
 import { NotFoundError, ValidationError, DatabaseError, CustomError } from '../utils/CustomError.js'
 import logger from '../utils/logger.js'
 import { DbHelper } from '../utils/dbHelper.js'
@@ -37,6 +38,7 @@ export class UsuarioModel {
   static async getUsuarios ({ nombre, rol, empresa }) {
     const logContext = {
       operation: 'getUsuarios Model',
+      correlationId: logger.generateCorrelationId(),
       nombre,
       rol,
       empresa,
@@ -55,7 +57,7 @@ export class UsuarioModel {
           where: {
             empresa,
             rol: { [Op.in]: ['solicita', 'solicita2'] }, // Filtrar por rol
-            ranchos: { [Op.ne]: 'Ahualulco' } // Filtrar por rancho no nulo
+            ranchos: { [Op.ne]: RANCHO_EXCLUIDO }
           }
         })
         // Verificar si se encontraron resultados
@@ -69,7 +71,7 @@ export class UsuarioModel {
           where: {
             empresa,
             rol: { [Op.in]: ['solicita', 'solicita2'] }, // Filtrar por rol
-            ranchos: { [Op.eq]: 'Ahualulco' } // Filtrar por rancho no nulo
+            ranchos: { [Op.eq]: RANCHO_EXCLUIDO }
           }
         })
         // Verificar si se encontraron resultados

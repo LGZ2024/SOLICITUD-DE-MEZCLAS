@@ -1,6 +1,7 @@
 import sequelize from '../db/db.js'
 import { crearExcel, crearSolicitud, reporteSolicitudV2, reporteSolicitudv3 } from '../config/excel.js'
 import { MezclaModel } from '../models/mezclas.models.js'
+import { EMPRESAS_MICHOACAN } from '../config/ranchRules.js'
 // utils
 import { NotFoundError, ValidationError, DatabaseError, CustomError, ConflictError } from '../utils/CustomError.js'
 import logger from '../utils/logger.js'
@@ -101,7 +102,7 @@ export class ProduccionModel {
           if (empresa === 'Bioagricultura') {
             whereClause = '`empresa` = :empresa1 OR `empresa` = :empresa2'
             replacements.empresa1 = 'Bioagricultura'
-            replacements.empresa2 = 'Moras Finas'
+            replacements.empresa2 = EMPRESAS_MICHOACAN[0]
           } else if (empresa === 'General') {
             whereClause = '1=1'
           } else if (empresa) {

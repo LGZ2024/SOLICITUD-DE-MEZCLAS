@@ -154,26 +154,16 @@ export class ProduccionController {
   })
 
   ObtenerReceta = asyncHandler(async (req, res) => {
-    try {
-      const buffer = await this.produccionModel.ObtenerReceta()
-      if (buffer.error) {
-        res.status(404).json({ error: `${buffer.error}` })
-      }
-      res.json(buffer)
-    } catch (error) {
-      logger.error('Error al crear la solicitud:', error)
-      res.status(500).json({ mensaje: 'Ocurrió un error al crear la solicitud' })
+    const buffer = await this.produccionModel.ObtenerReceta()
+    if (buffer.error) {
+      res.status(404).json({ error: `${buffer.error}` })
     }
+    res.json(buffer)
   })
 
   ObtenerActivosFijos = asyncHandler(async (req, res) => {
-    try {
-      const activosFijos = await this.produccionModel.ObtenerActivosFijos()
-      res.json(activosFijos)
-    } catch (error) {
-      logger.error('Error al crear la solicitud:', error)
-      res.status(500).json({ mensaje: 'Ocurrió un error al crear la solicitud' })
-    }
+    const activosFijos = await this.produccionModel.ObtenerActivosFijos()
+    res.json(activosFijos)
   })
 
   ObtenerAsignacionActivos = asyncHandler(async (req, res) => {
@@ -182,23 +172,13 @@ export class ProduccionController {
   })
 
   ObtenerActivosBaja = asyncHandler(async (req, res) => {
-    try {
-      const activosBaja = await this.produccionModel.ObtenerActivosBaja()
-      res.json(activosBaja)
-    } catch (error) {
-      logger.error('Error al crear la solicitud:', error)
-      res.status(500).json({ mensaje: 'Ocurrió un error al crear la solicitud' })
-    }
+    const activosBaja = await this.produccionModel.ObtenerActivosBaja()
+    res.json(activosBaja)
   })
 
   ObtenerAsignacionHistorial = asyncHandler(async (req, res) => {
-    try {
-      const asignacionHistorial = await this.produccionModel.ObtenerAsignacionHistorial()
-      res.json(asignacionHistorial)
-    } catch (error) {
-      logger.error('Error al crear la solicitud:', error)
-      res.status(500).json({ mensaje: 'Ocurrió un error al crear la solicitud' })
-    }
+    const asignacionHistorial = await this.produccionModel.ObtenerAsignacionHistorial()
+    res.json(asignacionHistorial)
   })
 
   ObtenerEquipoHistorial = asyncHandler(async (req, res) => {

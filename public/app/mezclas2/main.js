@@ -1525,7 +1525,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = recopilarDatosPorcentaje()
 
         // Enviar datos al servidor
-        const respuesta = await fetchApi('/api/centros_coste/porcentaje_variedad', 'POST', data)
+        const respuesta = await fetchApi('/api/centros_coste/porcentaje_variedad', 'PATCH', data)
         // Manejar respuesta usando el objeto Response
         await respuestaFetch({
           respuesta,

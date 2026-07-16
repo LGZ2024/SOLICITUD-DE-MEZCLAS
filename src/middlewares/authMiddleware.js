@@ -100,38 +100,3 @@ const checkRoleAuth = (roles) => (req, res, next) => {
 }
 
 export { authenticate, checkAccess, checkRoleAuth }
-
-/**
-Sistema 1 = almacén (ejemplo), modulo clave 'almacen', acción 'create'
-router.post(
-  '/solicitudes',
-  auth,
-  checkAccess({ idSistema: 1, moduleClave: 'almacen', accion: 'create', requireRancho: true }),
-  async (req, res) => {
-    try {
-      const { idEmpresa, idRancho } = req.ctx;
-      const { descripcion, cantidad } = req.body;
-      const [result] = await pool.query(
-        `INSERT INTO solicitudes (idEmpresa, idRancho, descripcion, cantidad, idUsuarioSolicita, fechaSolicitud, status)
-         VALUES (?, ?, ?, ?, ?, NOW(), 'PENDIENTE')`,
-        [idEmpresa, idRancho, descripcion, cantidad, req.user.idUsuario]
-      );
-      res.json({ ok: true, id: result.insertId });
-    } catch (err) {
-      res.status(500).json({ ok: false, error: err.message });
-    }
-  }
-);
-
-Ruta para aprobar (accion 'approve', módulo 'almacen')
-router.post(
-  '/solicitudes/:id/aprobar',
-  auth,
-  checkAccess({ idSistema: 1, moduleClave: 'almacen', accion: 'approve', requireRancho: true }),
-  async (req, res) => {
-    const idSolicitud = req.params.id;
-    // lógica de aprobación...
-    res.json({ ok: true });
-  }
-);
-*/

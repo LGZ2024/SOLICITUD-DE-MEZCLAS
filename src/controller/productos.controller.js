@@ -21,7 +21,7 @@ export class ProductosController {
     logger.info('Iniciando controlador', logContext)
     const nuevoProducto = await this.productosModel.create({ datos: req.body, logContext, logger })
     logger.info('Finalizando controlador', logContext)
-    res.status(200).json(nuevoProducto)
+    res.status(201).json(nuevoProducto)
   })
 
   delete = asyncHandler(async (req, res) => {

@@ -25,7 +25,12 @@ export class CommonPageController {
         } catch (jwtError) {
           logger.debug('[CommonPageController] Error JWT:', jwtError.message)
           // Token inválido, limpiar cookie y mostrar login
-          res.clearCookie('access_token')
+          res.clearCookie('access_token', {
+            httpOnly: true,
+            secure: envs.MODE !== 'development',
+            sameSite: envs.MODE !== 'development' ? 'strict' : 'lax',
+            path: '/'
+          })
         }
       } else {
         logger.debug('[CommonPageController] No hay token, mostrando login')
@@ -71,7 +76,12 @@ export class CommonPageController {
           // Token ya inválido, no es necesario blacklistear
         }
       }
-      res.clearCookie('access_token')
+      res.clearCookie('access_token', {
+        httpOnly: true,
+        secure: envs.MODE !== 'development',
+        sameSite: envs.MODE !== 'development' ? 'strict' : 'lax',
+        path: '/'
+      })
       return res.redirect('/')
     } catch (error) {
       logger.error('Logout error:', error)

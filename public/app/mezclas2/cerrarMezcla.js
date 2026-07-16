@@ -196,7 +196,7 @@ export class SolicitudFormulario {
       showSpinner()
       const url = `/api/mezclas/cerrar/${id}`
       const response = await fetch(url, {
-        method: 'PUT',
+        method: 'PATCH',
         body: formData
       })
 

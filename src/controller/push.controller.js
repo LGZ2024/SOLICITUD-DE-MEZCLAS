@@ -1,5 +1,4 @@
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { PushSubscriptionModel } from '../models/pushSubscription.models.js'
 import logger from '../utils/logger.js'
 import webpush from 'web-push'
 import dotenv from 'dotenv'
@@ -14,11 +13,15 @@ webpush.setVapidDetails(
 )
 
 export class PushController {
-  static getPublicKey = asyncHandler(async (req, res) => {
+  constructor ({ pushSubscriptionModel }) {
+    this.pushSubscriptionModel = pushSubscriptionModel
+  }
+
+  getPublicKey = asyncHandler(async (req, res) => {
     return res.json({ publicKey: process.env.PUBLIC_KEY })
   })
 
-  static subscribe = asyncHandler(async (req, res) => {
+  subscribe = asyncHandler(async (req, res) => {
     logger.debug('[PushController] Recibida solicitud de suscripción', {
       body: req.body,
       session: req.session.user ? 'Autenticado' : 'No autenticado'
@@ -30,65 +33,53 @@ export class PushController {
       return res.status(401).json({ message: 'Usuario no autenticado' })
     }
 
-    try {
-      const { endpoint, keys } = req.body
-      if (!endpoint || !keys || !keys.p256dh || !keys.auth) {
-        logger.error('[PushController] Estructura de suscripción inválida', { body: req.body })
-        return res.status(400).json({ message: 'Estructura de suscripción inválida' })
-      }
-
-      const { p256dh, auth } = keys
-
-      await PushSubscriptionModel.subscribe({
-        userId: user.id,
-        subscription: { endpoint, keys: { p256dh, auth } }
-      })
-
-      logger.info(`✅ Suscripción push guardada para usuario ${user.id}`, { userId: user.id, endpoint })
-      return res.status(201).json({ message: 'Suscripción guardada correctamente' })
-    } catch (error) {
-      logger.error('[PushController] Error al procesar suscripción', { error: error.message, stack: error.stack })
-      return res.status(500).json({ message: 'Error interno al procesar la suscripción' })
+    const { endpoint, keys } = req.body
+    if (!endpoint || !keys || !keys.p256dh || !keys.auth) {
+      logger.error('[PushController] Estructura de suscripción inválida', { body: req.body })
+      return res.status(400).json({ message: 'Estructura de suscripción inválida' })
     }
+
+    const { p256dh, auth } = keys
+
+    await this.pushSubscriptionModel.subscribe({
+      userId: user.id,
+      subscription: { endpoint, keys: { p256dh, auth } }
+    })
+
+    logger.info(`Suscripción push guardada para usuario ${user.id}`, { userId: user.id, endpoint })
+    return res.status(201).json({ message: 'Suscripción guardada correctamente' })
   })
 
-  static unsubscribe = asyncHandler(async (req, res) => {
+  unsubscribe = asyncHandler(async (req, res) => {
     const { endpoint } = req.body
-    await PushSubscriptionModel.unsubscribe({ endpoint })
+    await this.pushSubscriptionModel.unsubscribe({ endpoint })
     return res.json({ message: 'Suscripción eliminada' })
   })
 
-  static validateSubscription = asyncHandler(async (req, res) => {
-    try {
-      const { endpoint } = req.body
-      const { user } = req.session
+  validateSubscription = asyncHandler(async (req, res) => {
+    const { endpoint } = req.body
+    const { user } = req.session
 
-      if (!user) {
-        return res.status(401).json({ valid: false, message: 'Usuario no autenticado' })
-      }
-
-      // Obtener suscripciones del usuario
-      const subscriptions = await PushSubscriptionModel.getSubscriptionsByUserId(user.id)
-
-      // Verificar si el endpoint existe en las suscripciones del usuario
-      const isValid = subscriptions.some(sub => sub.endpoint === endpoint)
-
-      logger.debug(`[PushController] Validación de suscripción para usuario ${user.id}`, {
-        endpoint,
-        isValid,
-        totalSubscriptions: subscriptions.length
-      })
-
-      return res.json({ valid: isValid })
-    } catch (error) {
-      logger.error('[PushController] Error validando suscripción', { error: error.message })
-      return res.status(500).json({ valid: false, message: 'Error validando suscripción' })
+    if (!user) {
+      return res.status(401).json({ valid: false, message: 'Usuario no autenticado' })
     }
+
+    const subscriptions = await this.pushSubscriptionModel.getSubscriptionsByUserId(user.id)
+
+    const isValid = subscriptions.some(sub => sub.endpoint === endpoint)
+
+    logger.debug(`[PushController] Validación de suscripción para usuario ${user.id}`, {
+      endpoint,
+      isValid,
+      totalSubscriptions: subscriptions.length
+    })
+
+    return res.json({ valid: isValid })
   })
 
-  static sendTestNotification = asyncHandler(async (req, res) => {
+  sendTestNotification = asyncHandler(async (req, res) => {
     const { user } = req.session
-    const subscriptions = await PushSubscriptionModel.getSubscriptionsByUserId(user.id)
+    const subscriptions = await this.pushSubscriptionModel.getSubscriptionsByUserId(user.id)
 
     const payload = JSON.stringify({
       title: 'Prueba de Notificación',
@@ -107,7 +98,7 @@ export class PushController {
       return webpush.sendNotification(pushSubscription, payload)
         .catch(err => {
           if (err.statusCode === 410 || err.statusCode === 404) {
-            return PushSubscriptionModel.unsubscribe({ endpoint: sub.endpoint })
+            return this.pushSubscriptionModel.unsubscribe({ endpoint: sub.endpoint })
           }
           throw err
         })
@@ -117,9 +108,9 @@ export class PushController {
     return res.json({ message: 'Notificación de prueba enviada' })
   })
 
-  static sendTestNotificationClosed = asyncHandler(async (req, res) => {
+  sendTestNotificationClosed = asyncHandler(async (req, res) => {
     const { user } = req.session
-    const subscriptions = await PushSubscriptionModel.getSubscriptionsByUserId(user.id)
+    const subscriptions = await this.pushSubscriptionModel.getSubscriptionsByUserId(user.id)
 
     const payload = JSON.stringify({
       title: '🔔 APP CERRADA - Notificación de Prueba',
@@ -155,7 +146,7 @@ export class PushController {
       })
         .catch(err => {
           if (err.statusCode === 410 || err.statusCode === 404) {
-            return PushSubscriptionModel.unsubscribe({ endpoint: sub.endpoint })
+            return this.pushSubscriptionModel.unsubscribe({ endpoint: sub.endpoint })
           }
           throw err
         })

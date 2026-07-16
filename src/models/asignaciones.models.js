@@ -93,7 +93,7 @@ export class AsignacionesModel {
         } catch (error) {
           logger.logDBTransaction('AGREGAR_ASIGNACION', 'rolled_back', {
             error: error.message,
-            correlationId: logContext.correlationId
+            correlationId: logContext.correlationId || logger.generateCorrelationId()
           })
 
           throw error

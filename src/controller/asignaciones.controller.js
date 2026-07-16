@@ -20,7 +20,7 @@ export class AsignacionesController {
     logger.debug('Archivo recibido:', archivo) // Para depuración
     logger.info('Iniciando Controlador', logContext)
     const response = await this.asignacionesModel.agregarAsignacion({ data: req.body, responsiva: archivo, logger, logContext })
-    res.json(response)
+    res.status(201).json(response)
   })
 
   editarAsignacion = asyncHandler(async (req, res) => {

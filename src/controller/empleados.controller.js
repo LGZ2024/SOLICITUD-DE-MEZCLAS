@@ -28,7 +28,7 @@ export class EmpleadosController {
     logger.info('Iniciando Controlador', logContext)
     const response = await this.empleadosModel.agregarUsuario({ logger, logContext, data: req.body })
     logger.info('Finalizando Controlador', logContext)
-    res.json(response)
+    res.status(201).json(response)
   })
 
   editarUsuario = asyncHandler(async (req, res) => {

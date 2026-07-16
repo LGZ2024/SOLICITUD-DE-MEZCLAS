@@ -1,11 +1,14 @@
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { UsuarioPermisoModel } from '../models/usuario_permiso.models.js'
 
 export class UsuarioPermisoController {
+  constructor ({ usuarioPermisoModel }) {
+    this.usuarioPermisoModel = usuarioPermisoModel
+  }
+
   getAll = asyncHandler(async (req, res) => {
     const logger = req.logger
     logger.info('Obteniendo todos los permisos usuario-rancho-cultivo')
-    const permisos = await UsuarioPermisoModel.getAll()
+    const permisos = await this.usuarioPermisoModel.getAll()
     return res.json({ message: 'Permisos obtenidos correctamente', permisos })
   })
 
@@ -13,7 +16,7 @@ export class UsuarioPermisoController {
     const { idUsuario, idRancho, cultivo } = req.body
     const logger = req.logger
     logger.info('Asignando permiso', { idUsuario, idRancho, cultivo })
-    const result = await UsuarioPermisoModel.asignar(
+    const result = await this.usuarioPermisoModel.asignar(
       parseInt(idUsuario), parseInt(idRancho), cultivo
     )
     return res.json({
@@ -25,10 +28,10 @@ export class UsuarioPermisoController {
   })
 
   quitar = asyncHandler(async (req, res) => {
-    const { idUsuario, idRancho, cultivo } = req.body
+    const { idUsuario, idRancho, cultivo } = req.params
     const logger = req.logger
     logger.info('Quitando permiso', { idUsuario, idRancho, cultivo })
-    const result = await UsuarioPermisoModel.quitar(
+    const result = await this.usuarioPermisoModel.quitar(
       parseInt(idUsuario), parseInt(idRancho), cultivo
     )
     return res.json({

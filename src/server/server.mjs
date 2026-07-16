@@ -58,6 +58,10 @@ import { EquiposModel } from '../models/equipos.models.js'
 import { EmpleadosModel } from '../models/empleados.models.js'
 import { AsignacionesModel } from '../models/asignaciones.models.js'
 import { CatalogoModel } from '../models/catalogo_corporativo.models.js'
+import { AlmacenModel } from '../models/almacen.models.js'
+import { UsuarioRanchoModel } from '../models/usuario_rancho.models.js'
+import { UsuarioPermisoModel } from '../models/usuario_permiso.models.js'
+import { PushSubscriptionModel } from '../models/pushSubscription.models.js'
 
 // Asociaciones
 import { setupAssociations } from '../models/modelAssociations.js'
@@ -245,7 +249,7 @@ export const startServer = async (options) => {
     try {
       res.locals.csrfToken = generateCsrfToken(req, res)
     } catch (err) {
-      console.warn('CSRF token fallback usado:', err.message)
+      loggerWiston.warn('CSRF token fallback usado:', { error: err.message })
       res.locals.csrfToken = crypto.randomBytes(32).toString('hex')
     }
     next()
@@ -255,16 +259,16 @@ export const startServer = async (options) => {
   app.use(corsMiddleware())
   app.disable('x-powered-by')
 
-  app.use(bodyParser.json({ limit: '10mb' }))
-  app.use(bodyParser.urlencoded({
-    limit: '10mb',
-    extended: true
-  }))
-
   if (MODE !== 'development') {
     loggerWiston.info('🔒 limite de peticiones por IP Activado') // eslint-disable-line no-console
     app.use(apiLimiter) // Limitar el número de peticiones por IP
   }
+
+  app.use(bodyParser.json({ limit: '1mb' }))
+  app.use(bodyParser.urlencoded({
+    limit: '1mb',
+    extended: false
+  }))
 
   // Health check endpoints (público)
   app.use('/health', createHealthRouter())
@@ -275,13 +279,13 @@ export const startServer = async (options) => {
     loggerWiston.info('📚 Documentación API disponible en /api-docs')
   }
   // rutas API
-  app.use('/api/', createPushRouter())
-  app.use('/api/almacenes', authenticate, createAlmacenesRouter())
-  app.use('/api/usuarios-ranchos', authenticate, createUsuarioRanchosRouter())
-  app.use('/api/usuarios-permisos', authenticate, createUsuarioPermisosRouter())
+  app.use('/api/', createPushRouter({ pushSubscriptionModel: PushSubscriptionModel }))
+  app.use('/api/almacenes', authenticate, createAlmacenesRouter({ almacenModel: AlmacenModel }))
+  app.use('/api/usuarios-ranchos', authenticate, createUsuarioRanchosRouter({ usuarioRanchoModel: UsuarioRanchoModel }))
+  app.use('/api/usuarios-permisos', authenticate, createUsuarioPermisosRouter({ usuarioPermisoModel: UsuarioPermisoModel }))
   app.use('/api/usuario/', createUsuarioRouter({ usuarioModel: UsuarioModel }))
   app.use('/api/', authenticate, createCentroCosteRouter({ centroModel: CentroCosteModel }))
-  app.use('/api/', authenticate, createMezclasRouter({ mezclaModel: MezclaModel }))
+  app.use('/api/', authenticate, createMezclasRouter({ mezclaModel: MezclaModel, almacenModel: AlmacenModel, usuarioModel: UsuarioModel }))
   app.use('/api/', authenticate, createProductosRouter({ productosModel: ProductosModel }))
   app.use('/api/', authenticate, createProductosSolicitudRouter({ productossModel: ProductosSolicitudModel }))
   app.use('/api/', authenticate, createProduccionRouter({ produccionModel: ProduccionModel }))
@@ -291,7 +295,7 @@ export const startServer = async (options) => {
   app.use('/api/', authenticate, createCatalogoRouter({ catalogoModel: CatalogoModel }))
 
   // Modulo Dashboard
-  app.use('/api/dashboard', authenticate, createDashboardRouter())
+  app.use('/api/dashboard', authenticate, createDashboardRouter({ produccionModel: ProduccionModel }))
 
   // ruta para creacion de pdf
   app.use('/pdf/', authenticate, createPdfRouter())
@@ -308,7 +312,7 @@ export const startServer = async (options) => {
   // PAGINA DE Inicio - verifica si ya hay sesión activa
   app.get('/', commonController.index)
 
-  app.use(express.static(paths.public))
+  app.use(express.static(paths.public, { maxAge: '7d', immutable: true }))
 
   // Manejo de errores 404
   app.use(error404)
@@ -323,10 +327,9 @@ export const startServer = async (options) => {
         timeout: 10000
       }
     })
-    // asociaciones antes de sincronizar
+    // asociaciones después de autenticar
     setupAssociations()
-    await sequelize.sync()
-    loggerWiston.info('📦 Base de datos conectada y sincronizada')
+    loggerWiston.info('📦 Base de datos conectada')
     // Iniciamos el servidor en el puerto especificado
     const server = app.listen(PORT, () => loggerWiston.info(`🚀 Servidor corriendo en puerto ${PORT}`))
     return server

@@ -1,7 +1,10 @@
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { AlmacenModel } from '../models/almacen.models.js'
 
 export class AlmacenController {
+  constructor ({ almacenModel }) {
+    this.almacenModel = almacenModel
+  }
+
   getAlmacenesByUsuario = asyncHandler(async (req, res) => {
     const { user } = req.session
     const logger = req.logger
@@ -13,7 +16,7 @@ export class AlmacenController {
 
     logger.info('Obteniendo almacenes por usuario', logContext)
 
-    const almacenes = await AlmacenModel.getAlmacenesByUsuario(parseInt(user?.id))
+    const almacenes = await this.almacenModel.getAlmacenesByUsuario(parseInt(user?.id))
 
     return res.json({
       message: 'Almacenes obtenidos correctamente',
@@ -26,7 +29,7 @@ export class AlmacenController {
 
     logger.info('Obteniendo todos los almacenes')
 
-    const almacenes = await AlmacenModel.getAllAlmacenes()
+    const almacenes = await this.almacenModel.getAllAlmacenes()
 
     return res.json({
       message: 'Almacenes obtenidos correctamente',
@@ -39,7 +42,7 @@ export class AlmacenController {
 
     logger.info('Obteniendo almacenes con usuarios')
 
-    const almacenes = await AlmacenModel.getAlmacenesConUsuarios()
+    const almacenes = await this.almacenModel.getAlmacenesConUsuarios()
 
     return res.json({
       message: 'Almacenes con usuarios obtenidos correctamente',
@@ -59,7 +62,7 @@ export class AlmacenController {
 
     logger.info('Asignando almacen a usuario', logContext)
 
-    const result = await AlmacenModel.asignarAlmacen(parseInt(idUsuario), parseInt(idAlmacen))
+    const result = await this.almacenModel.asignarAlmacen(parseInt(idUsuario), parseInt(idAlmacen))
 
     return res.json({
       message: result.created ? 'Almacen asignado correctamente' : 'El usuario ya tiene este almacen asignado',
@@ -68,7 +71,7 @@ export class AlmacenController {
   })
 
   quitarAlmacen = asyncHandler(async (req, res) => {
-    const { idUsuario, idAlmacen } = req.body
+    const { idUsuario, idAlmacen } = req.params
     const logger = req.logger
 
     const logContext = {
@@ -79,7 +82,7 @@ export class AlmacenController {
 
     logger.info('Quitando almacen de usuario', logContext)
 
-    const result = await AlmacenModel.quitarAlmacen(parseInt(idUsuario), parseInt(idAlmacen))
+    const result = await this.almacenModel.quitarAlmacen(parseInt(idUsuario), parseInt(idAlmacen))
 
     return res.json({
       message: result ? 'Almacen removido correctamente' : 'No se encontro la asignacion',
@@ -99,7 +102,7 @@ export class AlmacenController {
 
     logger.info('Asignando usuario a almacen (trabajador)', logContext)
 
-    const result = await AlmacenModel.asignarUsuarioAlmacen(parseInt(idUsuario), parseInt(idAlmacen))
+    const result = await this.almacenModel.asignarUsuarioAlmacen(parseInt(idUsuario), parseInt(idAlmacen))
 
     return res.json({
       message: result.created ? 'Usuario asignado al almacen correctamente' : 'El usuario ya esta asignado a este almacen',
@@ -108,7 +111,7 @@ export class AlmacenController {
   })
 
   quitarUsuarioAlmacen = asyncHandler(async (req, res) => {
-    const { idUsuario, idAlmacen } = req.body
+    const { idUsuario, idAlmacen } = req.params
     const logger = req.logger
 
     const logContext = {
@@ -119,7 +122,7 @@ export class AlmacenController {
 
     logger.info('Quitando usuario de almacen', logContext)
 
-    const result = await AlmacenModel.quitarUsuarioAlmacen(parseInt(idUsuario), parseInt(idAlmacen))
+    const result = await this.almacenModel.quitarUsuarioAlmacen(parseInt(idUsuario), parseInt(idAlmacen))
 
     return res.json({
       message: result ? 'Usuario removido del almacen correctamente' : 'No se encontro la asignacion',
@@ -128,14 +131,14 @@ export class AlmacenController {
   })
 
   createAlmacen = asyncHandler(async (req, res) => {
-    const { nombre, id_empresa } = req.body
+    const { nombre, id_empresa: idEmpresa } = req.body
     const logger = req.logger
 
-    logger.info('Creando nuevo almacen', { nombre, id_empresa })
+    logger.info('Creando nuevo almacen', { nombre, idEmpresa })
 
-    const almacen = await AlmacenModel.createAlmacen({ nombre, id_empresa })
+    const almacen = await this.almacenModel.createAlmacen({ nombre, id_empresa: idEmpresa })
 
-    return res.json({
+    return res.status(201).json({
       message: 'Almacen creado correctamente',
       almacen
     })
@@ -148,7 +151,7 @@ export class AlmacenController {
 
     logger.info('Actualizando almacen', { id, data })
 
-    const almacen = await AlmacenModel.updateAlmacen(parseInt(id), data)
+    const almacen = await this.almacenModel.updateAlmacen(parseInt(id), data)
 
     return res.json({
       message: 'Almacen actualizado correctamente',
@@ -162,7 +165,7 @@ export class AlmacenController {
 
     logger.info('Eliminando almacen', { id })
 
-    await AlmacenModel.deleteAlmacen(parseInt(id))
+    await this.almacenModel.deleteAlmacen(parseInt(id))
 
     return res.json({
       message: 'Almacen eliminado correctamente'
@@ -174,7 +177,7 @@ export class AlmacenController {
 
     logger.info('Obteniendo solicitantes con almacenes')
 
-    const asignaciones = await AlmacenModel.getSolicitantesConAlmacenes()
+    const asignaciones = await this.almacenModel.getSolicitantesConAlmacenes()
 
     return res.json({
       message: 'Asignaciones obtenidas correctamente',
@@ -187,7 +190,7 @@ export class AlmacenController {
 
     logger.info('Obteniendo trabajadores con almacenes')
 
-    const asignaciones = await AlmacenModel.getTrabajadoresConAlmacenes()
+    const asignaciones = await this.almacenModel.getTrabajadoresConAlmacenes()
 
     return res.json({
       message: 'Asignaciones obtenidas correctamente',

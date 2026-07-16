@@ -83,8 +83,14 @@ export class UsuarioController {
   create = asyncHandler(async (req, res) => {
     const result = await this.usuarioModel.create({ data: req.body })
 
-    await enviarCorreo({ email: req.body.email, subject: 'Bienvenido Nuevo Usuario' })
-    return res.json({ message: result.message })
+    const setupToken = jwt.sign(
+      { id: result.user.id, email: req.body.email, purpose: 'password-setup' },
+      envs.SECRET_JWT_KEY,
+      { expiresIn: '24h' }
+    )
+
+    await enviarCorreo({ type: 'usuario', email: req.body.email, token: setupToken })
+    return res.status(201).json({ message: result.message })
   })
 
   update = asyncHandler(async (req, res) => {
@@ -107,32 +113,18 @@ export class UsuarioController {
       operation: 'LOGIN',
       user
     }
-    try {
-      logger.info('LOGIN started', logContext)
-      const result = await this.usuarioModel.login({ user, password, logContext, logger })
+    logger.info('LOGIN started', logContext)
+    const result = await this.usuarioModel.login({ user, password, logContext, logger })
 
-      return res
-        .cookie('access_token', result.token, {
-          httpOnly: true,
-          secure: true,
-          sameSite: 'strict',
-          maxAge: 24 * 60 * 60 * 1000,
-          path: '/'
-        })
-        .send({ message: result.message, rol: result.rol, user: result.user })
-    } catch (error) {
-      // Log detallado del error
-      logger.error('Error al iniciar sesion', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
+    return res
+      .cookie('access_token', result.token, {
+        httpOnly: true,
+        secure: envs.MODE !== 'development',
+        sameSite: envs.MODE !== 'development' ? 'strict' : 'lax',
+        maxAge: 24 * 60 * 60 * 1000,
+        path: '/'
       })
-      throw error
-    }
+      .send({ message: result.message, rol: result.rol, user: result.user })
   })
 
   // actualizar contraseña del usuario
@@ -141,6 +133,9 @@ export class UsuarioController {
     const { contrasenaRes, contrasenaRepRes } = req.body
     const logger = req.logger
     const { user } = req.session
+    if (user.rol !== 'master' && user.rol !== 'admin' && user.id !== parseInt(id, 10)) {
+      throw new ForbiddenError('No tienes permiso para cambiar esta contraseña')
+    }
     const logContext = {
       operation: 'Cambio de contraseña',
       nombre: user.nombre,
@@ -156,6 +151,30 @@ export class UsuarioController {
     logger.info('Iniciando controlador', logContext)
     const result = await this.usuarioModel.changePasswordAdmin({ id, newPassword: contrasenaRes, logContext, logger })
     logger.info('Finalizando controlador', logContext)
+    return res.json({ message: result.message })
+  })
+
+  setupPassword = asyncHandler(async (req, res) => {
+    const { token, password } = req.body
+
+    let decoded
+    try {
+      decoded = jwt.verify(token, envs.SECRET_JWT_KEY)
+    } catch {
+      throw new ValidationError('El enlace ha expirado o es inválido')
+    }
+
+    if (decoded.purpose !== 'password-setup') {
+      throw new ValidationError('Token inválido para esta operación')
+    }
+
+    const result = await this.usuarioModel.changePasswordAdmin({
+      id: decoded.id,
+      newPassword: password,
+      logContext: { operation: 'SETUP_PASSWORD', id: decoded.id },
+      logger: req.logger
+    })
+
     return res.json({ message: result.message })
   })
 

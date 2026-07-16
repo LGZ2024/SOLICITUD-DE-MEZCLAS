@@ -3,14 +3,18 @@ import { enviarCorreo } from '../config/smtp.js'
 import { PushService } from './push.service.js'
 import { format } from 'date-fns'
 import loggerWiston from '../utils/logger.js'
+import {
+  RANCHOS_CONFIRMACION,
+  EMPRESAS_MICHOACAN,
+  RANCHO_EXCLUIDO
+} from '../config/ranchRules.js'
 
 export class NotificationService {
   static async determinarDestinatarios ({ rancho, empresa, user }) {
     let ress = []
     try {
       loggerWiston.debug('Determinando destinatarios de notificación iniciada')
-      // configuracion para atemaja
-      if (rancho === 'Atemajac' || rancho === 'Seccion 7 Fresas') {
+      if (RANCHOS_CONFIRMACION.includes(rancho)) {
         if (user.rol === 'adminMezclador') {
           const r1 = await UsuarioModel.getUserEmailRanchoRol({ rol: 'mezclador', rancho: 'Atemajac' })
           ress = [...r1]
@@ -18,11 +22,11 @@ export class NotificationService {
           const r3 = await UsuarioModel.getUserEmailEmpresa({ rol: 'adminMezclador', empresa })
           ress = [...r3]
         }
-      } else if (['Moras Finas', 'Bayas del Centro'].includes(empresa)) {
+      } else if (EMPRESAS_MICHOACAN.includes(empresa)) {
         let r3 = []
         r3 = await UsuarioModel.getUserEmailEmpresa({ rol: 'mezclador', empresa })
         ress = [...r3]
-      } else if (rancho === 'Ahualulco') {
+      } else if (rancho === RANCHO_EXCLUIDO) {
         const r2 = await UsuarioModel.getUserEmailRanchoRol({ rol: 'mezclador', rancho: 'Ahualulco' })
         ress = [...r2]
       } else {
@@ -68,7 +72,7 @@ export class NotificationService {
         await enviarIndividual(usuario, 'solicitud', requestData)
       }
       emailType = 'solicitud'
-    } else if (['Atemajac', 'Seccion 7 Fresas'].includes(rancho)) {
+    } else if (RANCHOS_CONFIRMACION.includes(rancho)) {
       for (const usuario of ress) {
         const dataConfirmacion = {
           folio: requestData?.folio || requestData?.solicitud?.folio,
@@ -95,6 +99,74 @@ export class NotificationService {
     }).catch(err => logger.error('[NotificationService] Error en push paralelo:', { error: err.message }))
 
     logger.info('Proceso de envío de correos completado')
+  }
+
+  static async notifyStatusChange ({ solicitanteId, solicitudId, status, usuario, data, logger = loggerWiston }) {
+    const solicitante = await UsuarioModel.getOneId({ id: solicitanteId })
+    if (!solicitante?.email) return
+
+    await enviarCorreo({
+      type: 'status',
+      email: solicitante.email,
+      nombre: solicitante.nombre,
+      solicitudId,
+      status,
+      usuario,
+      data: { ...data, fecha: new Date().toISOString() }
+    })
+
+    PushService.enviarPush({
+      userIds: solicitanteId,
+      type: 'status',
+      data: { solicitudId, status }
+    }).catch(err => logger.error('[NotificationService] Error push status:', { error: err.message }))
+  }
+
+  static async notifyCancelacion ({ solicitanteId, solicitudId, usuario, data, logger = loggerWiston }) {
+    const solicitante = await UsuarioModel.getOneId({ id: solicitanteId })
+    if (!solicitante?.email) return
+
+    await enviarCorreo({
+      type: 'cancelacion',
+      email: solicitante.email,
+      nombre: solicitante.nombre,
+      solicitudId,
+      usuario: {
+        empresa: usuario.empresa,
+        ranchos: data.ranchoDestino
+      },
+      data: { motivo: data.motivo }
+    })
+
+    PushService.enviarPush({
+      userIds: solicitante.id,
+      type: 'cancelacion',
+      data: { solicitudId, motivo: data.motivo }
+    }).catch(err => logger.error('[NotificationService] Error push cancelacion:', { error: err.message }))
+  }
+
+  static async notifyReevaluacion ({ mezcladorId, solicitudId, usuario, data, logger = loggerWiston }) {
+    const mezclador = await UsuarioModel.getOneId({ id: mezcladorId })
+    if (!mezclador?.email) return
+
+    await enviarCorreo({
+      type: 'reevaluacion',
+      email: mezclador.email,
+      nombre: usuario.nombre,
+      solicitudId,
+      usuario: {
+        empresa: usuario.empresa,
+        ranchos: mezclador.ranchoDestino
+      },
+      data: {
+        folio: data.folio || 'No Aplica',
+        cantidad: data.cantidad || 'No Aplica',
+        presentacion: data.presentacion || 'No Aplica',
+        metodoAplicacion: data.metodoAplicacion,
+        motivo: data.motivo,
+        comentarios: data.comentario || 'Por favor, revisar las proporciones'
+      }
+    })
   }
 
   static async enviarReporteMensual ({ rancho, htmlReport, emails }) {

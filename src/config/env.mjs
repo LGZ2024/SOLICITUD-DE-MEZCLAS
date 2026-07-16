@@ -56,9 +56,8 @@ const validateRequiredEnv = () => {
     { key: 'DB_NAME', label: 'DB_NAME' }
   ]
   for (const { key, label } of required) {
-    if (!process.env[key]) {
-      console.warn(`WARN: ${label} no configurado — se usará valor vacío`)
-      process.env[key] = ''
+    if (process.env[key] === undefined) {
+      throw new Error(`FATAL: Variable de entorno ${label} no configurada`)
     }
   }
 }

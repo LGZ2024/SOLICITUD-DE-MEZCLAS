@@ -31,23 +31,9 @@ export class ProductosSolicitudController {
       userId: req.session.id,
       userRole: req.session.rol
     }
-    try {
-      logger.info('OBTENER_TABLA_MEZCLA_ID iniciando operacion', logContext)
-      const result = await this.productossModel.obtenerTablaMezclasId({ id, logContext, logger })
-      return res.json(result.data)
-    } catch (error) {
-      // Log detallado del error
-      logger.error('Error al crear mezcla', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
-    }
+    logger.info('OBTENER_TABLA_MEZCLA_ID iniciando operacion', logContext)
+    const result = await this.productossModel.obtenerTablaMezclasId({ id, logContext, logger })
+    return res.json(result.data)
   })
 
   // metodo para agregar un producto a una soilicitud creada
@@ -72,7 +58,7 @@ export class ProductosSolicitudController {
     })
 
     logger.info('CREAR_PRODUCTO Finalizando operacion', logContext)
-    return res.json({
+    return res.status(201).json({
       success: true,
       message: result.message,
       idSolicitud: result.idSolicitud
@@ -116,24 +102,11 @@ export class ProductosSolicitudController {
       userId: user.id,
       userRole: user.rol
     }
-    try {
-      logger.info('ELIMINAR_PRODUCTO iniciando operacion', logContext)
-      const result = await this.productossModel.EliminarPorducto({ id, logContext, logger })
-      logger.info('ELIMINAR_PRODUCTO completado operacion', logContext, {
-        duration: Date.now() - new Date(logContext.timestamp).getTime()
-      })
-      return res.json({ message: result.message })
-    } catch (error) {
-      logger.error('Error al eliminar producto', {
-        ...logContext,
-        error: {
-          name: error.name,
-          message: error.message,
-          stack: error.stack,
-          code: error.code
-        }
-      })
-      throw error
-    }
+    logger.info('ELIMINAR_PRODUCTO iniciando operacion', logContext)
+    const result = await this.productossModel.EliminarPorducto({ id, logContext, logger })
+    logger.info('ELIMINAR_PRODUCTO completado operacion', logContext, {
+      duration: Date.now() - new Date(logContext.timestamp).getTime()
+    })
+    return res.json({ message: result.message })
   })
 }

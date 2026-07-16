@@ -21,32 +21,39 @@ export const errorHandler = (err, req, res, next) => {
   // Errores conocidos
   if (err instanceof CustomError) {
     return res.status(err.statusCode).json({
-      error: err.errorCode,
-      message: err.message,
-      details: envs.MODE === 'development' ? err.details : undefined,
-      timestamp: err.timestamp
+      success: false,
+      error: {
+        code: err.errorCode,
+        message: err.message,
+        details: envs.MODE === 'development' ? err.details : undefined
+      }
     })
   }
 
   // Error de Sequelize
   if (err.name === 'SequelizeValidationError') {
     return res.status(400).json({
-      error: 'VALIDATION_ERROR',
-      message: 'Error de validación en la base de datos',
-      details: err.errors.map(e => ({
-        field: e.path,
-        message: e.message
-      }))
+      success: false,
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: 'Error de validación en la base de datos',
+        details: err.errors.map(e => ({
+          field: e.path,
+          message: e.message
+        }))
+      }
     })
   }
 
   // Error no controlado
   const statusCode = err.statusCode || 500
   return res.status(statusCode).json({
-    error: 'INTERNAL_SERVER_ERROR',
-    message: envs.MODE === 'production'
-      ? 'Error interno del servidor'
-      : err.message,
-    timestamp: new Date().toISOString()
+    success: false,
+    error: {
+      code: 'INTERNAL_SERVER_ERROR',
+      message: envs.MODE === 'production'
+        ? 'Error interno del servidor'
+        : err.message
+    }
   })
 }

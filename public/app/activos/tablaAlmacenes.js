@@ -312,7 +312,7 @@ const quitarSolicitante = () => {
 
     if (result.isConfirmed) {
       try {
-        const respuesta = await fetchApi('/api/almacenes/quitar', 'POST', { idUsuario, idAlmacen })
+        const respuesta = await fetchApi(`/api/almacenes/asignacion/${idUsuario}/${idAlmacen}`, 'DELETE')
         if (respuesta.ok) {
           await showMessage(respuesta)
           iniciarSolicitantesAlmacenes()
@@ -371,7 +371,7 @@ const quitarTrabajador = () => {
 
     if (result.isConfirmed) {
       try {
-        const respuesta = await fetchApi('/api/almacenes/usuario/quitar', 'POST', { idUsuario, idAlmacen })
+        const respuesta = await fetchApi(`/api/almacenes/usuario/${idUsuario}/${idAlmacen}`, 'DELETE')
         if (respuesta.ok) {
           await showMessage(respuesta)
           iniciarTrabajadoresAlmacenes()

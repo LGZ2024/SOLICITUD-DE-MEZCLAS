@@ -15,7 +15,7 @@
         <% if (rol==="adminMezclador" || rol==="master" || rol==="administrativo" ) { %>
           <!-- Mesclas -->
           <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#authSolicitudes" aria-expanded="false"
+            <a class="nav-link" data-bs-toggle="collapse" href="#authSolicitudes" aria-expanded="false"
               aria-controls="authSolicitudes">
               <span class="icon-bg"><i class="mdi mdi-file-plus menu-icon"></i></span>
               <span class="menu-title">Mezclas</span>
@@ -83,7 +83,7 @@
             <% if (rol==="master" || rol==='activos_fijos' ) { %>
               <!-- Activos Fijos-->
               <li class="nav-item">
-                <a class="nav-link" data-toggle="collapse" href="#authActivos" aria-expanded="false"
+                <a class="nav-link" data-bs-toggle="collapse" href="#authActivos" aria-expanded="false"
                   aria-controls="authActivos">
                   <span class="icon-bg"><i class="mmdi mdi-laptop menu-icon"></i></span>
                   <span class="menu-title">Activos Fijos</span>
@@ -134,7 +134,7 @@
                 <% if (rol==="master" ) { %>
                   <!-- Catálogos Corporativos -->
                   <li class="nav-item">
-                    <a class="nav-link" data-toggle="collapse" href="#authCatalogo" aria-expanded="false"
+                    <a class="nav-link" data-bs-toggle="collapse" href="#authCatalogo" aria-expanded="false"
                       aria-controls="authCatalogo">
                       <span class="icon-bg"><i class="mdi mdi-factory menu-icon"></i></span>
                       <span class="menu-title">Catálogos Corporativos</span>
@@ -163,7 +163,7 @@
                       { %>
                       <!-- graficas -->
                       <li class="nav-item">
-                        <a class="nav-link" data-toggle="collapse" href="#authGrafica" aria-expanded="false"
+                        <a class="nav-link" data-bs-toggle="collapse" href="#authGrafica" aria-expanded="false"
                           aria-controls="authGrafica">
                           <span class="icon-bg"><i class="mdi mdi-chart-arc menu-icon"></i></span>
                           <span class="menu-title">Graficas</span>
@@ -195,8 +195,7 @@
                         </li>
                         <li class="nav-item sidebar-user-actions">
                           <div class="sidebar-user-menu">
-                            <a href="/protected/cerrarSesion" class="nav-link"
-                              onclick="window.sessionManager?.onLogout()"><i class="mdi mdi-logout menu-icon"></i>
+                            <a href="#" onclick="event.preventDefault();window.sessionManager?.logout()" class="nav-link"><i class="mdi mdi-logout menu-icon"></i>
                               <span class="menu-title">Cerrar Sesion</span></a>
                           </div>
                         </li>
